@@ -7,7 +7,7 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 - **Role:** Creative Web Developer
 - **Location:** Kolkata, India
 - **Email:** [sankho920@gmail.com](mailto:sankho920@gmail.com)
-- **Phone:** [+91 62918 70191](tel:+916291870191)
+- **Phone / WhatsApp:** [+91 62918 70191](tel:+916291870191) *(configurable in `data/site-config.json`)*
 - **LinkedIn:** https://www.linkedin.com/in/shubham-banerjee-878a67317/
 - **GitHub:** https://github.com/Sankho1769/
 - **Live site:** https://sankho1769.github.io/Portfolio/
@@ -19,8 +19,9 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 4. **About** (`#about`) — Personal introduction and working principles
 5. **Services** (`#services`) — Four interactive expandable service rows
 6. **Process** (`#process`) — Five-stage friendly animated journey (*Chat & Discover → Shape the Plan → Bring It to Life → Polish Together → Launch & Support*) with zero tech jargon
-7. **Contact** (`#contact`) — Direct email, phone (`+91 62918 70191`), one-click Copy buttons, LinkedIn, GitHub, and location
-8. **Footer** — Minimal dark Ink Black anchor with navigation, verified links, copyright year, and back-to-top button
+7. **FAQ** (`#faq`) — Four plain-language client Q&As (clears active nav state while reading)
+8. **Contact** (`#contact`) — Email, WhatsApp, LinkedIn, GitHub, configurable Phone, one-click Copy buttons, and a static-safe Quick Project Brief Composer (pre-fills Email or WhatsApp)
+9. **Footer** — Minimal dark Ink Black anchor with navigation, verified links, copyright year, and back-to-top button
 
 ## Official Light Colour System
 | Role | Hex | Usage |
@@ -112,7 +113,7 @@ Edit `data/projects.json` and append an object to the `projects` array (valid JS
 | Sainik Bhaumick Portfolio | Personal Portfolio | Portfolio project | https://sainik-bhaumik.github.io/Sainik-Portfolo/ |
 
 ## Contact & Site Configuration
-Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, LinkedIn, or GitHub URLs without modifying rendering logic.
+Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, optional public phone/WhatsApp, LinkedIn, or GitHub URLs without modifying rendering logic. Clear `phone` or `whatsapp` to hide them publicly.
 
 ## Paper-Burn Animation Configuration
 Configured inside `js/animations.js`:

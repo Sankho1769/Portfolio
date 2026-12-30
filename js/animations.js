@@ -440,15 +440,45 @@
     const seed3 = Math.random() * 12;
     const rand = (min, max) => min + Math.random() * (max - min);
 
-    // Irregular vertical burning edge moving Right -> Left
+    // Irregular vertical burning edge moving Right -> Left (multi-harmonic organic curl)
+    const slantDir = Math.random() < 0.5 ? 1 : -0.8;
     const getBurnX = (y, baseEdgeX, t, amp) => {
       const ny = y / Math.max(1, height);
-      const slant = (0.5 - ny) * (tier === 'mobile' ? 42 : 76); // bottom-right burns slightly ahead
-      const w1 = Math.sin(ny * 4.8 + seed1 + t * 0.55) * (tier === 'mobile' ? 22 : 34);
-      const w2 = Math.sin(ny * 11.4 + seed2 - t * 0.95) * (tier === 'mobile' ? 11 : 17);
-      const w3 = Math.sin(ny * 23.0 + seed3 + t * 1.65) * 6.5;
-      const bite = Math.sin(ny * Math.PI * 2.3 + seed2) * 12;
+      const slant = (0.5 - ny) * (tier === 'mobile' ? 54 : 108) * slantDir;
+      const w1 = Math.sin(ny * 4.2 + seed1 + t * 0.55) * (tier === 'mobile' ? 28 : 48);
+      const w2 = Math.sin(ny * 9.8 + seed2 - t * 0.95) * (tier === 'mobile' ? 14 : 24);
+      const w3 = Math.sin(ny * 21.5 + seed3 + t * 1.75) * 8.5;
+      const bite = Math.cos(ny * Math.PI * 3.1 + seed2) * (tier === 'mobile' ? 12 : 20);
       return baseEdgeX + slant + (w1 + w2 + w3 + bite) * amp;
+    };
+
+    // Small organic burn-through holes catching ahead of the main advancing flame front
+    const holeCount = tier === 'mobile' ? 2 : 3;
+    const burnHoles = Array.from({ length: holeCount }, (_, i) => ({
+      ny: 0.16 + (i / holeCount) * 0.68 + rand(-0.07, 0.07),
+      lead: rand(tier === 'mobile' ? 20 : 32, tier === 'mobile' ? 46 : 78),
+      rx: rand(tier === 'mobile' ? 6 : 8, tier === 'mobile' ? 12 : 17),
+      ry: rand(tier === 'mobile' ? 8 : 11, tier === 'mobile' ? 16 : 22),
+      phase: rand(0, Math.PI * 2),
+      rot: rand(-0.6, 0.6)
+    }));
+
+    const drawOrganicHole = (ctx, hx, hy, rx, ry, rot, scale, phase) => {
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      const steps = 12;
+      for (let s = 0; s <= steps; s++) {
+        const ang = (s / steps) * Math.PI * 2;
+        const wob = 0.8 + Math.sin(ang * 3 + phase) * 0.16 + Math.cos(ang * 5 - phase) * 0.08;
+        const px = Math.cos(ang) * rx * scale * wob;
+        const py = Math.sin(ang) * ry * scale * wob;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.restore();
     };
 
     const traceSmoothVertical = (ctx, pts, offsetX = 0, startPath = true) => {
@@ -531,10 +561,48 @@
           sheetCtx.fillStyle = '#000';
           sheetCtx.fill();
 
+          // Organic small burn-through holes opening just ahead of the advancing front
+          const holePositions = [];
+          if (burnRaw > 0.08 && burnRaw < 0.88) {
+            burnHoles.forEach(h => {
+              const hy = h.ny * height;
+              const edgeAtY = getBurnX(hy, baseEdgeX, t, edgeAmp);
+              const hx = edgeAtY - h.lead;
+              if (hx > 30 && hx < width - 20) {
+                const pulse = 0.72 + Math.sin(burnRaw * 12 + h.phase) * 0.28;
+                const sc = Math.min(1, burnRaw / 0.22) * pulse;
+                drawOrganicHole(sheetCtx, hx, hy, h.rx, h.ry, h.rot, sc, h.phase);
+                sheetCtx.fillStyle = '#000';
+                sheetCtx.fill();
+                holePositions.push({ hx, hy, rx: h.rx, ry: h.ry, rot: h.rot, sc, phase: h.phase });
+              }
+            });
+          }
+
           // Paint soft, feathered organic heat, curl, scorch, char & ember glow ONLY on remaining paper
           sheetCtx.globalCompositeOperation = 'source-atop';
           sheetCtx.lineCap = 'round';
           sheetCtx.lineJoin = 'round';
+
+          holePositions.forEach(hp => {
+            sheetCtx.save();
+            drawOrganicHole(sheetCtx, hp.hx, hp.hy, hp.rx, hp.ry, hp.rot, hp.sc, hp.phase);
+            sheetCtx.lineWidth = tier === 'mobile' ? 6 : 9;
+            sheetCtx.strokeStyle = `rgba(74, 34, 12, ${0.42 * fireStrength})`;
+            sheetCtx.shadowColor = `rgba(220, 96, 22, ${0.55 * fireStrength})`;
+            sheetCtx.shadowBlur = 18;
+            sheetCtx.stroke();
+            sheetCtx.lineWidth = 2.0;
+            sheetCtx.strokeStyle = 'rgba(18, 12, 9, 0.88)';
+            sheetCtx.shadowBlur = 3;
+            sheetCtx.stroke();
+            sheetCtx.lineWidth = 1.2;
+            sheetCtx.strokeStyle = `rgba(255, 134, 36, ${0.85 * fireStrength})`;
+            sheetCtx.shadowColor = `rgba(255, 178, 62, ${0.8 * fireStrength})`;
+            sheetCtx.shadowBlur = 7;
+            sheetCtx.stroke();
+            sheetCtx.restore();
+          });
 
           const strokeSoft = (lw, color, offsetX = 0, blur = 0, shadowCol = color) => {
             sheetCtx.save();
@@ -710,7 +778,7 @@
         }
       }
 
-      // Draw tumbling charred ash flakes
+      // Draw organic irregular charred ash specks (no rectangular confetti)
       fxCtx.globalCompositeOperation = 'source-over';
       for (let i = ash.length - 1; i >= 0; i--) {
         const a = ash[i];
@@ -724,9 +792,17 @@
         fxCtx.translate(a.x, a.y);
         fxCtx.rotate(a.rot);
         fxCtx.fillStyle = a.emberTip
-          ? `rgba(180, 62, 18, ${lifeLeft * 0.85})`
-          : `rgba(28, 26, 24, ${lifeLeft * 0.78})`;
-        fxCtx.fillRect(-a.w * 0.5, -a.h * 0.5, a.w, a.h);
+          ? `rgba(186, 68, 20, ${lifeLeft * 0.78})`
+          : `rgba(34, 30, 27, ${lifeLeft * 0.72})`;
+        const rw = a.w * 0.55;
+        const rh = a.h * 0.5;
+        fxCtx.beginPath();
+        fxCtx.moveTo(-rw, -rh * 0.2);
+        fxCtx.quadraticCurveTo(-rw * 0.2, -rh * 1.15, rw * 0.8, -rh * 0.35);
+        fxCtx.quadraticCurveTo(rw * 1.1, rh * 0.45, rw * 0.1, rh);
+        fxCtx.quadraticCurveTo(-rw * 0.85, rh * 0.75, -rw, -rh * 0.2);
+        fxCtx.closePath();
+        fxCtx.fill();
         fxCtx.restore();
 
         if (a.age >= a.life || a.x > width + 40) ash.splice(i, 1);

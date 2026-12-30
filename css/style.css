@@ -179,7 +179,7 @@ figure { margin: 0; }
 
 .section-block {
   position: relative;
-  padding-block: clamp(4.75rem, 8vw, 7.75rem);
+  padding-block: clamp(4.1rem, 6.6vw, 6.4rem);
 }
 
 .section-kicker {
@@ -519,23 +519,32 @@ figure { margin: 0; }
   animation: pulseRing 2.8s ease-out infinite;
 }
 
-/* Monumental Editorial Masthead */
+/* Monumental Editorial Masthead — Clear Hierarchy */
 .hero-masthead {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 2rem;
-  padding-bottom: clamp(1rem, 2vw, 1.6rem);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding-bottom: clamp(1rem, 1.9vw, 1.55rem);
   border-bottom: 1px solid var(--ink);
+}
+
+.hero-role-eyebrow {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper-aa);
 }
 
 .masthead-title {
   margin: 0;
   font-family: var(--font-head);
-  font-size: clamp(2.8rem, 7.6vw, 7.15rem);
+  font-size: clamp(2.8rem, 7.2vw, 6.65rem);
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.055em;
   color: var(--ink);
 }
@@ -569,12 +578,12 @@ figure { margin: 0; }
 
 .sig-word .accent { font-style: normal; }
 
-/* Asymmetric 3-Column Editorial Portrait Spread */
+/* Balanced Asymmetric 2-Column Editorial Portrait Spread */
 .hero-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.84fr) minmax(110px, 0.28fr);
-  align-items: start;
-  gap: clamp(1.8rem, 4vw, 3.8rem);
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.8rem);
 }
 
 .hero-copy {
@@ -623,7 +632,7 @@ figure { margin: 0; }
 .hero-portrait-figure {
   width: 100%;
   max-width: 390px;
-  justify-self: center;
+  justify-self: end;
   perspective: 1100px;
 }
 
@@ -648,8 +657,8 @@ figure { margin: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
-  filter: contrast(1.03) saturate(0.94);
+  object-position: center 16%;
+  filter: contrast(1.06) saturate(0.92) brightness(0.98);
   transition: transform 0.8s var(--ease-out), filter 0.45s var(--ease-out);
 }
 

@@ -369,13 +369,23 @@
 
 .film-frame-name {
   font-family: var(--font-head);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: #f1e7d6;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.film-frame-num {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #dfa968;
+  margin-right: 0.35rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .film-frame-cell.is-selected .film-frame-name {
@@ -631,6 +641,24 @@
 
 .sheet-card[hidden] { display: none; }
 
+/* Balanced editorial wide feature when final row holds a single odd project */
+.sheet-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+  align-items: stretch;
+}
+
+.sheet-card:last-child:nth-child(odd) .sheet-thumb {
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+
+.sheet-card:last-child:nth-child(odd) .sheet-card-body {
+  justify-content: center;
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+}
+
 .sheet-card:hover {
   border-color: var(--burnt-aa);
   transform: translateY(-3px);
@@ -729,6 +757,13 @@
   }
   .film-frame-name {
     white-space: normal;
+  }
+  .sheet-card:last-child:nth-child(odd) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet-card:last-child:nth-child(odd) .sheet-thumb {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }
 

@@ -72,18 +72,23 @@
     updateScrollUI();
 
     /* ----------------------------------------------------------------------
-       Active navigation link indicator (includes Projects button & top/bottom)
+       Active navigation link indicator
+       Observes ALL main sections (including #work and #faq) so Process never
+       stays stuck underlined while the visitor is reading the FAQ.
        ---------------------------------------------------------------------- */
     const setActiveNav = id => {
+      const hasLink = Boolean(id) && navLinks.some(link => link.dataset.navLink === id);
       navLinks.forEach(link => {
-        link.classList.toggle('is-active', Boolean(id) && link.dataset.navLink === id);
+        link.classList.toggle('is-active', hasLink && link.dataset.navLink === id);
       });
     };
 
     if ('IntersectionObserver' in window && navLinks.length > 0) {
-      const sections = navLinks
+      const allSections = [...document.querySelectorAll('main > section[id]')];
+      const fallbackSections = navLinks
         .map(link => document.getElementById(link.dataset.navLink))
         .filter(Boolean);
+      const observedSections = allSections.length ? allSections : fallbackSections;
 
       const sectionObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -92,11 +97,11 @@
           }
         });
       }, {
-        rootMargin: '-38% 0px -52% 0px',
+        rootMargin: '-32% 0px -56% 0px',
         threshold: 0
       });
 
-      sections.forEach(section => sectionObserver.observe(section));
+      observedSections.forEach(section => sectionObserver.observe(section));
 
       window.addEventListener('scroll', () => {
         const scrollY = window.scrollY || document.documentElement.scrollTop;
