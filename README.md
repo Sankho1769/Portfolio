@@ -8,7 +8,6 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 - **Location:** Kolkata, India
 - **Email:** [sankho920@gmail.com](mailto:sankho920@gmail.com)
 - **LinkedIn:** https://www.linkedin.com/in/shubham-banerjee-878a67317/
-- **GitHub:** https://github.com/Sankho1769/
 - **Live site:** https://sankho1769.github.io/Portfolio/
 - **Optional public phone / WhatsApp:** Currently disabled in `data/site-config.json` (set `phone`, `phoneHref`, and `whatsapp` only when explicitly approved for public display).
 
@@ -22,7 +21,7 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 7. **Chapter 06 — Why Work with Sankho?** (`#why`) — Six working principles and direct-collaboration brand statement
 8. **Chapter 07 — How an Idea Becomes Real** (`#process`) — Five-stage interactive timeline (*Discover → Plan → Build → Refine → Launch & Support*)
 9. **FAQ** (`#faq`) — Four plain-language client Q&As (clears active nav state while reading)
-10. **Chapter 08 — The Next Chapter** (`#contact`) — Email, Copy Email, LinkedIn, GitHub, and an email-draft brief composer
+10. **Chapter 08 — The Next Chapter** (`#contact`) — Email, Copy Email, LinkedIn, and a WhatsApp brief composer
 11. **Footer** — Minimal dark colophon with navigation, verified links, copyright year, and back-to-top button
 
 ## Official Light Colour System
