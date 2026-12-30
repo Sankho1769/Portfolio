@@ -637,32 +637,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Home page subtle film-reel link inside #work header */
-.work-header-aside {
-  justify-self: end;
-  max-width: 400px;
-}
-
-.reel-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
-  font-family: var(--font-head);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--burnt-aa);
-  border-bottom: 1px solid var(--burnt-aa);
-  padding-bottom: 0.22rem;
-  width: fit-content;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.reel-cta-link:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
 /* Responsive overrides for Projects Page */
 @media (max-width: 1024px) {
   .reel-hero-grid,
@@ -670,7 +644,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.8rem;
   }
-  .work-header-aside,
   .reel-hero-aside {
     justify-self: start;
     max-width: 560px;

@@ -81,7 +81,7 @@
           alt="${imageAlt}"
           width="${width}"
           height="${height}"
-          loading="${index === 0 ? 'eager' : 'lazy'}"
+          loading="${index < 3 ? 'eager' : 'lazy'}"
           decoding="async"
           data-fallback-name="${name}"
           data-fallback-cat="${categoryShort}"
