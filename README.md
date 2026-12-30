@@ -15,7 +15,7 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 ## Page Order
 1. **Cinematic Paper-Burn Opening** (plays once per session; includes `Skip intro` and `Replay intro`)
 2. **Hero** (`#top`) — Masthead identity, `built with sankho.` signature, real 4:5 portrait, and CTAs
-3. **Selected Work** (`#work`) — Immediately after the hero; 7 JSON-driven projects with distinct editorial layouts and dynamic filters
+3. **Selected Work** (`#work`) — Immediately after the hero; 8 JSON-driven projects on an animated 35mm film reel with screening spotlight
 4. **About** (`#about`) — Personal introduction and working principles
 5. **Services** (`#services`) — Four interactive expandable service rows
 6. **Process** (`#process`) — Five-stage friendly animated journey (*Chat & Discover → Shape the Plan → Bring It to Life → Polish Together → Launch & Support*) with zero tech jargon
@@ -109,6 +109,7 @@ Edit `data/projects.json` and append an object to the `projects` array (valid JS
 | Aishwarya Banerjee Classes | Education | Teacher website | https://sankho1769.github.io/English_Tution/ |
 | The Spice Route | Food & Hospitality | Concept showcase | https://sankho1769.github.io/Resturent/ |
 | Gopal Saha Commerce Classes | Education | Coaching website | https://sankho1769.github.io/Gopal-Sir/ |
+| Sainik Bhaumick Portfolio | Personal Portfolio | Portfolio project | https://sainik-bhaumik.github.io/Sainik-Portfolo/ |
 
 ## Contact & Site Configuration
 Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, LinkedIn, or GitHub URLs without modifying rendering logic.

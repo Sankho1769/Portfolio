@@ -2,7 +2,7 @@
  * On HTTP/HTTPS (GitHub Pages, Live Server), js/projects.js ALWAYS loads data/projects.json first.
  */
 window.__PORTFOLIO_PROJECTS_FALLBACK__ = {
-  "version": 5,
+  "version": 6,
   "projects": [
     {
       "id": "momo-mania",
@@ -119,6 +119,23 @@ window.__PORTFOLIO_PROJECTS_FALLBACK__ = {
       "url": "https://sankho1769.github.io/Gopal-Sir/",
       "image": "assets/images/gopal-sir.webp",
       "imageAlt": "Screenshot of the Gopal Saha Commerce Classes live website displaying the hero introduction, course highlights, and enrolment buttons",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "sainik-portfolio",
+      "name": "Sainik Bhaumick Portfolio",
+      "category": "Personal Portfolio",
+      "categoryShort": "PERSONAL PORTFOLIO",
+      "description": "A portfolio project for Sainik Bhaumick, a civil engineer working across BIM, Revit, structural drafting, and site execution, featuring an editorial dark/light grid, disciplines, workflow, and CV download.",
+      "status": "Portfolio project",
+      "layout": "gallery",
+      "accent": "charcoal",
+      "tags": ["HTML", "CSS", "JavaScript", "Portfolio"],
+      "url": "https://sainik-bhaumik.github.io/Sainik-Portfolo/",
+      "image": "assets/images/sainik-portfolio.webp",
+      "imageAlt": "Screenshot of the Sainik Bhaumick civil engineering and BIM portfolio hero section",
       "imageWidth": 1280,
       "imageHeight": 800,
       "featured": true

@@ -8,3 +8,4 @@
 - `assets/images/english-tution.webp` — 1280x800 live screenshot of Aishwarya Banerjee Classes.
 - `assets/images/spice-route.webp` — 1280x800 live screenshot of The Spice Route.
 - `assets/images/gopal-sir.webp` — 1280x800 live screenshot of Gopal Saha Commerce Classes.
+- `assets/images/sainik-portfolio.webp` — 1280x800 live screenshot of Sainik Bhaumick Portfolio.
