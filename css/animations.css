@@ -1,44 +1,20 @@
 /* ==========================================================================
-   Motion, Keyframes, Reveal System & Reduced Motion
+   Motion, Keyframes & Safe Reduced Motion
+   Project cards render visible by default so content can never get stuck blank.
    ========================================================================== */
 
 @keyframes pulseRing {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.55;
-  }
-  70%,
-  100% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-
-@keyframes scrollWheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  80%,
-  100% {
-    transform: translateY(10px);
-    opacity: 0;
-  }
+  0% { transform: scale(0.8); opacity: 0.55; }
+  70%, 100% { transform: scale(2.1); opacity: 0; }
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes titleReveal {
-  from {
-    transform: translateY(112%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  from { transform: translateY(108%); }
+  to { transform: translateY(0); }
 }
 
 .line-mask {
@@ -50,25 +26,18 @@
 
 .js-enabled .title-line {
   display: block;
-  transform: translateY(112%);
+  transform: translateY(108%);
 }
 
 .js-enabled body.loaded .title-line {
-  animation: titleReveal 0.85s var(--ease-out) forwards;
+  animation: titleReveal 0.82s var(--ease-out) forwards;
 }
 
-.js-enabled body.loaded .line-mask:nth-child(2) .title-line {
-  animation-delay: 0.09s;
-}
-
-.js-enabled body.loaded .line-mask:nth-child(3) .title-line {
-  animation-delay: 0.18s;
-}
-
+/* Safe reveal: subtle motion only — never traps tall project cards invisible */
 .js-enabled .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
 }
 
 .js-enabled .reveal.visible {
@@ -76,29 +45,17 @@
   transform: translateY(0);
 }
 
-.js-enabled .process-step.reveal {
-  transition-delay: calc(var(--step-index, 0) * 75ms);
-}
-
 .service-detail.is-animating {
-  animation: detailReveal 0.3s var(--ease-out);
+  animation: detailReveal 0.28s var(--ease-out);
 }
 
 @keyframes detailReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
+  html { scroll-behavior: auto !important; }
 
   *,
   *::before,
@@ -121,7 +78,5 @@
     display: none !important;
   }
 
-  .timeline-progress {
-    transform: scaleX(1) !important;
-  }
+  .timeline-progress { transform: scaleX(1) !important; }
 }

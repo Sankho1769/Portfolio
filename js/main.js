@@ -4,7 +4,16 @@
    ========================================================================== */
 
 (() => {
-  const CONFIG_URL = 'data/site-config.json';
+  const resolveRepoUrl = relativePath => {
+    const clean = String(relativePath || '').replace(/^\/+/, '');
+    const { origin, pathname } = window.location;
+    const dir = pathname.endsWith('/') || pathname.includes('.')
+      ? pathname.replace(/[^/]*$/, '')
+      : `${pathname}/`;
+    return `${origin}${dir}${clean}`;
+  };
+
+  const CONFIG_URL = resolveRepoUrl('data/site-config.json');
 
   const isSafeHttpUrl = value => {
     try {
@@ -94,7 +103,7 @@
 
     if (ctaHost && email) {
       ctaHost.innerHTML = `
-        <a class="button button-ember magnetic" href="mailto:${email}?subject=${subject}">
+        <a class="button button-primary magnetic" href="mailto:${email}?subject=${subject}">
           <span>Start a Project Inquiry</span>
           <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>

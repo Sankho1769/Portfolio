@@ -1,47 +1,41 @@
 /* ==========================================================================
    Shubham Banerjee — built with sankho.
-   Art-Directed Design System: Deep Charcoal · Warm Surface · Parchment · Ember
+   LIGHT EDITORIAL VISUAL SYSTEM
+   Warm Ivory (#F5F0E7) · Soft Parchment (#E8DFD0) · Ink Black (#191714)
+   Burnt Orange (#C85B32) · Muted Copper (#B68A58) · Warm Grey (#A69B8D)
    ========================================================================== */
 
 :root {
-  /* Official Palette */
-  --bg: #12110f;              /* Deep Charcoal — dominant canvas */
-  --bg-deep: #0c0b09;         /* Grounded footer base */
-  --surface: #1b1714;         /* Subtle tonal Warm Surface shift */
-  --surface-card: #211c18;    /* Official Warm Surface */
-  --surface-2: #2a231d;       /* Elevated Warm Surface */
-  --parchment: #f1e7d6;       /* Official Parchment */
-  --parchment-soft: #e2d4bc;  /* Softened parchment tone */
-  --muted: #a69b8d;           /* Official Warm Grey */
-  --muted-dim: #8d8173;       /* Quiet meta labels (WCAG AA on #12110F) */
-  --ember: #f07845;           /* Official Ember Orange — controlled accent */
-  --ember-hover: #f48b5e;
-  --gold: #dfa968;            /* Official Burnished Gold — sparing secondary */
+  /* Official Light Palette */
+  --ivory: #f5f0e7;           /* Main global light canvas */
+  --parchment: #e8dfd0;       /* Soft parchment surfaces & photographic mattes */
+  --ink: #191714;             /* Primary ink typography & dark footer/intro */
+  --ink-soft: #5c5349;        /* Secondary readable body ink (6.6:1 on ivory) */
+  --burnt: #c85b32;           /* Official Burnt Orange (display accents / dots / UI) */
+  --burnt-aa: #a84520;        /* Accessible Burnt Orange for buttons & small links (5.2:1) */
+  --burnt-hover: #8f3918;
+  --copper: #b68a58;          /* Official Muted Copper (borders / rules) */
+  --copper-aa: #876138;       /* Accessible Copper for small index text (4.87:1) */
+  --warm-grey: #a69b8d;       /* Official Warm Grey */
 
-  /* Ink tones inside the Parchment About sheet */
-  --ink: #171411;
-  --ink-muted: #52483f;
-  --ink-soft: #6f6458;
-  --ember-on-light: #b3441c;  /* 5.1:1 on #F1E7D6 */
-
-  /* Architectural hairlines */
-  --line: rgba(241, 231, 214, 0.11);
-  --line-strong: rgba(241, 231, 214, 0.22);
-  --line-dark: rgba(23, 20, 17, 0.16);
+  /* Hairlines */
+  --line: rgba(25, 23, 20, 0.13);
+  --line-strong: rgba(25, 23, 20, 0.28);
+  --line-dark: rgba(245, 240, 231, 0.14);
 
   /* Typography */
   --font-head: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
-  /* Spatial rhythm */
+  /* Spacing & Container */
   --gutter: clamp(1.15rem, 4.5vw, 4.5rem);
-  --container-max: 1400px;
+  --container-max: 1420px;
   --header-h: 74px;
   --radius-xs: 2px;
   --radius-sm: 4px;
 
-  /* Easing */
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -55,9 +49,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 24px);
-  background: var(--bg);
-  color: var(--parchment);
+  scroll-padding-top: calc(var(--header-h) + 22px);
+  background: var(--ivory);
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -66,8 +60,8 @@ body {
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.03rem);
   line-height: 1.66;
-  color: var(--parchment);
-  background: var(--bg);
+  color: var(--ink);
+  background: var(--ivory);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -86,10 +80,7 @@ canvas {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 button {
   font: inherit;
@@ -100,23 +91,21 @@ button {
   cursor: pointer;
 }
 
-figure {
-  margin: 0;
-}
+figure { margin: 0; }
 
 ::selection {
-  background: var(--ember);
-  color: var(--bg);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ember);
+  outline: 2px solid var(--burnt-aa);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-.parchment-sheet :focus-visible {
-  outline-color: var(--ink);
+.site-footer :focus-visible {
+  outline-color: var(--ivory);
 }
 
 .skip-link {
@@ -125,8 +114,8 @@ figure {
   left: 16px;
   z-index: 210;
   padding: 12px 18px;
-  background: var(--ember);
-  color: var(--bg);
+  background: var(--ink);
+  color: var(--ivory);
   font-family: var(--font-head);
   font-size: 0.875rem;
   font-weight: 700;
@@ -134,16 +123,12 @@ figure {
   transition: top 0.2s var(--ease-out);
 }
 
-.skip-link:focus {
-  top: 16px;
-}
+.skip-link:focus { top: 16px; }
 
 /* Utilities */
-.ember { color: var(--ember); }
-.gold { color: var(--gold); }
-.ember-on-light { color: var(--ember-on-light); }
-.muted { color: var(--muted-dim); }
-.muted-on-light { color: var(--ink-soft); }
+.accent { color: var(--burnt); }
+.copper { color: var(--copper-aa); }
+.muted-heading { color: #7a7065; }
 
 .container {
   width: 100%;
@@ -165,10 +150,10 @@ figure {
   padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.68rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .section-heading {
@@ -178,10 +163,11 @@ figure {
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.045em;
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   Section 01: Refined Minimal Header
+   Section 01: Light Editorial Navigation
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -190,12 +176,13 @@ figure {
   right: 0;
   z-index: 80;
   height: var(--header-h);
+  background: rgba(245, 240, 231, 0.72);
   border-bottom: 1px solid transparent;
-  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
 .site-header.scrolled {
-  background: rgba(18, 17, 15, 0.92);
+  background: rgba(245, 240, 231, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--line);
@@ -226,12 +213,12 @@ figure {
   font-weight: 700;
   letter-spacing: -0.08em;
   line-height: 1;
-  color: var(--parchment);
+  color: var(--ink);
 }
 
 .brand-sub {
   font-size: 0.72rem;
-  color: var(--muted-dim);
+  color: var(--ink-soft);
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -240,7 +227,7 @@ figure {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.18rem;
-  color: var(--parchment-soft);
+  color: var(--ink);
   margin-left: 0.14rem;
 }
 
@@ -252,11 +239,11 @@ figure {
 
 .desktop-nav a {
   position: relative;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--ink-soft);
   padding-block: 6px;
-  transition: color 0.25s ease;
+  transition: color 0.22s ease;
 }
 
 .desktop-nav a::after {
@@ -265,16 +252,16 @@ figure {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background: var(--ember);
+  height: 1.5px;
+  background: var(--burnt);
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.28s var(--ease-out);
 }
 
 .desktop-nav a:hover,
 .desktop-nav a.is-active {
-  color: var(--parchment);
+  color: var(--ink);
 }
 
 .desktop-nav a:hover::after,
@@ -293,29 +280,28 @@ figure {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.58rem 1.05rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.58rem 1.08rem;
+  border: 1px solid var(--ink);
   border-radius: var(--radius-xs);
   font-family: var(--font-head);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--parchment);
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  color: var(--ink);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .nav-cta .icon {
-  color: var(--ember);
+  color: var(--burnt-aa);
   transition: transform 0.22s var(--ease-out), color 0.22s ease;
 }
 
 .nav-cta:hover {
-  border-color: var(--ember);
-  background: var(--ember);
-  color: var(--bg);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 .nav-cta:hover .icon {
-  color: var(--bg);
+  color: var(--burnt);
   transform: translate(1.5px, -1.5px);
 }
 
@@ -327,14 +313,14 @@ figure {
   justify-content: center;
   flex-direction: column;
   gap: 6px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
 }
 
 .menu-line {
   width: 19px;
   height: 1.5px;
-  background: var(--parchment);
+  background: var(--ink);
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -346,13 +332,12 @@ figure {
   transform: translateY(-3.75px) rotate(-45deg);
 }
 
-/* Scroll Progress Hairline */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 2.5px;
   z-index: 95;
   pointer-events: none;
 }
@@ -361,13 +346,13 @@ figure {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--ember);
+  background: var(--burnt);
   transform: scaleX(0);
   transform-origin: left center;
 }
 
 /* ==========================================================================
-   Section 02: Art-Directed Editorial Hero (No Template Stickers / Clutter)
+   Section 02: Creative Light Monograph-Cover Hero
    ========================================================================== */
 .hero {
   position: relative;
@@ -375,25 +360,16 @@ figure {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: calc(var(--header-h) + clamp(1.2rem, 2.4vw, 2.2rem));
-  padding-bottom: clamp(2rem, 3.6vw, 3.4rem);
+  padding-top: calc(var(--header-h) + clamp(0.85rem, 2vw, 1.8rem));
+  padding-bottom: clamp(2rem, 3.8vw, 3.5rem);
+  background: var(--ivory);
   overflow: clip;
-  background: var(--bg);
-}
-
-.hero-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 65% 60% at 78% 36%, rgba(240, 120, 69, 0.045) 0%, transparent 72%);
 }
 
 .hero-container {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 3.8vw, 3.4rem);
+  gap: clamp(1.35rem, 2.5vw, 2.25rem);
 }
 
 .hero-rail {
@@ -401,37 +377,35 @@ figure {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.95rem;
+  padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .rail-left,
 .rail-right {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
-.rail-sep {
-  color: var(--muted-dim);
-}
+.rail-sep { color: var(--warm-grey); }
 
 .local-time {
-  color: var(--parchment-soft);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .status-dot {
   position: relative;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--ember);
+  background: var(--burnt);
   flex-shrink: 0;
 }
 
@@ -440,120 +414,124 @@ figure {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid var(--ember);
-  opacity: 0.42;
+  border: 1px solid var(--burnt);
+  opacity: 0.45;
   animation: pulseRing 2.8s ease-out infinite;
 }
 
-.hero-editorial {
-  display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
-  align-items: end;
-  gap: clamp(2.25rem, 5vw, 5.25rem);
-}
-
-.hero-statement {
-  min-width: 0;
-}
-
-.hero-identity {
+/* Monumental Editorial Masthead */
+.hero-masthead {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 1rem;
-  margin-bottom: clamp(1.2rem, 2.2vw, 1.8rem);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  padding-bottom: clamp(1rem, 2vw, 1.6rem);
+  border-bottom: 1px solid var(--ink);
 }
 
-.identity-name {
+.masthead-title {
+  margin: 0;
   font-family: var(--font-head);
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--parchment);
+  font-size: clamp(2.8rem, 7.6vw, 7.15rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: var(--ink);
 }
 
-.identity-divider {
-  width: 24px;
-  height: 1px;
-  background: var(--line-strong);
-}
-
-/* Signature lockup: "built with sankho." */
-.brand-signature {
+.hero-signature {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.36rem;
+  gap: 0.4rem;
+  margin: 0;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .sig-prefix {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 400;
   letter-spacing: 0.05em;
   text-transform: lowercase;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .sig-word {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
   letter-spacing: -0.015em;
-  color: var(--parchment);
+  color: var(--ink);
 }
 
-.sig-word .ember {
-  font-style: normal;
+.sig-word .accent { font-style: normal; }
+
+/* Asymmetric 3-Column Editorial Portrait Spread */
+.hero-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.84fr) minmax(110px, 0.28fr);
+  align-items: start;
+  gap: clamp(1.8rem, 4vw, 3.8rem);
 }
 
-.hero-title {
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.2rem, 2.1vw, 1.8rem);
+  padding-top: clamp(0.4rem, 1vw, 1rem);
+}
+
+.hero-tagline {
   margin: 0;
   font-family: var(--font-head);
-  font-size: clamp(2.9rem, 6.2vw, 5.85rem);
+  font-size: clamp(1.9rem, 3.3vw, 3.15rem);
   font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.055em;
-  color: var(--parchment);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--ink);
 }
 
-.hero-title em {
-  font-style: normal;
-  color: var(--ember);
-}
-
-.hero-lower {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1.75rem 2.75rem;
-  margin-top: clamp(1.85rem, 3.4vw, 2.9rem);
-  padding-top: clamp(1.25rem, 2.2vw, 1.75rem);
-  border-top: 1px solid var(--line);
+.hero-tagline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15em;
+  color: var(--burnt-aa);
 }
 
 .hero-description {
   margin: 0;
   max-width: 440px;
-  font-size: clamp(0.94rem, 0.92rem + 0.14vw, 1.02rem);
-  line-height: 1.7;
-  color: var(--muted);
+  font-size: clamp(0.95rem, 0.92rem + 0.14vw, 1.03rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.3rem;
+  margin-top: 0.25rem;
 }
 
-/* Portrait Plate (Asymmetric, Quiet, Frame-Only) */
-.hero-plate {
+/* Portrait in Warm Soft Parchment Matte */
+.hero-portrait-figure {
   width: 100%;
   max-width: 390px;
-  justify-self: end;
+  justify-self: center;
   perspective: 1100px;
+}
+
+.portrait-matte {
+  padding: clamp(0.65rem, 1.3vw, 1rem);
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
 }
 
 .portrait-frame {
@@ -561,223 +539,124 @@ figure {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: var(--radius-xs);
-  background: var(--surface-card);
-  border: 1px solid var(--line);
+  border-radius: 1px;
+  background: #ddd2bf;
   transition: transform 0.25s var(--ease-out);
 }
 
-.portrait-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(18, 17, 15, 0.04) 0%, transparent 38%, rgba(18, 17, 15, 0.34) 100%);
-  box-shadow: inset 0 0 0 1px rgba(241, 231, 214, 0.08);
-}
-
 .portrait-frame img {
-  position: relative;
-  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  filter: saturate(0.86) contrast(1.03) brightness(0.95);
-  transition: transform 0.8s var(--ease-out), filter 0.5s var(--ease-out);
+  transition: transform 0.8s var(--ease-out);
 }
 
 .portrait-frame:hover img {
-  filter: saturate(1) contrast(1.05) brightness(0.98);
-  transform: scale(1.025);
+  transform: scale(1.03);
 }
 
-/* Editorial Monogram Plate (clean fallback when portrait photo not added yet) */
 .editorial-monogram {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.25rem, 2vw, 1.65rem);
-  background: linear-gradient(165deg, #241e19 0%, #161310 100%);
-  color: var(--parchment);
-}
-
-.editorial-monogram[hidden] {
-  display: none;
-}
-
-.monogram-grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.06;
-  background-image: url('../assets/textures/parchment-grain.webp');
-  background-size: 256px 256px;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-
-.monogram-top,
-.monogram-bottom {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--muted-dim);
-}
-
-.monogram-top {
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.monogram-bottom {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
-  justify-content: center;
-}
-
-.monogram-center {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.monogram-letters {
+  display: grid;
+  place-items: center;
+  background: var(--parchment);
+  color: var(--ink);
   font-family: var(--font-head);
-  font-size: clamp(4.2rem, 6.8vw, 5.8rem);
+  font-size: 4rem;
   font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.09em;
-  color: var(--parchment);
 }
 
-.monogram-rule {
-  width: 32px;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.55;
-}
-
-.monogram-sig {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.34rem;
-}
-
-.monogram-sig .sig-word {
-  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
-}
+.editorial-monogram[hidden] { display: none; }
 
 .plate-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  color: var(--muted-dim);
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
 }
 
 .replay-fire-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  gap: 0.35rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--burnt-aa);
   transition: color 0.2s ease;
 }
 
-.replay-fire-btn:hover {
-  color: var(--ember);
+.replay-fire-btn:hover { color: var(--ink); }
+
+/* Right Editorial Index Margin */
+.hero-index-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+  text-align: right;
+}
+
+.index-num {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--copper-aa);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-disciplines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   Section 03: About (Poised Parchment Editorial Sheet inside Deep Charcoal)
+   Section 03: Introduction / About (Soft Parchment #E8DFD0)
    ========================================================================== */
 .intro {
-  background: var(--bg);
-  padding-top: clamp(2rem, 4vw, 3.5rem);
-}
-
-.parchment-sheet {
-  position: relative;
   background: var(--parchment);
-  color: var(--ink);
-  border-radius: var(--radius-xs);
-  padding: clamp(2.2rem, 5.2vw, 4.75rem);
-  overflow: hidden;
-}
-
-.parchment-sheet::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('../assets/textures/parchment-grain.webp');
-  background-size: 320px 320px;
-  opacity: 0.14;
-  pointer-events: none;
-}
-
-.sheet-meta {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--line-dark);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .intro-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: clamp(2.2rem, 5.5vw, 5.5rem);
-  margin-top: clamp(2.4rem, 4.5vw, 3.8rem);
+  gap: clamp(2.4rem, 5.5vw, 5.5rem);
+  margin-top: clamp(2.6rem, 5vw, 4.2rem);
   align-items: start;
-}
-
-.intro-heading {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: clamp(2.25rem, 4.4vw, 3.9rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-  color: var(--ink);
 }
 
 .intro-copy {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
+  max-width: 560px;
 }
 
 .large-copy {
   margin: 0;
   font-family: var(--font-head);
-  font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+  font-size: clamp(1.24rem, 1.9vw, 1.55rem);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.38;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -786,45 +665,45 @@ figure {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.22em;
-  color: var(--ember-on-light);
+  color: var(--burnt-aa);
 }
 
 .intro-copy > p:not(.large-copy) {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.78;
-  color: var(--ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
 }
 
 .intro-traits {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin-top: 0.6rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line-dark);
+  gap: 1.2rem;
+  margin-top: 0.55rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid var(--line);
 }
 
 .intro-traits strong {
   display: block;
   font-family: var(--font-head);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 0.25rem;
 }
 
 .intro-traits span {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   Section 04: Selected Work (Cohesive Charcoal Canvas)
+   Section 04: Selected Work (Warm Ivory #F5F0E7 — Immediately After About!)
    ========================================================================== */
 .work {
-  background: var(--bg);
+  background: var(--ivory);
 }
 
 .work-header {
@@ -832,24 +711,25 @@ figure {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: end;
   gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: clamp(2.4rem, 4.6vw, 3.8rem);
+  margin-top: clamp(2.5rem, 4.8vw, 4rem);
 }
 
 .work-header-note {
   margin: 0;
-  max-width: 390px;
+  max-width: 400px;
   justify-self: end;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.72;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   Section 05: Services (Subtle Warm Surface Shift)
+   Section 05: Services (Soft Parchment #E8DFD0)
    ========================================================================== */
 .services {
-  background: var(--surface);
+  background: var(--parchment);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .services-header {
@@ -857,36 +737,40 @@ figure {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: end;
   gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: clamp(2.4rem, 4.6vw, 3.8rem);
+  margin-top: clamp(2.5rem, 4.8vw, 4rem);
 }
 
 .services-note {
   margin: 0;
-  max-width: 380px;
+  max-width: 390px;
   justify-self: end;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.72;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
-   Section 06: Process
+   Section 06: Process (Warm Ivory #F5F0E7)
    ========================================================================== */
 .process {
-  background: var(--bg);
-  border-top: 1px solid var(--line);
+  background: var(--ivory);
 }
 
 .process .section-heading {
-  margin-top: clamp(2.4rem, 4.6vw, 3.8rem);
+  margin-top: clamp(2.5rem, 4.8vw, 4rem);
 }
 
 /* ==========================================================================
-   Section 07: Contact (Architectural Ledger — Zero Orbs, Zero Clutter)
+   Section 07: Contact (Warm Ivory #F5F0E7 with Bold Ink Rule)
    ========================================================================== */
 .contact {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--ivory);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+.contact-kicker {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.15rem;
 }
 
 .contact-layout {
@@ -904,12 +788,12 @@ figure {
   font-weight: 600;
   line-height: 0.92;
   letter-spacing: -0.056em;
-  color: var(--parchment);
+  color: var(--ink);
 }
 
 .contact-title em {
   font-style: normal;
-  color: var(--ember);
+  color: var(--burnt);
 }
 
 .contact-lead {
@@ -917,14 +801,13 @@ figure {
   max-width: 420px;
   font-size: 0.98rem;
   line-height: 1.72;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .contact-cta-row {
   margin-top: clamp(1.7rem, 2.8vw, 2.3rem);
 }
 
-/* Clean Architectural Ledger Rows (instead of boxy cards) */
 .contact-ledger {
   border-top: 1px solid var(--line-strong);
 }
@@ -932,7 +815,7 @@ figure {
 .ledger-row {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
   padding-block: 1.25rem;
   border-bottom: 1px solid var(--line);
 }
@@ -941,7 +824,7 @@ figure {
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--gold);
+  color: var(--copper-aa);
 }
 
 .ledger-email-wrap {
@@ -955,16 +838,14 @@ figure {
 .ledger-value {
   font-family: var(--font-head);
   font-size: clamp(1.05rem, 1.5vw, 1.28rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--parchment);
+  color: var(--ink);
   word-break: break-word;
   transition: color 0.2s ease;
 }
 
-.ledger-value:hover {
-  color: var(--ember);
-}
+.ledger-value:hover { color: var(--burnt-aa); }
 
 .ledger-socials {
   display: flex;
@@ -978,38 +859,33 @@ figure {
   gap: 0.45rem;
   font-family: var(--font-head);
   font-size: 1.02rem;
-  font-weight: 500;
-  color: var(--parchment);
+  font-weight: 600;
+  color: var(--ink);
   transition: color 0.2s ease;
 }
 
 .ledger-social-link svg {
-  color: var(--ember);
+  color: var(--burnt-aa);
   transition: transform 0.22s var(--ease-out);
 }
 
-.ledger-social-link:hover {
-  color: var(--ember);
-}
-
-.ledger-social-link:hover svg {
-  transform: translate(1.5px, -1.5px);
-}
+.ledger-social-link:hover { color: var(--burnt-aa); }
+.ledger-social-link:hover svg { transform: translate(1.5px, -1.5px); }
 
 .ledger-static {
   font-family: var(--font-head);
   font-size: 1.02rem;
   font-weight: 500;
-  color: var(--parchment-soft);
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   Section 08: Minimal Editorial Footer
+   Section 08: Selective Dark Contrast Footer (Ink Black #191714)
    ========================================================================== */
 .site-footer {
-  background: var(--bg-deep);
-  border-top: 1px solid var(--line);
-  padding-top: clamp(2.8rem, 4.8vw, 4rem);
+  background: var(--ink);
+  color: var(--ivory);
+  padding-top: clamp(3rem, 5vw, 4.4rem);
   padding-bottom: clamp(1.6rem, 2.8vw, 2.2rem);
 }
 
@@ -1019,17 +895,19 @@ figure {
   align-items: start;
   justify-content: space-between;
   gap: 2rem 3rem;
-  padding-bottom: clamp(2rem, 3.8vw, 3rem);
-  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(2.2rem, 3.8vw, 3.2rem);
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .footer-name {
   font-family: var(--font-head);
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--parchment);
+  color: var(--ivory);
 }
+
+.footer-accent { color: var(--burnt); }
 
 .footer-signature {
   display: flex;
@@ -1038,8 +916,16 @@ figure {
   margin: 0.35rem 0 0;
 }
 
-.footer-signature .sig-word {
-  font-size: 1.48rem;
+.footer-sig-prefix {
+  font-size: 0.78rem;
+  color: var(--warm-grey);
+}
+
+.footer-sig-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.52rem;
+  color: var(--ivory);
 }
 
 .footer-nav,
@@ -1052,35 +938,33 @@ figure {
 .footer-nav a,
 .footer-socials a {
   font-size: 0.86rem;
-  color: var(--muted);
+  color: var(--warm-grey);
   transition: color 0.2s ease;
 }
 
 .footer-nav a:hover,
-.footer-socials a:hover {
-  color: var(--parchment);
-}
+.footer-socials a:hover { color: var(--ivory); }
 
 .back-to-top {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.56rem 0.9rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.56rem 0.95rem;
+  border: 1px solid rgba(245, 240, 231, 0.24);
   border-radius: var(--radius-xs);
   font-family: var(--font-head);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: var(--ivory);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .back-to-top:hover {
-  border-color: var(--ember);
-  background: var(--ember);
-  color: var(--bg);
+  border-color: var(--burnt);
+  background: var(--burnt);
+  color: var(--ivory);
 }
 
 .footer-bottom {
@@ -1090,5 +974,5 @@ figure {
   gap: 0.6rem 1.5rem;
   padding-top: 1.35rem;
   font-size: 0.74rem;
-  color: var(--muted-dim);
+  color: var(--warm-grey);
 }

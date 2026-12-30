@@ -1,12 +1,23 @@
 /* ==========================================================================
-   Dynamic JSON-Powered Selected Work Showcase
-   Supports four distinct editorial layouts driven by data/projects.json
+   Bulletproof JSON-Powered Selected Work Renderer
+   - Uses repository-relative URLs safely resolved for GitHub Pages (/Portfolio/)
+     AND local servers (handles URLs with or without trailing slash).
+   - Never traps project cards at opacity: 0 — always renders visibly.
+   - Always shows explicit loading, empty, or error states.
    ========================================================================== */
 
 (() => {
-  const DATA_URL = 'data/projects.json';
   const LAYOUT_CYCLE = ['panoramic', 'split-right', 'offset-left', 'gallery'];
-  const ACCENT_CYCLE = ['warm', 'charcoal', 'amber', 'parchment'];
+
+  const resolveRepoUrl = relativePath => {
+    const clean = String(relativePath || '').replace(/^\/+/, '');
+    const { origin, pathname } = window.location;
+    // Ensure directory base ends with '/' even if visitor loaded '/Portfolio' without trailing slash
+    const dir = pathname.endsWith('/') || pathname.includes('.')
+      ? pathname.replace(/[^/]*$/, '')
+      : `${pathname}/`;
+    return `${origin}${dir}${clean}`;
+  };
 
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
@@ -48,13 +59,13 @@
     const description = escapeHTML(project.description || '');
     const status = escapeHTML(project.status || 'Live project');
     const layout = escapeHTML(project.layout || LAYOUT_CYCLE[index % LAYOUT_CYCLE.length]);
-    const accent = escapeHTML(project.accent || ACCENT_CYCLE[index % ACCENT_CYCLE.length]);
     const tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : [];
-    const imageSrc = typeof project.image === 'string' ? project.image.trim() : '';
+    const rawImg = typeof project.image === 'string' ? project.image.trim() : '';
+    const resolvedImg = rawImg ? (/^https?:\/\//i.test(rawImg) ? rawImg : rawImg.replace(/^\/+/, '')) : '';
     const imageAlt = escapeHTML(project.imageAlt || `Screenshot of ${project.name} website`);
     const width = Number(project.imageWidth) || 1280;
     const height = Number(project.imageHeight) || 800;
-    const displayHost = escapeHTML(safeUrl ? formatDisplayUrl(safeUrl) : 'unavailable');
+    const displayHost = escapeHTML(safeUrl ? formatDisplayUrl(safeUrl) : 'live-project');
     const linkAttrs = safeUrl
       ? `href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer"`
       : 'href="#contact"';
@@ -62,9 +73,9 @@
       ? `Open ${name} live website in a new tab`
       : `Inquire about ${name}`;
 
-    const mediaInner = imageSrc
+    const mediaInner = resolvedImg
       ? `<img
-          src="${escapeHTML(imageSrc)}"
+          src="${escapeHTML(resolvedImg)}"
           alt="${imageAlt}"
           width="${width}"
           height="${height}"
@@ -81,7 +92,7 @@
         </div>`;
 
     const tagsHTML = tags.length
-      ? `<ul class="project-tags" aria-label="Technologies and focus">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
+      ? `<ul class="project-tags" aria-label="Technologies">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
       : '';
 
     const bodyHTML = layout === 'panoramic'
@@ -98,7 +109,7 @@
           <div class="project-body-right">
             <p class="project-description">${description}</p>
             <a class="project-link" ${linkAttrs}>
-              <span>${safeUrl ? 'Visit live website' : 'Discuss project'}</span>
+              <span>${safeUrl ? 'View live project' : 'Discuss project'}</span>
               ${arrowIcon}
             </a>
           </div>
@@ -113,14 +124,14 @@
           <p class="project-description">${description}</p>
           ${tagsHTML}
           <a class="project-link" ${linkAttrs}>
-            <span>${safeUrl ? 'Visit live website' : 'Discuss project'}</span>
+            <span>${safeUrl ? 'View live project' : 'Discuss project'}</span>
             ${arrowIcon}
           </a>
         </div>`;
 
     return `
-      <article class="project-item reveal" data-layout="${layout}" data-category="${category}">
-        <a class="project-media" data-accent="${accent}" ${linkAttrs} aria-label="${mediaAria}">
+      <article class="project-item" data-layout="${layout}" data-category="${category}">
+        <a class="project-media" ${linkAttrs} aria-label="${mediaAria}">
           <div class="project-screen">${mediaInner}</div>
           <div class="project-frame-bar">
             <span>${displayHost}</span>
@@ -178,8 +189,8 @@
     });
   };
 
-  const renderErrorState = (grid, message) => {
-    grid.innerHTML = `<div class="projects-state projects-error"><p>${escapeHTML(message)}</p></div>`;
+  const renderState = (grid, type, message) => {
+    grid.innerHTML = `<div class="projects-state projects-${type}"><p>${escapeHTML(message)}</p></div>`;
   };
 
   window.loadPortfolioProjects = async () => {
@@ -187,27 +198,46 @@
     const filterHost = document.getElementById('project-filters');
     if (!grid || !filterHost) return;
 
-    try {
-      const response = await fetch(DATA_URL, { headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
-      if (!payload || !Array.isArray(payload.projects)) throw new Error('Invalid JSON structure.');
+    const candidates = [resolveRepoUrl('data/projects.json'), './data/projects.json'];
 
-      const validProjects = payload.projects.filter(item => item && typeof item === 'object' && item.name);
-      if (!validProjects.length) {
-        filterHost.innerHTML = '';
-        renderErrorState(grid, 'New projects are being prepared and will appear here shortly.');
-        return;
+    let payload = null;
+    let lastError = null;
+
+    for (const url of candidates) {
+      try {
+        const response = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`HTTP ${response.status} at ${url}`);
+        payload = await response.json();
+        break;
+      } catch (err) {
+        lastError = err;
       }
-
-      grid.innerHTML = validProjects.map(buildProjectMarkup).join('');
-      attachImageFallbacks(grid);
-      buildFilters(filterHost, grid, validProjects);
-      window.observeReveals?.(grid);
-    } catch (error) {
-      console.error('[projects.js]', error);
-      filterHost.innerHTML = '';
-      renderErrorState(grid, 'Selected work is temporarily unavailable right now. Please refresh or check back shortly.');
     }
+
+    if (!payload) {
+      console.error('[projects.js] Failed to load project records:', lastError);
+      filterHost.innerHTML = '';
+      renderState(grid, 'error', 'Unable to load the project gallery right now. Please refresh the page.');
+      return;
+    }
+
+    const list = Array.isArray(payload) ? payload : (Array.isArray(payload.projects) ? payload.projects : null);
+    if (!list) {
+      console.error('[projects.js] Unexpected JSON schema:', payload);
+      filterHost.innerHTML = '';
+      renderState(grid, 'error', 'Project records could not be read due to an unexpected format.');
+      return;
+    }
+
+    const validProjects = list.filter(item => item && typeof item === 'object' && item.name);
+    if (!validProjects.length) {
+      filterHost.innerHTML = '';
+      renderState(grid, 'empty', 'No projects are listed yet. New work will appear here shortly.');
+      return;
+    }
+
+    grid.innerHTML = validProjects.map(buildProjectMarkup).join('');
+    attachImageFallbacks(grid);
+    buildFilters(filterHost, grid, validProjects);
   };
 })();
