@@ -1,12 +1,12 @@
 {
-  "version": 2,
+  "version": 3,
   "projects": [
     {
       "id": "momo-mania",
       "name": "Momo Mania",
       "category": "Food & Hospitality",
       "categoryShort": "FOOD & HOSPITALITY",
-      "description": "A restaurant showcase concept built around hand-folded momos, house chutney, 67 illustrative menu entries across 11 categories, and an interactive digital menu book with custom cursor and sauce interactions.",
+      "description": "A fictional food-brand website exploring restaurant presentation, warm editorial visual identity, and an interactive digital menu experience with 67 illustrative entries.",
       "status": "Concept showcase",
       "accent": "warm",
       "tags": [
@@ -17,7 +17,7 @@
       ],
       "url": "https://sankha1769.github.io/MOMO-MANIA/",
       "image": "assets/images/momo-mania.webp",
-      "imageAlt": "Screenshot of the Momo Mania website showing a bamboo steamer of hand-folded momos with house chutney under warm editorial lighting",
+      "imageAlt": "Screenshot of the Momo Mania live website showing hand-folded momos in a bamboo steamer with house chutney",
       "imageWidth": 1280,
       "imageHeight": 800,
       "featured": true
@@ -27,9 +27,9 @@
       "name": "Infinity Gym",
       "category": "Fitness & Wellness",
       "categoryShort": "FITNESS & WELLNESS",
-      "description": "An industrial strength and conditioning club concept featuring training disciplines, facility highlights, coaching profiles, clear membership comparisons, and a visit and FAQ section.",
+      "description": "A gym website concept demonstrating fitness-brand presentation, facility highlights, coaching profiles, illustrative membership options, and enquiry interactions.",
       "status": "Concept demo",
-      "accent": "steel",
+      "accent": "charcoal",
       "tags": [
         "HTML",
         "CSS",
@@ -38,7 +38,7 @@
       ],
       "url": "https://sankha1769.github.io/Infinity-GYM/",
       "image": "assets/images/infinity-gym.webp",
-      "imageAlt": "Screenshot of the Infinity Gym website hero showcasing a strength training floor with dramatic red and charcoal lighting",
+      "imageAlt": "Screenshot of the Infinity Gym live website hero showcasing an industrial strength training floor",
       "imageWidth": 1280,
       "imageHeight": 800,
       "featured": true
@@ -46,20 +46,20 @@
     {
       "id": "ajay-da-tea-shop",
       "name": "Ajay Da's Tea Shop",
-      "category": "Local Business",
-      "categoryShort": "LOCAL BUSINESS",
-      "description": "A Kolkata tea-stall website blending a Bengali-inspired visual identity with a menu board, shop story (Kotha), neighborhood culture section, and opening hours and location details.",
+      "category": "Business Websites",
+      "categoryShort": "BUSINESS WEBSITES",
+      "description": "A tea-stall website blending a Bengali-inspired visual identity with a structured menu board, shop story section, and visit information.",
       "status": "Business website",
       "accent": "amber",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript",
-        "Local Business"
+        "Menu Board"
       ],
       "url": "https://sankho1769.github.io/Ajay-Da-Tea-Shop/",
       "image": "assets/images/ajay-da-tea-shop.webp",
-      "imageAlt": "Screenshot of Ajay Da's Tea Stall website featuring Bengali greeting typography, masala chai photography, and warm snack cards",
+      "imageAlt": "Screenshot of Ajay Da's Tea Stall website displaying Bengali greeting typography, masala chai, and snack photography",
       "imageWidth": 1280,
       "imageHeight": 800,
       "featured": true
@@ -69,14 +69,14 @@
       "name": "Sayan Mondal Portfolio",
       "category": "Personal Portfolio",
       "categoryShort": "PERSONAL PORTFOLIO",
-      "description": "A personal portfolio for a Hospitality Management student at IIHM Kolkata with food production training in Kolkata and France, presenting journey, culinary craft gallery, kitchen experience, profile, and contact details.",
+      "description": "A personal portfolio website built for Sayan Mondal, a Hospitality Management student, presenting his education, culinary craft gallery, kitchen training experience, and contact links.",
       "status": "Portfolio website",
-      "accent": "stone",
+      "accent": "parchment",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript",
-        "Personal Portfolio"
+        "Portfolio"
       ],
       "url": "https://sankho1769.github.io/Sayan_Mondal_Portfolio/",
       "image": "assets/images/sayan-mondal-portfolio.webp",

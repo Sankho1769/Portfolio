@@ -5,7 +5,7 @@
 
 (() => {
   const DATA_URL = 'data/projects.json';
-  const ACCENT_CYCLE = ['warm', 'steel', 'amber', 'stone'];
+  const ACCENT_CYCLE = ['warm', 'charcoal', 'amber', 'parchment'];
 
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
@@ -199,7 +199,7 @@
 
       if (!validProjects.length) {
         filterHost.innerHTML = '';
-        renderErrorState(grid, 'No projects have been added to data/projects.json yet.');
+        renderErrorState(grid, 'New projects are being prepared and will appear here shortly.');
         return;
       }
 
@@ -212,7 +212,7 @@
       filterHost.innerHTML = '';
       renderErrorState(
         grid,
-        'Project showcase could not be loaded right now. Please serve this site over a local HTTP server (e.g. VS Code Live Server) and ensure data/projects.json is valid.'
+        'Selected work is temporarily unavailable right now. Please refresh the page or check back shortly.'
       );
     }
   };

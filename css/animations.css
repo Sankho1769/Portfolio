@@ -2,12 +2,6 @@
    Motion, Keyframes, Reveal System & Reduced Motion
    ========================================================================== */
 
-@keyframes loaderFill {
-  to {
-    width: 100%;
-  }
-}
-
 @keyframes pulseRing {
   0% {
     transform: scale(0.8);
@@ -47,7 +41,6 @@
   }
 }
 
-/* Masked hero headline entrance */
 .line-mask {
   display: block;
   overflow: hidden;
@@ -65,18 +58,17 @@
 }
 
 .js-enabled body.loaded .line-mask:nth-child(2) .title-line {
-  animation-delay: 0.1s;
+  animation-delay: 0.09s;
 }
 
 .js-enabled body.loaded .line-mask:nth-child(3) .title-line {
-  animation-delay: 0.2s;
+  animation-delay: 0.18s;
 }
 
-/* Scroll reveal (only hides when JS is active so no-JS remains readable) */
 .js-enabled .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transform: translateY(22px);
+  transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
 }
 
 .js-enabled .reveal.visible {
@@ -84,14 +76,12 @@
   transform: translateY(0);
 }
 
-/* Slight stagger for process steps */
 .js-enabled .process-step.reveal {
   transition-delay: calc(var(--step-index, 0) * 75ms);
 }
 
-/* Service panel fade-in on expand */
 .service-detail.is-animating {
-  animation: detailReveal 0.32s var(--ease-out);
+  animation: detailReveal 0.3s var(--ease-out);
 }
 
 @keyframes detailReveal {
@@ -105,7 +95,6 @@
   }
 }
 
-/* Respect reduced motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

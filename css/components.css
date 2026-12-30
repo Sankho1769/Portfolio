@@ -1,6 +1,6 @@
 /* ==========================================================================
    UI Components: Buttons, Links, Project Showcase, Services, Timeline,
-   Contact Cards, Mobile Drawer, Loader, Cursor & Toast
+   Contact Cards, Mobile Drawer, Paper-Burn Overlay, Cursor & Toast
    ========================================================================== */
 
 /* Buttons */
@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 0.8rem;
   min-height: 48px;
   padding: 0.88rem 1.45rem;
   border-radius: var(--radius-xs);
@@ -24,48 +24,37 @@
   transition: transform 0.25s var(--ease-out);
 }
 
-.button-lime {
-  background: var(--lime);
-  color: var(--ink);
-  border: 1px solid var(--lime);
+.button-ember {
+  background: var(--ember);
+  color: var(--bg);
+  border: 1px solid var(--ember);
 }
 
-.button-lime:hover {
-  background: var(--lime-hover);
-  border-color: var(--lime-hover);
+.button-ember:hover {
+  background: var(--ember-hover);
+  border-color: var(--ember-hover);
 }
 
-.button-lime:hover .icon-arrow {
+.button-ember:hover .icon-arrow {
   transform: translate(2px, 2px);
+}
+
+.button-ember:hover .icon:not(.icon-arrow) {
+  transform: translate(2px, -2px);
 }
 
 .button-ghost {
   background: transparent;
-  color: var(--text);
+  color: var(--parchment);
   border: 1px solid var(--line-strong);
 }
 
 .button-ghost:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .button-ghost:hover .icon {
-  transform: translate(2px, -2px);
-}
-
-.button-dark {
-  background: var(--ink);
-  color: var(--text);
-  border: 1px solid var(--ink);
-}
-
-.button-dark:hover {
-  background: #272d22;
-  border-color: #272d22;
-}
-
-.button-dark:hover svg {
   transform: translate(2px, -2px);
 }
 
@@ -84,18 +73,18 @@
   font-family: var(--font-head);
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--text);
+  color: var(--parchment);
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .under-link svg {
-  color: var(--lime);
+  color: var(--ember);
   transition: transform 0.25s var(--ease-out);
 }
 
 .under-link:hover {
-  color: var(--lime);
-  border-color: var(--lime);
+  color: var(--ember);
+  border-color: var(--ember);
 }
 
 .under-link:hover svg {
@@ -104,16 +93,16 @@
 
 .under-link-dark {
   color: var(--ink);
-  border-bottom-color: rgba(20, 23, 18, 0.35);
+  border-bottom-color: rgba(23, 20, 17, 0.35);
 }
 
 .under-link-dark svg {
-  color: #4f692f;
+  color: var(--ember-on-light);
 }
 
 .under-link-dark:hover {
-  color: #364a1f;
-  border-color: #364a1f;
+  color: var(--ember-on-light);
+  border-color: var(--ember-on-light);
 }
 
 /* Mobile Navigation Drawer */
@@ -121,7 +110,7 @@
   position: fixed;
   inset: 0;
   z-index: 75;
-  background: #101114;
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   padding: calc(var(--header-h) + 2rem) var(--gutter) 2rem;
@@ -150,7 +139,7 @@
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: var(--muted-dim);
+  color: var(--gold);
 }
 
 .mobile-nav-list {
@@ -170,7 +159,7 @@
   font-size: clamp(1.7rem, 7vw, 2.35rem);
   font-weight: 500;
   letter-spacing: -0.04em;
-  color: var(--text);
+  color: var(--parchment);
   transition: color 0.2s ease, padding-left 0.25s var(--ease-out);
 }
 
@@ -179,12 +168,12 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--lime);
+  color: var(--ember);
 }
 
 .mobile-nav-list li a:hover,
 .mobile-nav-list li a:active {
-  color: var(--lime);
+  color: var(--ember);
   padding-left: 0.5rem;
 }
 
@@ -196,11 +185,23 @@
 }
 
 .mobile-nav-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
   margin: 0;
-  text-align: center;
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  color: var(--muted-dim);
+}
+
+.sig-inline-prefix {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.sig-inline-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--parchment);
 }
 
 /* ==========================================================================
@@ -217,14 +218,13 @@
 .project-filter {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   min-height: 40px;
   padding: 0.55rem 1rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
   background: transparent;
-  color: var(--text-soft);
-  font-family: var(--font-body);
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 500;
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
@@ -239,19 +239,19 @@
 }
 
 .project-filter:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--gold);
+  color: var(--parchment);
 }
 
 .project-filter.active {
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--parchment);
+  border-color: var(--parchment);
   color: var(--ink);
   font-weight: 600;
 }
 
 .project-filter.active small {
-  color: #354720;
+  color: var(--ember-on-light);
 }
 
 /* ==========================================================================
@@ -277,7 +277,6 @@
   border-bottom: 0;
 }
 
-/* Alternate visual/content sides on desktop for editorial rhythm */
 .project-item.is-reversed {
   grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
 }
@@ -294,47 +293,45 @@
   display: none !important;
 }
 
-/* Project visual frame */
 .project-media {
   display: block;
   position: relative;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  padding: clamp(0.95rem, 2.2vw, 1.9rem) clamp(0.95rem, 2.2vw, 1.9rem) 0;
+  padding: clamp(0.95rem, 2.2vw, 1.85rem) clamp(0.95rem, 2.2vw, 1.85rem) 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  transition: border-color 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  transition: border-color 0.35s var(--ease-out);
 }
 
-/* Subtle project-specific surface tones while keeping cohesive dark system */
+/* Subtle warm-palette frame variation */
 .project-media[data-accent="warm"] {
-  background: linear-gradient(155deg, #241d17 0%, #171412 100%);
+  background: linear-gradient(155deg, #2b2019 0%, #171310 100%);
 }
 
-.project-media[data-accent="steel"] {
-  background: linear-gradient(155deg, #241918 0%, #15171b 100%);
+.project-media[data-accent="charcoal"] {
+  background: linear-gradient(155deg, #251d1b 0%, #141210 100%);
 }
 
 .project-media[data-accent="amber"] {
-  background: linear-gradient(155deg, #282118 0%, #181716 100%);
+  background: linear-gradient(155deg, #2c2318 0%, #181410 100%);
 }
 
-.project-media[data-accent="stone"] {
-  background: linear-gradient(155deg, #23221f 0%, #16171a 100%);
+.project-media[data-accent="parchment"] {
+  background: linear-gradient(155deg, #29231d 0%, #161412 100%);
 }
 
 .project-media:hover {
-  border-color: rgba(184, 243, 107, 0.38);
+  border-color: rgba(240, 120, 69, 0.45);
 }
 
-/* Minimal browser chrome framing the authentic website screenshot */
 .project-browser-frame {
   position: relative;
   border-radius: 5px 5px 0 0;
   overflow: hidden;
-  background: #0e1014;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0f0e0c;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
+  border: 1px solid rgba(241, 231, 214, 0.1);
   border-bottom: 0;
   transition: transform 0.6s var(--ease-out);
   transform-origin: center bottom;
@@ -351,8 +348,8 @@
   gap: 0.75rem;
   height: 30px;
   padding: 0 12px;
-  background: #1b1e24;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: #1c1815;
+  border-bottom: 1px solid rgba(241, 231, 214, 0.08);
 }
 
 .browser-dots {
@@ -366,7 +363,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(241, 231, 214, 0.18);
 }
 
 .browser-url {
@@ -388,7 +385,7 @@
 }
 
 .project-media:hover .browser-ext {
-  color: var(--lime);
+  color: var(--ember);
   transform: translate(1.5px, -1.5px);
 }
 
@@ -397,7 +394,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #14161b;
+  background: #161310;
 }
 
 .project-screen img {
@@ -412,7 +409,6 @@
   transform: scale(1.03);
 }
 
-/* Fallback if an image is missing or fails to load */
 .project-screen-fallback {
   position: absolute;
   inset: 0;
@@ -420,23 +416,23 @@
   place-items: center;
   padding: 2rem;
   text-align: center;
-  background: linear-gradient(145deg, #1f2228, #121418);
+  background: linear-gradient(145deg, #27201b, #141210);
   color: var(--muted);
 }
 
 .project-screen-fallback strong {
   display: block;
   font-family: var(--font-head);
-  font-size: 1.5rem;
-  color: var(--text);
+  font-size: 1.45rem;
+  color: var(--parchment);
   margin-bottom: 0.35rem;
 }
 
 .project-screen-fallback span {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--gold);
 }
 
 .project-open-badge {
@@ -450,22 +446,21 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--lime);
-  color: var(--ink);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  background: var(--ember);
+  color: var(--bg);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
   transition: transform 0.32s var(--ease-out), background-color 0.25s ease;
 }
 
 .project-media:hover .project-open-badge {
   transform: rotate(45deg) scale(1.06);
-  background: var(--lime-hover);
+  background: var(--ember-hover);
 }
 
-/* Project metadata column */
 .project-body {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 1.05rem;
   min-width: 0;
 }
 
@@ -489,31 +484,31 @@
 
 .project-status {
   padding: 0.3rem 0.62rem;
-  border: 1px solid rgba(184, 243, 107, 0.3);
+  border: 1px solid rgba(223, 169, 104, 0.38);
   border-radius: var(--radius-xs);
-  background: rgba(184, 243, 107, 0.06);
+  background: rgba(223, 169, 104, 0.08);
   font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--lime);
+  color: var(--gold);
 }
 
 .project-title {
   margin: 0;
   font-family: var(--font-head);
-  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+  font-size: clamp(1.85rem, 3vw, 2.7rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.04em;
-  color: var(--text);
+  color: var(--parchment);
 }
 
 .project-description {
   margin: 0;
   font-size: 0.94rem;
   line-height: 1.72;
-  color: var(--text-soft);
+  color: var(--muted);
 }
 
 .project-tags {
@@ -531,8 +526,8 @@
   border-radius: var(--radius-xs);
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.02);
+  color: var(--parchment-soft);
+  background: rgba(241, 231, 214, 0.03);
 }
 
 .project-link {
@@ -547,23 +542,23 @@
   font-family: var(--font-head);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text);
+  color: var(--parchment);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .project-link svg {
-  color: var(--lime);
+  color: var(--ember);
   transition: transform 0.25s var(--ease-out), color 0.25s ease;
 }
 
 .project-link:hover {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--ink);
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bg);
 }
 
 .project-link:hover svg {
-  color: var(--ink);
+  color: var(--bg);
   transform: translate(2px, -2px);
 }
 
@@ -587,8 +582,8 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  border-top-color: var(--lime);
+  border: 2px solid rgba(241, 231, 214, 0.16);
+  border-top-color: var(--ember);
   animation: spin 0.85s linear infinite;
   flex-shrink: 0;
 }
@@ -607,7 +602,7 @@
 }
 
 .service-item.is-open {
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(241, 231, 214, 0.025);
 }
 
 .service-trigger {
@@ -630,7 +625,7 @@
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--muted-dim);
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -639,13 +634,13 @@
   font-size: clamp(1.22rem, 2.25vw, 1.82rem);
   font-weight: 500;
   letter-spacing: -0.03em;
-  color: var(--text);
+  color: var(--parchment);
   transition: color 0.25s ease;
 }
 
 .service-trigger:hover .service-name,
 .service-item.is-open .service-name {
-  color: var(--lime);
+  color: var(--ember);
 }
 
 .service-summary {
@@ -672,7 +667,7 @@
   left: 50%;
   width: 10px;
   height: 1.5px;
-  background: var(--lime);
+  background: var(--ember);
   transform: translate(-50%, -50%);
   transition: transform 0.28s var(--ease-out), opacity 0.22s ease;
 }
@@ -682,7 +677,7 @@
 }
 
 .service-item.is-open .service-toggle-icon {
-  border-color: var(--lime);
+  border-color: var(--ember);
 }
 
 .service-item.is-open .service-toggle-icon::after {
@@ -710,7 +705,7 @@
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.75;
-  color: var(--text-soft);
+  color: var(--muted);
 }
 
 .service-detail-meta {
@@ -724,7 +719,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
   font-size: 0.72rem;
-  color: var(--muted);
+  color: var(--parchment-soft);
   background: var(--surface-2);
 }
 
@@ -751,7 +746,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--lime);
+  background: var(--ember);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 1.25s var(--ease-out);
@@ -797,9 +792,9 @@
 }
 
 .process-timeline.in-view .step-marker {
-  border-color: var(--lime);
-  color: var(--lime);
-  background: #141712;
+  border-color: var(--ember);
+  color: var(--ember);
+  background: #1a1511;
 }
 
 .step-content h3 {
@@ -808,7 +803,7 @@
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--text);
+  color: var(--parchment);
 }
 
 .step-content p {
@@ -819,13 +814,17 @@
 }
 
 /* ==========================================================================
-   Contact Cards
+   Contact Cards (Warm Dark Surface System)
    ========================================================================== */
 .contact-card {
   padding: 1.35rem 1.45rem;
-  border: 1px solid rgba(20, 23, 18, 0.16);
+  border: 1px solid var(--line);
   border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(18, 17, 15, 0.52);
+}
+
+.contact-card[hidden] {
+  display: none;
 }
 
 .contact-card-compact {
@@ -838,9 +837,9 @@
   display: block;
   margin-bottom: 0.65rem;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.16em;
-  color: #465436;
+  color: var(--gold);
 }
 
 .contact-email-row {
@@ -853,16 +852,16 @@
 
 .contact-email {
   font-family: var(--font-head);
-  font-size: clamp(0.95rem, 1.4vw, 1.18rem);
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--parchment);
   word-break: break-word;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .contact-email:hover {
-  opacity: 0.72;
+  color: var(--ember);
 }
 
 .copy-email-btn {
@@ -870,19 +869,19 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.42rem 0.75rem;
-  border: 1px solid rgba(20, 23, 18, 0.25);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-xs);
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.35);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  color: var(--parchment);
+  background: var(--surface-2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .copy-email-btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--lime-soft);
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bg);
 }
 
 .contact-socials {
@@ -895,12 +894,12 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.68rem 0;
-  border-top: 1px solid rgba(20, 23, 18, 0.14);
+  border-top: 1px solid var(--line);
   font-family: var(--font-head);
   font-size: 0.94rem;
   font-weight: 600;
-  color: var(--ink);
-  transition: padding-left 0.25s var(--ease-out), opacity 0.2s ease;
+  color: var(--parchment);
+  transition: padding-left 0.25s var(--ease-out), color 0.2s ease;
 }
 
 .social-row:first-child {
@@ -918,8 +917,13 @@
   gap: 0.65rem;
 }
 
+.social-row svg:last-child {
+  color: var(--ember);
+}
+
 .social-row:hover {
   padding-left: 0.4rem;
+  color: var(--ember);
 }
 
 .contact-location {
@@ -927,21 +931,17 @@
   font-family: var(--font-head);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--parchment);
 }
 
 .contact-note {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  color: var(--muted);
 }
 
 /* ==========================================================================
    Cinematic Paper-Burn Opening Overlay, Custom Cursor & Toast
    ========================================================================== */
-body.intro-active {
-  overflow: hidden;
-}
-
 .paper-burn-intro {
   position: fixed;
   inset: 0;
@@ -963,7 +963,7 @@ body.intro-active {
 .paper-burn-room {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 85% 80% at 45% 50%, #141518 0%, #090a0c 100%);
+  background: radial-gradient(ellipse 85% 80% at 45% 50%, #1b1713 0%, #0a0908 100%);
   opacity: 1;
   pointer-events: none;
   will-change: opacity;
@@ -997,12 +997,11 @@ body.intro-active {
   min-height: 36px;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
-  background: rgba(16, 17, 20, 0.82);
-  border: 1px solid rgba(243, 243, 239, 0.22);
+  background: rgba(18, 17, 15, 0.84);
+  border: 1px solid rgba(241, 231, 214, 0.24);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #f3f3ef;
-  font-family: var(--font-body);
+  color: var(--parchment);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1011,9 +1010,9 @@ body.intro-active {
 }
 
 .skip-intro-btn:hover {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--ink);
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bg);
 }
 
 /* Custom desktop pointer */
@@ -1033,34 +1032,34 @@ body.intro-active {
 .cursor-dot {
   width: 6px;
   height: 6px;
-  background: var(--lime);
+  background: var(--ember);
 }
 
 .cursor-ring {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(184, 243, 107, 0.58);
+  border: 1px solid rgba(240, 120, 69, 0.6);
   transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), background-color 0.22s ease, border-color 0.22s ease, opacity 0.25s ease;
 }
 
 .cursor-ring.is-hover {
   width: 56px;
   height: 56px;
-  background: rgba(184, 243, 107, 0.1);
-  border-color: var(--lime);
+  background: rgba(240, 120, 69, 0.12);
+  border-color: var(--ember);
 }
 
-/* Toast notification */
+/* Toast */
 .toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  z-index: 160;
+  z-index: 180;
   padding: 0.72rem 1.2rem;
   border-radius: var(--radius-xs);
   background: var(--surface-2);
-  border: 1px solid rgba(184, 243, 107, 0.35);
-  color: var(--text);
+  border: 1px solid rgba(240, 120, 69, 0.4);
+  color: var(--parchment);
   font-size: 0.82rem;
   font-weight: 500;
   box-shadow: var(--shadow-md);

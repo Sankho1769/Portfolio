@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "Shubham Banerjee",
+    "wordmark": "SB",
+    "signaturePrefix": "built with",
+    "signatureName": "sankho",
+    "role": "Creative Web Developer",
+    "location": "Kolkata, India",
+    "timezone": "Asia/Kolkata",
+    "availability": "Available for select web projects"
+  },
+  "media": {
+    "portrait": "",
+    "portraitAlt": "Portrait of Shubham Banerjee, Creative Web Developer"
+  },
+  "contact": {
+    "email": "",
+    "emailSubject": "Project Inquiry — Built with Sankho",
+    "github": "https://github.com/Sankho1769",
+    "linkedin": ""
+  },
+  "seo": {
+    "title": "Shubham Banerjee — Creative Web Developer | built with sankho.",
+    "description": "Shubham Banerjee is a creative web developer in Kolkata, India, crafting thoughtful websites, web applications, and digital experiences under the signature built with sankho."
+  }
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#101114"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(184,243,107,0.22)" stroke-width="1.5"/>
-  <text x="11" y="45" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="31" letter-spacing="-2.5" fill="#F3F3EF">SB</text>
-  <circle cx="51" cy="41" r="4.2" fill="#B8F36B"/>
+  <rect width="64" height="64" rx="14" fill="#12110F"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(223,169,104,0.28)" stroke-width="1.5"/>
+  <text x="11" y="45" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="31" letter-spacing="-2.5" fill="#F1E7D6">SB</text>
+  <circle cx="51" cy="41" r="4.2" fill="#F07845"/>
 </svg>

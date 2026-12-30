@@ -100,12 +100,12 @@
     const sw = width - padX * 2;
     const sh = height - padY * 2;
 
-    // Soft atmospheric drop shadow under the paper sheet
+    // Soft atmospheric drop shadow under the parchment sheet
     ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-    ctx.shadowBlur = tier === 'mobile' ? 24 : 46;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
+    ctx.shadowBlur = tier === 'mobile' ? 24 : 50;
     ctx.shadowOffsetY = 14;
-    ctx.fillStyle = '#f1efe8';
+    ctx.fillStyle = '#f1e7d6';
     ctx.fillRect(sx, sy, sw, sh);
     ctx.restore();
 
@@ -115,16 +115,28 @@
     ctx.rect(sx, sy, sw, sh);
     ctx.clip();
 
-    // Warm ivory off-white base with very gentle lighting falloff
+    // Warm parchment base (#F1E7D6) with gentle directional vignette
     const baseGrad = ctx.createRadialGradient(
-      sx + sw * 0.42, sy + sh * 0.42, Math.min(sw, sh) * 0.08,
-      sx + sw * 0.5, sy + sh * 0.5, Math.max(sw, sh) * 0.85
+      sx + sw * 0.4, sy + sh * 0.42, Math.min(sw, sh) * 0.08,
+      sx + sw * 0.5, sy + sh * 0.5, Math.max(sw, sh) * 0.88
     );
-    baseGrad.addColorStop(0, '#f5f3ec');
-    baseGrad.addColorStop(0.65, '#edeae1');
-    baseGrad.addColorStop(1, '#e1ddd2');
+    baseGrad.addColorStop(0, '#f5ecdd');
+    baseGrad.addColorStop(0.62, '#f1e7d6');
+    baseGrad.addColorStop(1, '#dfd1b9');
     ctx.fillStyle = baseGrad;
     ctx.fillRect(sx, sy, sw, sh);
+
+    // Optional real tiled parchment grain texture
+    if (cachedParchmentImg && cachedParchmentImg.naturalWidth > 0) {
+      const pattern = ctx.createPattern(cachedParchmentImg, 'repeat');
+      if (pattern) {
+        ctx.save();
+        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = pattern;
+        ctx.fillRect(sx, sy, sw, sh);
+        ctx.restore();
+      }
+    }
 
     // Procedural subtle cotton/rag paper grain & fibers
     const speckCount = tier === 'mobile' ? 1400 : tier === 'tablet' ? 2800 : 4800;
@@ -195,17 +207,27 @@
     ctx.fillText('CREATIVE WEB DEVELOPER', centerX, centerY - (tier === 'mobile' ? 58 : 82));
 
     // Main editorial name (scales cleanly without overflowing)
-    const nameSize = Math.max(26, Math.min(tier === 'mobile' ? 42 : 84, sw * (tier === 'mobile' ? 0.095 : 0.072)));
+    const nameSize = Math.max(26, Math.min(tier === 'mobile' ? 42 : 82, sw * (tier === 'mobile' ? 0.092 : 0.069)));
     ctx.font = `600 ${nameSize}px "Space Grotesk", sans-serif`;
     ctx.fillStyle = ink;
     if (tier === 'mobile' && sw < 420) {
       ctx.fillText('SHUBHAM', centerX, centerY - nameSize * 0.48);
-      ctx.fillText('BANERJEE', centerX, centerY + nameSize * 0.5);
+      const line2 = 'BANERJEE.';
+      ctx.fillText(line2, centerX, centerY + nameSize * 0.5);
     } else {
-      ctx.fillText('SHUBHAM BANERJEE', centerX, centerY - 6);
+      const nMain = 'SHUBHAM BANERJEE';
+      const nDot = '.';
+      const wMain = ctx.measureText(nMain).width;
+      const wDot = ctx.measureText(nDot).width;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ink;
+      ctx.fillText(nMain, centerX - (wMain + wDot) * 0.5, centerY - 6);
+      ctx.fillStyle = '#b5461e';
+      ctx.fillText(nDot, centerX - (wMain + wDot) * 0.5 + wMain, centerY - 6);
+      ctx.textAlign = 'center';
     }
 
-    // Editorial signature: "built with " (sans) + "sankho" (italic serif) + "." (lime-olive)
+    // Editorial signature: "built with " (sans) + "sankho" (italic serif) + "." (ember)
     const sigY = centerY + (tier === 'mobile' && sw < 420 ? nameSize * 1.48 : nameSize * 0.78 + 20);
     const prefixSize = tier === 'mobile' ? 12.5 : 15;
     const wordSize = tier === 'mobile' ? 30 : 44;
@@ -226,14 +248,14 @@
     const startX = centerX - totalW * 0.5;
 
     ctx.font = `500 ${prefixSize}px "DM Sans", sans-serif`;
-    ctx.fillStyle = 'rgba(23, 24, 27, 0.58)';
+    ctx.fillStyle = 'rgba(23, 20, 17, 0.58)';
     ctx.fillText(prefixText, startX, sigY);
 
     ctx.font = `italic 400 ${wordSize}px "Instrument Serif", Georgia, serif`;
     ctx.fillStyle = ink;
     ctx.fillText(wordText, startX + prefixW, sigY + 1);
 
-    ctx.fillStyle = '#5c8523';
+    ctx.fillStyle = '#b5461e';
     ctx.fillText(dotText, startX + prefixW + wordW, sigY + 1);
 
     // Bottom rail
@@ -261,6 +283,18 @@
   let activeRaf = null;
   let activeRunId = 0;
   let keydownHandler = null;
+  let cachedParchmentImg = null;
+
+  const preloadParchment = () => {
+    if (cachedParchmentImg) return Promise.resolve(cachedParchmentImg);
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => { cachedParchmentImg = img; resolve(img); };
+      img.onerror = () => resolve(null);
+      img.src = 'assets/textures/parchment-grain.webp';
+      setTimeout(() => resolve(cachedParchmentImg), 300);
+    });
+  };
 
   const stopPlayback = () => {
     if (activeRaf) {
@@ -340,12 +374,13 @@
     if (room) room.style.opacity = '1';
     document.body.classList.add('intro-active');
 
-    // Wait briefly for web fonts so typography on the paper sheet is crisp
-    if (document.fonts && document.fonts.ready) {
-      try {
-        await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 450))]);
-      } catch {}
-    }
+    // Wait briefly for web fonts & subtle parchment texture
+    await Promise.all([
+      preloadParchment(),
+      document.fonts && document.fonts.ready
+        ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 420))]).catch(() => {})
+        : Promise.resolve()
+    ]);
     if (runId !== activeRunId) return;
 
     const tier = getDeviceTier();
