@@ -39,15 +39,6 @@
     return null;
   };
 
-  const formatHost = url => {
-    try {
-      const parsed = new URL(url);
-      return `${parsed.hostname}${parsed.pathname}`.replace(/\/$/, '');
-    } catch {
-      return 'live-project';
-    }
-  };
-
   const resolveImg = raw => {
     const s = typeof raw === 'string' ? raw.trim() : '';
     if (!s) return '';
@@ -135,7 +126,7 @@
       : `<div class="film-thumb-fallback"><div><strong>${name}</strong><span>${categoryShort}</span></div></div>`;
 
     const tagsHTML = tags.length
-      ? `<ul class="project-tags" aria-label="Technologies">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
+      ? `<ul class="project-tags" aria-label="Highlights">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
       : '';
 
     return `
@@ -164,6 +155,8 @@
       </article>`;
   };
 
+  let spotlightTimer = null;
+
   const renderSpotlight = (host, project, index, total) => {
     if (!host || !project) return;
     const safeUrl = validateUrl(project.url);
@@ -178,7 +171,7 @@
     const w = Number(project.imageWidth) || 1280;
     const h = Number(project.imageHeight) || 800;
     const tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : [];
-    const displayHost = escapeHTML(safeUrl ? formatHost(safeUrl) : 'live-project');
+    const barLabel = escapeHTML(safeUrl ? `${project.name.toUpperCase()} · VIEW LIVE PROJECT` : `${project.name.toUpperCase()} · DETAILS`);
     const isHome = document.getElementById('contact') !== null;
     const contactHref = isHome ? '#contact' : 'index.html#contact';
     const linkAttrs = safeUrl
@@ -186,7 +179,7 @@
       : `href="${contactHref}"`;
 
     const tagsHTML = tags.length
-      ? `<ul class="project-tags" aria-label="Technologies">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
+      ? `<ul class="project-tags" aria-label="Highlights">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
       : '';
 
     const mediaHTML = imgSrc
@@ -206,14 +199,20 @@
           <div><dt>Focus</dt><dd>${tags.slice(0, 2).map(escapeHTML).join(', ') || 'Responsive Web'}</dd></div>
         </dl>`;
 
+    if (spotlightTimer) {
+      clearTimeout(spotlightTimer);
+      spotlightTimer = null;
+    }
+
     host.classList.add('is-switching');
-    window.setTimeout(() => {
+    spotlightTimer = window.setTimeout(() => {
+      spotlightTimer = null;
       host.innerHTML = `
         <a class="spotlight-media" ${linkAttrs} aria-label="Open ${name} live website in a new tab">
           <div class="spotlight-screen">${mediaHTML}</div>
           <div class="project-frame-bar">
-            <span>${displayHost}</span>
-            <span class="project-frame-arrow">${safeUrl ? 'Open live' : 'Details'} ${arrowSvg}</span>
+            <span>${barLabel}</span>
+            <span class="project-frame-arrow">${safeUrl ? 'Open' : 'Details'} ${arrowSvg}</span>
           </div>
         </a>
         <div class="spotlight-body">

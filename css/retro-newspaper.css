@@ -298,6 +298,7 @@ body::before {
   padding: 0.4rem 0 0.4rem 1.15rem;
   font-family: var(--font-news);
   font-style: italic;
+  max-width: 440px;
 }
 
 /* Chapter 03 — Clipped Vintage Press Mosaic */
@@ -398,7 +399,7 @@ body::before {
 }
 
 .inquiry-card {
-  background: var(--parchment);
+  background: var(--ivory);
   border: 1.5px dashed var(--ink);
   outline: 1px solid var(--line-strong);
   outline-offset: -8px;
@@ -416,7 +417,7 @@ body::before {
 .inquiry-field select,
 .inquiry-field textarea {
   border: 1px solid var(--ink);
-  background: var(--ivory);
+  background: var(--parchment);
 }
 
 /* Projects Archive Page — Classic Broadsheet Contact Sheet */
@@ -444,7 +445,19 @@ body::before {
 }
 
 /* Responsive Masthead Tuning */
+@media (min-width: 1025px) {
+  .hero-spread {
+    align-items: center;
+  }
+  .portrait-frame {
+    max-height: clamp(320px, 50svh, 460px);
+  }
+}
+
 @media (max-width: 599px) {
+  .hero-rail {
+    gap: 0.45rem 1rem;
+  }
   .masthead-title {
     font-size: clamp(1.95rem, 9.6vw, 2.9rem);
   }

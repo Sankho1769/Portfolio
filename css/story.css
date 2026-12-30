@@ -358,7 +358,7 @@
   color: var(--ink-soft);
 }
 
-/* Process sits on Parchment band between Ivory Ch 06 and Ivory Ch 08 */
+/* Process sits on Parchment band between Ivory Ch 06 and Ivory FAQ */
 .process--story {
   background: var(--parchment);
   border-top: 1px solid var(--line);
@@ -367,6 +367,18 @@
 
 .process--story .step-content {
   background: var(--ivory);
+}
+
+/* FAQ sits on Ivory between Parchment Process and Parchment Contact */
+.faq--story {
+  background: var(--ivory);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Chapter 08 Contact sits on Parchment so the dashed Coupon Box stands out */
+.contact--story {
+  background: var(--parchment);
 }
 
 /* Contact CTA row spacing */

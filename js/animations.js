@@ -376,7 +376,7 @@
     cy += 6;
     ctx.font = `700 ${Math.max(8, Math.min(11, iw * 0.014))}px "DM Sans", sans-serif`;
     ctx.fillStyle = ink;
-    ctx.fillText('BY SHUBHAM BANERJEE   ·   CREATIVE WEB DEVELOPER', ix + iw * 0.5, cy);
+    ctx.fillText('BY SHUBHAM BANERJEE   ·   INDEPENDENT WEB DEVELOPER', ix + iw * 0.5, cy);
     cy += 17;
     ctx.fillRect(ix, cy, iw, 1.2);
     cy += tier === 'mobile' ? 12 : 14;
@@ -520,7 +520,7 @@
       ctx.textAlign = 'center';
       ctx.font = '600 9.5px "DM Sans", sans-serif';
       ctx.fillStyle = inkMuted;
-      ctx.fillText('FIG. I — SHUBHAM BANERJEE, CREATIVE WEB DEVELOPER', xC + colC * 0.5, cy + pH + 8);
+      ctx.fillText('FIG. I — SHUBHAM BANERJEE, INDEPENDENT WEB DEVELOPER', xC + colC * 0.5, cy + pH + 8);
 
       // RIGHT COLUMN — Creative Signature Box + Editorial Bullets
       ctx.textAlign = 'left';
@@ -543,7 +543,7 @@
       ctx.font = '600 10.5px "DM Sans", sans-serif';
       ctx.fillStyle = ink;
       let ry = boxY + 82;
-      ['•  Selected Live Websites', '•  35mm Interactive Project Reel', '•  Responsive Craft & Calm UI', '•  Direct Email & WhatsApp'].forEach(item => {
+      ['•  Selected Live Websites', '•  35mm Interactive Project Reel', '•  Responsive Craft & Calm UI', '•  Direct Email Collaboration'].forEach(item => {
         if (ry + 16 < cy + bodyH - 20) {
           ctx.fillText(item, xR, ry);
           ry += 20;

@@ -4,24 +4,26 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 
 - **Developer:** Shubham Banerjee
 - **Creative signature:** `built with sankho.`
-- **Role:** Creative Web Developer
+- **Role:** Independent Web Developer
 - **Location:** Kolkata, India
 - **Email:** [sankho920@gmail.com](mailto:sankho920@gmail.com)
-- **Phone / WhatsApp:** [+91 62918 70191](tel:+916291870191) *(configurable in `data/site-config.json`)*
 - **LinkedIn:** https://www.linkedin.com/in/shubham-banerjee-878a67317/
 - **GitHub:** https://github.com/Sankho1769/
 - **Live site:** https://sankho1769.github.io/Portfolio/
+- **Optional public phone / WhatsApp:** Currently disabled in `data/site-config.json` (set `phone`, `phoneHref`, and `whatsapp` only when explicitly approved for public display).
 
 ## Page Order
-1. **Cinematic Paper-Burn Opening** (plays once per session; includes `Skip intro` and `Replay intro`)
-2. **Hero** (`#top`) — Masthead identity, `built with sankho.` signature, real 4:5 portrait, and CTAs
-3. **Selected Work** (`#work`) — Immediately after the hero; 8 JSON-driven projects on an animated 35mm film reel with screening spotlight
-4. **About** (`#about`) — Personal introduction and working principles
-5. **Services** (`#services`) — Four interactive expandable service rows
-6. **Process** (`#process`) — Five-stage friendly animated journey (*Chat & Discover → Shape the Plan → Bring It to Life → Polish Together → Launch & Support*) with zero tech jargon
-7. **FAQ** (`#faq`) — Four plain-language client Q&As (clears active nav state while reading)
-8. **Contact** (`#contact`) — Email, WhatsApp, LinkedIn, GitHub, configurable Phone, one-click Copy buttons, and a static-safe Quick Project Brief Composer (pre-fills Email or WhatsApp)
-9. **Footer** — Minimal dark Ink Black anchor with navigation, verified links, copyright year, and back-to-top button
+1. **The Daily Sankho Newspaper Opening** (1940s–1950s vintage broadsheet unfolding and corner fire-burn reveal; plays once per session with `Skip intro` and `Replay intro`)
+2. **Chapter 01 — Hero** (`#top`) — `Shubham Banerjee.` + `built with sankho.`, real 4:5 portrait, core proposition, and CTAs
+3. **Chapter 02 — The Challenge** (`#challenge`) — Common gaps that quietly cost attention, trust, and inquiries
+4. **Chapter 03 — The Possibilities** (`#possibilities`) — Real-world outcomes paired with a 4-site visual mosaic
+5. **Chapter 04 — What I Can Build** (`#services`) — Six expandable deliverable-focused service rows (*including Website Maintenance*)
+6. **Chapter 05 — The Work Speaks** (`#work`) — 8 JSON-driven projects on an animated 35mm film reel with Screening Spotlight (*Objective + What Was Built + Live Link*)
+7. **Chapter 06 — Why Work with Sankho?** (`#why`) — Six working principles and direct-collaboration brand statement
+8. **Chapter 07 — How an Idea Becomes Real** (`#process`) — Five-stage interactive timeline (*Discover → Plan → Build → Refine → Launch & Support*)
+9. **FAQ** (`#faq`) — Four plain-language client Q&As (clears active nav state while reading)
+10. **Chapter 08 — The Next Chapter** (`#contact`) — Email, Copy Email, LinkedIn, GitHub, and an email-draft brief composer
+11. **Footer** — Minimal dark colophon with navigation, verified links, copyright year, and back-to-top button
 
 ## Official Light Colour System
 | Role | Hex | Usage |
@@ -113,11 +115,14 @@ Edit `data/projects.json` and append an object to the `projects` array (valid JS
 | Sainik Bhaumick Portfolio | Personal Portfolio | Portfolio project | https://sainik-bhaumik.github.io/Sainik-Portfolo/ |
 
 ## Contact & Site Configuration
-Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, optional public phone/WhatsApp, LinkedIn, or GitHub URLs without modifying rendering logic. Clear `phone` or `whatsapp` to hide them publicly.
+Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, LinkedIn, or GitHub URLs without modifying rendering logic. Public `phone`, `phoneHref`, and `whatsapp` are intentionally left blank until explicitly approved for public display — populating them automatically re-enables phone and WhatsApp links via `js/main.js`.
+
+## Owner-Supplied Assets Note
+- Current portrait (`assets/images/shubham-portrait.webp`) is authentic and unedited. For an even stronger editorial presentation, supply a natural-light smart-casual shoulder-up or waist-up portrait without a lanyard on a clean simple background.
 
 ## Paper-Burn Animation Configuration
 Configured inside `js/animations.js`:
-- Runs automatically on the first visit per browser session (`sessionStorage` key `sb_paper_burn_seen_v1`).
+- Runs automatically on the first visit per browser session (`sessionStorage` key `sb_newspaper_burn_v1`).
 - Device-tiered rendering budgets (`mobile`, `tablet`, `desktop`) control DPR, duration, flame spacing, smoke, ash, and ember particle counts.
 - Supports `Skip intro` (button & `Escape` key), `Replay intro` (under the hero portrait), `visibilitychange` tab pause, clean `requestAnimationFrame` shutdown, and `prefers-reduced-motion: reduce`.
 

@@ -120,35 +120,38 @@
   };
 
   const initServicesAccordion = () => {
-    const items = [...document.querySelectorAll('.service-item')];
-    if (!items.length) return;
+    const lists = [...document.querySelectorAll('.service-list')];
+    if (!lists.length) return;
 
-    items.forEach(item => {
-      const trigger = item.querySelector('.service-trigger');
-      const detail = item.querySelector('.service-detail');
-      if (!trigger || !detail) return;
+    lists.forEach(list => {
+      const items = [...list.querySelectorAll('.service-item')];
+      items.forEach(item => {
+        const trigger = item.querySelector('.service-trigger');
+        const detail = item.querySelector('.service-detail');
+        if (!trigger || !detail) return;
 
-      trigger.addEventListener('click', () => {
-        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
 
-        // Close other items for clean editorial focus
-        items.forEach(other => {
-          if (other === item) return;
-          other.classList.remove('is-open');
-          const otherBtn = other.querySelector('.service-trigger');
-          const otherDetail = other.querySelector('.service-detail');
-          otherBtn?.setAttribute('aria-expanded', 'false');
-          if (otherDetail) otherDetail.hidden = true;
+          // Close other items within the same section (Services and FAQ stay independent)
+          items.forEach(other => {
+            if (other === item) return;
+            other.classList.remove('is-open');
+            const otherBtn = other.querySelector('.service-trigger');
+            const otherDetail = other.querySelector('.service-detail');
+            otherBtn?.setAttribute('aria-expanded', 'false');
+            if (otherDetail) otherDetail.hidden = true;
+          });
+
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+          item.classList.toggle('is-open', !isOpen);
+          detail.hidden = isOpen;
+          if (!isOpen) {
+            detail.classList.remove('is-animating');
+            void detail.offsetWidth;
+            detail.classList.add('is-animating');
+          }
         });
-
-        trigger.setAttribute('aria-expanded', String(!isOpen));
-        item.classList.toggle('is-open', !isOpen);
-        detail.hidden = isOpen;
-        if (!isOpen) {
-          detail.classList.remove('is-animating');
-          void detail.offsetWidth;
-          detail.classList.add('is-animating');
-        }
       });
     });
   };
@@ -261,28 +264,6 @@
     }
   };
 
-  const initKolkataClock = () => {
-    const el = document.getElementById('local-time');
-    if (!el || !('Intl' in window)) return;
-
-    const update = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: true
-        }).format(new Date());
-        el.textContent = `${formatted.toUpperCase()} IST`;
-      } catch {
-        el.textContent = 'IST';
-      }
-    };
-
-    update();
-    setInterval(update, 30000);
-  };
-
   const initFireReplay = () => {
     const btn = document.getElementById('replay-fire-btn');
     btn?.addEventListener('click', () => {
@@ -324,7 +305,6 @@
     const form = document.getElementById('inquiry-form');
     if (!form) return;
     const errorEl = document.getElementById('inquiry-error');
-    const waBtn = document.getElementById('inquiry-whatsapp-btn');
 
     const getPayload = () => {
       const name = form.querySelector('#inq-name')?.value.trim() || '';
@@ -355,15 +335,7 @@
       const subject = encodeURIComponent(`${data.type} Inquiry — ${data.name}`);
       const body = encodeURIComponent(`Hi Shubham,\n\nMy name is ${data.name}.\nProject type: ${data.type}\n\nDetails:\n${data.note}\n\nSent via built with sankho.`);
       window.location.href = `mailto:sankho920@gmail.com?subject=${subject}&body=${body}`;
-      showToast('Opening your email app with your brief ready');
-    });
-
-    waBtn?.addEventListener('click', () => {
-      const data = getPayload();
-      if (!validate(data)) return;
-      const text = encodeURIComponent(`Hi Shubham! I'm ${data.name}. I'm interested in: ${data.type}.\n\n${data.note}`);
-      window.open(`https://wa.me/916291870191?text=${text}`, '_blank', 'noopener,noreferrer');
-      showToast('Opening WhatsApp with your message ready');
+      showToast('Opening your email app with your draft ready');
     });
   };
 
@@ -375,7 +347,6 @@
     initCopyButtons();
     initProcessSteps();
     initInquiryComposer();
-    initKolkataClock();
     initFireReplay();
     initThemeToggle();
   };

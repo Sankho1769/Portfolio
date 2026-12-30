@@ -5,26 +5,26 @@
     "wordmark": "SB",
     "signaturePrefix": "built with",
     "signatureName": "sankho",
-    "role": "Creative Web Developer",
+    "role": "Independent Web Developer",
     "location": "Kolkata, India",
     "timezone": "Asia/Kolkata",
     "availability": "Available for select web projects"
   },
   "media": {
     "portrait": "assets/images/shubham-portrait.webp",
-    "portraitAlt": "Portrait of Shubham Banerjee, Creative Web Developer"
+    "portraitAlt": "Portrait of Shubham Banerjee, Independent Web Developer"
   },
   "contact": {
     "email": "sankho920@gmail.com",
     "emailSubject": "Project Inquiry — built with sankho.",
-    "phone": "+91 62918 70191",
-    "phoneHref": "+916291870191",
-    "whatsapp": "916291870191",
+    "phone": "",
+    "phoneHref": "",
+    "whatsapp": "",
     "linkedin": "https://www.linkedin.com/in/shubham-banerjee-878a67317/",
     "github": "https://github.com/Sankho1769/"
   },
   "seo": {
-    "title": "Shubham Banerjee — Creative Web Developer | built with sankho.",
-    "description": "Shubham Banerjee is a creative web developer in Kolkata, India, crafting thoughtful websites, web applications, and digital experiences under the signature built with sankho."
+    "title": "Shubham Banerjee — Independent Web Developer | built with sankho.",
+    "description": "Shubham Banerjee is an independent web developer in Kolkata, India, building business websites and custom web applications — built with sankho."
   }
 }

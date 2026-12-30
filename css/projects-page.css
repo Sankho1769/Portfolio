@@ -247,11 +247,12 @@
 /* Individual 35mm Film Frame Cell */
 .film-frame-cell {
   flex: 0 0 auto;
-  width: clamp(248px, 31vw, 392px);
+  width: clamp(256px, 31vw, 404px);
   display: flex;
   flex-direction: column;
   background: #171412;
-  border-right: 2px solid #0b0a08;
+  border-right: 12px solid #0b0a08;
+  border-left: 1px solid rgba(241, 231, 214, 0.05);
   position: relative;
 }
 
@@ -297,7 +298,7 @@
   display: flex;
   flex-direction: column;
   text-align: left;
-  padding: 12px 12px 10px;
+  padding: 16px 16px 13px;
   width: 100%;
   background: transparent;
   color: inherit;
@@ -363,8 +364,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding-top: 9px;
+  gap: 0.75rem;
+  padding-top: 12px;
 }
 
 .film-frame-name {
@@ -779,7 +780,8 @@
     align-items: flex-start;
   }
   .film-frame-cell {
-    width: clamp(232px, 78vw, 300px);
+    width: clamp(238px, 78vw, 310px);
+    border-right-width: 8px;
   }
   .sprocket-rail {
     height: 24px;

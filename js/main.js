@@ -106,13 +106,17 @@
       }
     }
 
-    if (phone && phoneHref && phoneCard && phoneLink) {
-      phoneCard.hidden = false;
-      phoneLink.textContent = phone;
-      phoneLink.href = `tel:${phoneHref}`;
-      if (copyPhoneBtn) {
-        copyPhoneBtn.dataset.copy = phoneHref.replace(/^\+91/, '');
-        copyPhoneBtn.setAttribute('aria-label', `Copy phone number ${phone}`);
+    if (phoneCard) {
+      if (phone && phoneHref && phoneLink) {
+        phoneCard.hidden = false;
+        phoneLink.textContent = phone;
+        phoneLink.href = `tel:${phoneHref}`;
+        if (copyPhoneBtn) {
+          copyPhoneBtn.dataset.copy = phoneHref.replace(/^\+91/, '');
+          copyPhoneBtn.setAttribute('aria-label', `Copy phone number ${phone}`);
+        }
+      } else {
+        phoneCard.hidden = true;
       }
     }
 
