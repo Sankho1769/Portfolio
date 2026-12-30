@@ -80,7 +80,7 @@
   .project-item[data-layout="split-right"],
   .project-item[data-layout="offset-left"],
   .project-item[data-layout="gallery"] {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.65rem;
   }
 
@@ -121,7 +121,9 @@
 
 @media (max-width: 780px) {
   .desktop-nav,
-  .nav-cta { display: none; }
+  .nav-cta,
+  .cursor-dot,
+  .cursor-ring { display: none; }
   .menu-toggle { display: inline-flex; }
 
   .hero-spread {
@@ -207,6 +209,7 @@
   .project-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
+    max-width: 100%;
     gap: 1.15rem;
     margin-bottom: 2.2rem;
     -webkit-overflow-scrolling: touch;
@@ -217,8 +220,11 @@
 
   .project-showcase { gap: 2.8rem; }
   .project-item { gap: 1.25rem; padding-bottom: 2.4rem; }
+  .project-media { padding: 0.55rem 0.55rem 0; }
   .project-frame-bar { font-size: 0.58rem; padding: 0.58rem 0.1rem; }
-  .project-title { font-size: 1.6rem; }
+  .project-title { font-size: 1.55rem; overflow-wrap: break-word; }
+  .project-tags { gap: 0.3rem 0.6rem; }
+  .project-tags li:not(:last-child)::after { margin-left: 0.6rem; }
 
   .service-trigger {
     grid-template-columns: 30px minmax(0, 1fr) 30px;

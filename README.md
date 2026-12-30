@@ -1,28 +1,69 @@
 # Shubham Banerjee — built with sankho.
 
-An editorial freelancing portfolio built with semantic HTML5, modular CSS3, Vanilla JavaScript, and JSON configuration.
+A light, editorial personal freelancing portfolio built with semantic HTML5, modular CSS3, Vanilla JavaScript, and JSON data configuration.
 
 - **Developer:** Shubham Banerjee
 - **Creative signature:** `built with sankho.`
+- **Role:** Creative Web Developer
 - **Location:** Kolkata, India
-- **Email:** `sankho920@gmail.com`
+- **Email:** [sankho920@gmail.com](mailto:sankho920@gmail.com)
 - **LinkedIn:** https://www.linkedin.com/in/shubham-banerjee-878a67317/
 - **GitHub:** https://github.com/Sankho1769/
 - **Live site:** https://sankho1769.github.io/Portfolio/
 
-## Visual System
-- **Deep Charcoal:** `#12110F` (primary canvas)
-- **Warm Surface:** `#211C18` (subtle section shifts & framing)
-- **Parchment:** `#F1E7D6` (primary light typography & editorial About inlay)
-- **Ember Orange:** `#F07845` (controlled primary accent)
-- **Burnished Gold:** `#DFA968` (sparing secondary accent)
-- **Warm Grey:** `#A69B8D` (secondary typography)
+## Page Order
+1. **Cinematic Paper-Burn Opening** (plays once per session; includes `Skip intro` and `Replay intro`)
+2. **Hero** (`#top`) — Masthead identity, `built with sankho.` signature, real 4:5 portrait, and CTAs
+3. **Selected Work** (`#work`) — Immediately after the hero; 4 JSON-driven projects with distinct editorial layouts and dynamic filters
+4. **About** (`#about`) — Personal introduction and working principles
+5. **Services** (`#services`) — Four interactive expandable service rows
+6. **Process** (`#process`) — Five-stage animated timeline (*Discover → Plan → Build → Refine → Deliver*)
+7. **Contact** (`#contact`) — Direct email, one-click Copy Email, LinkedIn, GitHub, and location
+8. **Footer** — Minimal dark Ink Black anchor with navigation, verified links, copyright year, and back-to-top button
 
-## Remaining Asset Before Public Launch
-- **Portrait photograph:** Place your vertical **4:5** photograph (minimum `900 × 1125 px`, JPG or WebP) at `assets/images/shubham-portrait.jpg`, then set `"portrait": "assets/images/shubham-portrait.jpg"` inside `data/site-config.json`. Until added, a refined `SB. / built with sankho.` editorial monogram displays with zero broken requests.
+## Official Light Colour System
+| Role | Hex | Usage |
+| :--- | :---: | :--- |
+| Warm Ivory | `#F5F0E7` | Primary canvas (Hero, About, Process, Contact) |
+| Soft Parchment | `#E8DFD0` | Secondary surface bands (Selected Work, Services, portrait matte) |
+| Ink Black | `#191714` | Primary typography, rules, selective dark opening room & Footer |
+| Burnt Orange | `#C85B32` | Display accents, active underlines, status dots *(UI/button AA shade: `#A84520`)* |
+| Muted Copper | `#B68A58` | Fine accents & borders *(small text AA shade: `#876138`)* |
+| Warm Grey | `#A69B8D` | Secondary text on dark footer surfaces |
 
-## Adding Future Projects (`data/projects.json`)
-Append an object inside the `projects` array (valid JSON, no trailing comma):
+## Project Structure
+```text
+shubham-portfolio/
+├── index.html
+├── data/
+│   ├── site-config.json       # Brand name, tagline, portrait path & verified contacts
+│   └── projects.json          # Selected Work records (no hardcoded project cards in HTML)
+├── css/
+│   ├── style.css              # Design tokens, header, hero, section bands & footer
+│   ├── components.css         # Buttons, filters, 4 project layouts, accordion, timeline, paper burn
+│   ├── animations.css         # Keyframes, subtle reveals & prefers-reduced-motion rules
+│   └── responsive.css         # Mobile (320–599), Tablet (600–1024) & Desktop (1280–2560+)
+├── js/
+│   ├── animations.js          # Scroll reveals, timeline progress & right-to-left paper-burn engine
+│   ├── navigation.js          # Sticky header, scroll progress, active nav link & mobile drawer
+│   ├── interactions.js        # Custom pointer, tilt, magnetic buttons, accordion, copy toast & clock
+│   ├── projects.js            # Subpath-safe JSON loader, filters, error/empty states & fallbacks
+│   └── main.js                # Site config loader, portrait fallback, year & bootstrap
+└── assets/
+    ├── images/
+    │   ├── shubham-portrait.webp        # 900x1125 (4:5) active hero portrait
+    │   ├── shubham-portrait.jpg         # 900x1125 (4:5) source copy
+    │   ├── momo-mania.webp              # 1280x800 live screenshot
+    │   ├── infinity-gym.webp            # 1280x800 live screenshot
+    │   ├── ajay-da-tea-shop.webp        # 1280x800 live screenshot
+    │   └── sayan-mondal-portfolio.webp  # 1280x800 live screenshot
+    ├── icons/favicon.svg
+    ├── fonts/
+    └── textures/parchment-grain.webp
+```
+
+## Project JSON Schema & Adding Future Projects
+Edit `data/projects.json` and append an object to the `projects` array (valid JSON, no trailing comma):
 
 ```json
 {
@@ -44,9 +85,38 @@ Append an object inside the `projects` array (valid JSON, no trailing comma):
 }
 ```
 
-- `layout` supports `"panoramic"`, `"split-right"`, `"offset-left"`, or `"gallery"` (cycles automatically if omitted).
-- `category` creates filter buttons dynamically with live counts.
-- Optimal screenshot format: `1280 × 800` WebP (16:10).
+- `layout`: `"panoramic"`, `"split-right"`, `"offset-left"`, or `"gallery"` (cycles automatically if omitted).
+- `category`: Automatically generates filter tabs with live counts.
+- `image`: Repository-relative path (`assets/images/<project-slug>.webp`), recommended **`1280 × 800 px`** (16:10 WebP).
 
-## Run Locally
-Serve the directory via HTTP (e.g., VS Code Live Server or `python -m http.server`) so `data/site-config.json` and `data/projects.json` load via `fetch()`.
+## Current Projects in `data/projects.json`
+| Project | Category | Status | Live URL |
+| :--- | :--- | :--- | :--- |
+| Momo Mania | Food & Hospitality | Concept showcase | https://sankha1769.github.io/MOMO-MANIA/ |
+| Infinity Gym | Fitness & Wellness | Concept demo | https://sankha1769.github.io/Infinity-GYM/ |
+| Ajay Da's Tea Shop | Business Websites | Business website | https://sankho1769.github.io/Ajay-Da-Tea-Shop/ |
+| Sayan Mondal Portfolio | Personal Portfolio | Portfolio project | https://sankho1769.github.io/Sayan_Mondal_Portfolio/ |
+
+## Contact & Site Configuration
+Update `data/site-config.json` to change the brand name, location, availability label, portrait path, email, LinkedIn, or GitHub URLs without modifying rendering logic.
+
+## Paper-Burn Animation Configuration
+Configured inside `js/animations.js`:
+- Runs automatically on the first visit per browser session (`sessionStorage` key `sb_paper_burn_seen_v1`).
+- Device-tiered rendering budgets (`mobile`, `tablet`, `desktop`) control DPR, duration, flame spacing, smoke, ash, and ember particle counts.
+- Supports `Skip intro` (button & `Escape` key), `Replay intro` (under the hero portrait), `visibilitychange` tab pause, clean `requestAnimationFrame` shutdown, and `prefers-reduced-motion: reduce`.
+
+## Local Development
+Serve the directory over HTTP so `fetch()` can load `data/projects.json` and `data/site-config.json`:
+
+```bash
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080/` in your browser (or use the **Live Server** extension in VS Code).
+
+## GitHub Pages Deployment
+- Repository: `https://github.com/Sankho1769/Portfolio.git`
+- Branch / Folder: `main` / `/ (root)`
+- Published URL: `https://sankho1769.github.io/Portfolio/`
+- All internal asset and JSON requests use subpath-safe repository-relative paths so everything resolves cleanly under `/Portfolio/`.

@@ -549,10 +549,12 @@ figure { margin: 0; }
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  transition: transform 0.8s var(--ease-out);
+  filter: contrast(1.03) saturate(0.94);
+  transition: transform 0.8s var(--ease-out), filter 0.45s var(--ease-out);
 }
 
 .portrait-frame:hover img {
+  filter: contrast(1.05) saturate(1);
   transform: scale(1.03);
 }
 
@@ -628,12 +630,36 @@ figure { margin: 0; }
 }
 
 /* ==========================================================================
-   Section 03: Introduction / About (Soft Parchment #E8DFD0)
+   Section 03: Selected Work (Soft Parchment #E8DFD0 — Immediately After Hero)
    ========================================================================== */
-.intro {
+.work {
   background: var(--parchment);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.work-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 4.8vw, 4rem);
+}
+
+.work-header-note {
+  margin: 0;
+  max-width: 400px;
+  justify-self: end;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Section 04: About (Warm Ivory #F5F0E7)
+   ========================================================================== */
+.intro {
+  background: var(--ivory);
 }
 
 .intro-grid {
@@ -696,30 +722,6 @@ figure { margin: 0; }
 .intro-traits span {
   font-size: 0.8rem;
   line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-/* ==========================================================================
-   Section 04: Selected Work (Warm Ivory #F5F0E7 — Immediately After About!)
-   ========================================================================== */
-.work {
-  background: var(--ivory);
-}
-
-.work-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: end;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  margin-top: clamp(2.5rem, 4.8vw, 4rem);
-}
-
-.work-header-note {
-  margin: 0;
-  max-width: 400px;
-  justify-self: end;
-  font-size: 0.94rem;
-  line-height: 1.72;
   color: var(--ink-soft);
 }
 

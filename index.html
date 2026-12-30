@@ -60,8 +60,8 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#about" data-nav-link="about">About</a>
         <a href="#work" data-nav-link="work">Selected Work</a>
+        <a href="#about" data-nav-link="about">About</a>
         <a href="#services" data-nav-link="services">Services</a>
         <a href="#contact" data-nav-link="contact">Contact</a>
       </nav>
@@ -88,8 +88,8 @@
       <div class="mobile-nav-top">
         <p class="mobile-nav-label">INDEX</p>
         <ul class="mobile-nav-list">
-          <li><a href="#about"><span>About</span><small>01</small></a></li>
-          <li><a href="#work"><span>Selected Work</span><small>02</small></a></li>
+          <li><a href="#work"><span>Selected Work</span><small>01</small></a></li>
+          <li><a href="#about"><span>About</span><small>02</small></a></li>
           <li><a href="#services"><span>Services</span><small>03</small></a></li>
           <li><a href="#process"><span>Process</span><small>04</small></a></li>
           <li><a href="#contact"><span>Contact</span><small>05</small></a></li>
@@ -205,11 +205,52 @@
       </div>
     </section>
 
-    <!-- Section 03: Introduction / About (Soft Parchment #E8DFD0) -->
+    <!-- Section 03: Selected Work (Immediately After Hero — Soft Parchment #E8DFD0) -->
+    <section class="work section-block" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-kicker">
+          <span>01 — SELECTED WORK</span>
+          <span>CONCEPTS, DEMOS &amp; WEBSITES</span>
+        </div>
+
+        <div class="work-header">
+          <h2 class="section-heading" id="work-heading">
+            Selected<br>
+            <span class="muted-heading">Work<span class="accent">.</span></span>
+          </h2>
+          <p class="work-header-note">
+            A curated mix of concept showcases, interactive demos, business websites, and a portfolio build. Every preview is captured directly from the live site.
+          </p>
+        </div>
+
+        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category">
+          <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">
+            <span>All Work</span>
+            <small>—</small>
+          </button>
+        </div>
+
+        <!-- Dynamically rendered from data/projects.json — always visible with explicit states -->
+        <div class="project-showcase" id="project-grid" aria-live="polite">
+          <div class="projects-state projects-loading">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Loading selected work…</p>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="projects-state projects-error">
+            <p>Please enable JavaScript to view the interactive project gallery.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Section 04: About (Warm Ivory #F5F0E7) -->
     <section class="intro section-block" id="about" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-kicker">
-          <span>01 — INTRODUCTION</span>
+          <span>02 — ABOUT</span>
           <span>CREATIVE WEB DEVELOPER</span>
         </div>
 
@@ -241,55 +282,14 @@
                 <span>Tailored for mobile, tablet, and desktop.</span>
               </div>
             </div>
-            <a class="under-link" href="#work">
-              <span>Explore selected projects</span>
+            <a class="under-link" href="#contact">
+              <span>Start a conversation</span>
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Section 04: Selected Work (Warm Ivory #F5F0E7 — Immediately After About!) -->
-    <section class="work section-block" id="work" aria-labelledby="work-heading">
-      <div class="container">
-        <div class="section-kicker">
-          <span>02 — SELECTED WORK</span>
-          <span>FOUR LIVE WEBSITES</span>
-        </div>
-
-        <div class="work-header">
-          <h2 class="section-heading" id="work-heading">
-            Ideas into<br>
-            <span class="muted-heading">experiences<span class="accent">.</span></span>
-          </h2>
-          <p class="work-header-note">
-            Real websites spanning hospitality concepts, fitness demos, business pages, and personal portfolios. Every preview is captured directly from the live site.
-          </p>
-        </div>
-
-        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category">
-          <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">
-            <span>All Work</span>
-            <small>—</small>
-          </button>
-        </div>
-
-        <!-- Dynamically rendered from data/projects.json — always visible with explicit states -->
-        <div class="project-showcase" id="project-grid" aria-live="polite">
-          <div class="projects-state projects-loading">
-            <span class="loading-spinner" aria-hidden="true"></span>
-            <p>Loading selected work…</p>
-          </div>
-        </div>
-
-        <noscript>
-          <div class="projects-state projects-error">
-            <p>Please enable JavaScript to view the interactive project gallery.</p>
-          </div>
-        </noscript>
       </div>
     </section>
 
@@ -515,8 +515,8 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#about">About</a>
           <a href="#work">Selected Work</a>
+          <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#contact">Contact</a>
         </nav>
