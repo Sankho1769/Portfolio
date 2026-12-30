@@ -133,13 +133,16 @@
 
     if (ctaHost && email) {
       ctaHost.innerHTML = `
-        <a class="button button-primary magnetic" href="mailto:${escapeHTML(email)}?subject=${subject}">
-          <span>Email Me Directly</span>
+        <a class="button button-primary magnetic" href="#inquiry-form">
+          <span>Start a Project</span>
           <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4.5 4.5L11.5 11.5M11.5 11.5V5.5M11.5 11.5H5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        ${whatsapp ? `<a class="text-cta" href="https://wa.me/${escapeHTML(whatsapp)}?text=${encodeURIComponent('Hi Shubham, I would like to discuss a website project.')}" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span>${arrowSvg}</a>` : ''}`;
+        <a class="text-cta" href="mailto:${escapeHTML(email)}?subject=${subject}">
+          <span>Email Shubham</span>
+          ${arrowSvg}
+        </a>`;
     }
 
     if (footerSocials) {

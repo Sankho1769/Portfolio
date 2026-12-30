@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Story-Driven Editorial Chapters — Shubham Banerjee / built with sankho.
+   Warm Ivory (#F5F0E7) · Soft Parchment (#E8DFD0) · Ink Black (#191714)
+   Burnt Orange (#C85B32) · Muted Copper (#B68A58) · Warm Grey (#A69B8D)
+   ========================================================================== */
+
+/* Shared chapter header rhythm */
+.chapter-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.chapter-kicker strong {
+  color: var(--burnt-aa);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-lead-note {
+  margin: 0;
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.12rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+/* Chapter 01 Hero story continuity */
+.hero-story-sub {
+  margin: 0;
+  max-width: 480px;
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
+  line-height: 1.74;
+  color: var(--ink-soft);
+}
+
+.hero-story-sub strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Chapter 02 — The Challenge (Editorial Problem-to-Possibility Composition)
+   ========================================================================== */
+.challenge {
+  background: var(--parchment);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.4rem, 4.4vw, 3.8rem);
+}
+
+.challenge-intro {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.challenge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.challenge-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.75rem 1.2rem;
+  padding-block: clamp(1.2rem, 2vw, 1.55rem);
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.25s var(--ease-out);
+}
+
+.challenge-row:hover {
+  padding-left: 0.55rem;
+}
+
+.challenge-no {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--burnt-aa);
+  padding-top: 0.28rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-row h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-head);
+  font-size: clamp(1.08rem, 1.65vw, 1.32rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.challenge-row p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Chapter 03 — The Possibilities (Client Outcomes + Real Work Mosaic)
+   ========================================================================== */
+.possibilities {
+  background: var(--ivory);
+}
+
+.possibilities-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.4rem, 4.4vw, 3.8rem);
+}
+
+.possibilities-header .chapter-lead-note {
+  max-width: 420px;
+  justify-self: end;
+}
+
+.possibilities-mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4.2rem);
+  align-items: center;
+  margin-top: clamp(2.4rem, 4.2vw, 3.5rem);
+}
+
+.mosaic-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.2rem);
+}
+
+.mosaic-frame {
+  display: block;
+  padding: 0.45rem 0.45rem 0.6rem;
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.mosaic-frame:hover {
+  border-color: var(--burnt-aa);
+  transform: translateY(-3px);
+}
+
+.mosaic-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--line);
+}
+
+.mosaic-frame span {
+  display: block;
+  margin-top: 0.48rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.outcome-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.outcome-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.outcome-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--burnt);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+.outcome-list strong {
+  font-family: var(--font-head);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 0.12rem;
+}
+
+.outcome-list span {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Chapter 04 — Deliverables list inside expanded Service rows
+   ========================================================================== */
+.deliverables-label {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper-aa);
+}
+
+.deliverables-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+}
+
+.deliverables-list li {
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--ivory);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Chapter 05 — Spotlight Story Breakdown (Objective + What Was Built)
+   ========================================================================== */
+.spotlight-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.4rem;
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.spotlight-story-item dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper-aa);
+  margin-bottom: 0.25rem;
+}
+
+.spotlight-story-item dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Chapter 06 — Why Work With Sankho (Narrative Editorial Composition)
+   ========================================================================== */
+.why-sankho {
+  background: var(--ivory);
+}
+
+.why-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: clamp(2.4rem, 4.4vw, 3.8rem);
+}
+
+.why-lead-col {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.why-signature-note {
+  margin: 0.4rem 0 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--burnt);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.why-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.why-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.75rem 1.2rem;
+  padding-block: clamp(1.25rem, 2.2vw, 1.65rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.why-no {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--copper-aa);
+  padding-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-row h3 {
+  margin: 0 0 0.28rem;
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 1.7vw, 1.34rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.why-row p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: var(--ink-soft);
+}
+
+/* Process sits on Parchment band between Ivory Ch 06 and Ivory Ch 08 */
+.process--story {
+  background: var(--parchment);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.process--story .step-content {
+  background: var(--ivory);
+}
+
+/* Contact CTA row spacing */
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+/* Responsive story layouts */
+@media (max-width: 1024px) {
+  .challenge-grid,
+  .possibilities-header,
+  .possibilities-mosaic,
+  .why-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .challenge-intro,
+  .why-lead-col {
+    position: static;
+  }
+
+  .possibilities-header .chapter-lead-note {
+    justify-self: start;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 599px) {
+  .mosaic-visuals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spotlight-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+  .challenge-row,
+  .why-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.5rem 0.7rem;
+  }
+  .contact-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contact-cta-row .button { width: 100%; }
+  .contact-cta-row .text-cta { align-self: flex-start; }
+}

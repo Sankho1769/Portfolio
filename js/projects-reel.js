@@ -193,6 +193,19 @@
       ? `<img src="${escapeHTML(imgSrc)}" alt="${imgAlt}" width="${w}" height="${h}" decoding="async" data-fallback-name="${name}" data-fallback-cat="${categoryShort}">`
       : `<div class="film-thumb-fallback"><div><strong>${name}</strong><span>${categoryShort}</span></div></div>`;
 
+    const objective = escapeHTML(project.objective || '');
+    const built = escapeHTML(project.built || '');
+    const storyGridHTML = (objective || built)
+      ? `<dl class="spotlight-story-grid">
+          ${objective ? `<div class="spotlight-story-item"><dt>Objective</dt><dd>${objective}</dd></div>` : ''}
+          ${built ? `<div class="spotlight-story-item"><dt>What Was Built</dt><dd>${built}</dd></div>` : ''}
+        </dl>`
+      : `<dl class="spotlight-brief">
+          <div><dt>Type</dt><dd>${status}</dd></div>
+          <div><dt>Category</dt><dd>${escapeHTML(project.category || 'Web Development')}</dd></div>
+          <div><dt>Focus</dt><dd>${tags.slice(0, 2).map(escapeHTML).join(', ') || 'Responsive Web'}</dd></div>
+        </dl>`;
+
     host.classList.add('is-switching');
     window.setTimeout(() => {
       host.innerHTML = `
@@ -210,11 +223,7 @@
           </div>
           <h2 class="spotlight-title">${name}</h2>
           <p class="spotlight-desc">${description}</p>
-          <dl class="spotlight-brief">
-            <div><dt>Type</dt><dd>${status}</dd></div>
-            <div><dt>Category</dt><dd>${escapeHTML(project.category || 'Web Development')}</dd></div>
-            <div><dt>Focus</dt><dd>${tags.slice(0, 2).map(escapeHTML).join(', ') || 'Responsive Web'}</dd></div>
-          </dl>
+          ${storyGridHTML}
           ${tagsHTML}
           <div class="spotlight-actions">
             <a class="button button-primary magnetic" ${linkAttrs}>
