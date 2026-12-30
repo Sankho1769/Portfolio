@@ -376,9 +376,29 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* Chapter 08 Contact sits on Parchment so the dashed Coupon Box stands out */
+/* Chapter 08 Contact sits on Parchment so the inquiry card stands out */
 .contact--story {
   background: var(--parchment);
+}
+
+.contact--story .inquiry-card {
+  background: var(--ivory);
+}
+
+.contact--story .inquiry-field input,
+.contact--story .inquiry-field select,
+.contact--story .inquiry-field textarea {
+  background: var(--parchment);
+}
+
+/* Balanced desktop hero portrait framing */
+@media (min-width: 1025px) {
+  .hero-spread {
+    align-items: center;
+  }
+  .portrait-frame {
+    max-height: clamp(320px, 50svh, 460px);
+  }
 }
 
 /* Contact CTA row spacing */
