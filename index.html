@@ -42,7 +42,7 @@
     </button>
   </div>
 
-  <!-- Scroll progress indicator -->
+  <!-- Hairline scroll progress -->
   <div class="scroll-progress" aria-hidden="true">
     <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
   </div>
@@ -54,20 +54,22 @@
   <!-- Section 01: Navigation -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Shubham Banerjee — back to top">
-        <span data-config-wordmark>SB</span><span class="ember">.</span>
+      <a class="brand" href="#top" aria-label="Shubham Banerjee — built with sankho.">
+        <span class="brand-mark"><span data-config-wordmark>SB</span><span class="ember">.</span></span>
+        <span class="brand-sub">built with <em>sankho</em></span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#about" data-nav-link="about">About</a>
         <a href="#work" data-nav-link="work">Selected Work</a>
         <a href="#services" data-nav-link="services">Services</a>
+        <a href="#contact" data-nav-link="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="nav-cta magnetic" href="#contact">
+        <a class="nav-cta" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
           <span>Let's Talk</span>
-          <svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg class="icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
@@ -80,11 +82,11 @@
     </div>
   </header>
 
-  <!-- Mobile & small-tablet navigation drawer -->
+  <!-- Mobile & small-tablet drawer -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-inner">
       <div class="mobile-nav-top">
-        <p class="mobile-nav-label">NAVIGATION</p>
+        <p class="mobile-nav-label">INDEX</p>
         <ul class="mobile-nav-list">
           <li><a href="#about"><span>About</span><small>01</small></a></li>
           <li><a href="#work"><span>Selected Work</span><small>02</small></a></li>
@@ -94,51 +96,50 @@
         </ul>
       </div>
       <div class="mobile-nav-foot">
-        <a class="button button-ember button-full" href="#contact">
-          <span>Let's Talk</span>
-          <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <a class="button button-ember button-full" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
+          <span>sankho920@gmail.com</span>
+          <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <p class="mobile-nav-meta">
-          <span class="sig-inline-prefix">built with</span>
-          <span class="sig-inline-word">sankho<span class="ember">.</span></span>
-        </p>
+        <div class="mobile-nav-links">
+          <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/Sankho1769/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
       </div>
     </div>
   </nav>
 
   <main id="main-content">
-    <!-- Section 02: Hero -->
+    <!-- Section 02: Art-Directed Editorial Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-grid-lines"></div>
-        <div class="hero-ambient"></div>
-      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="container hero-container">
-        <div class="hero-topline reveal">
-          <div class="availability-badge">
+        <!-- Minimal Editorial Index Strip -->
+        <div class="hero-rail reveal">
+          <div class="rail-left">
             <span class="status-dot" aria-hidden="true"></span>
-            <span data-config-availability>AVAILABLE FOR SELECT WEB PROJECTS</span>
+            <span data-config-availability>Available for select web projects</span>
           </div>
-          <div class="location-tag">
-            <span data-config-location>KOLKATA, INDIA</span>
-            <span class="location-sep" aria-hidden="true">/</span>
+          <div class="rail-right">
+            <span data-config-location>Kolkata, India</span>
+            <span class="rail-sep" aria-hidden="true">·</span>
             <span id="local-time" class="local-time">IST</span>
           </div>
         </div>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow reveal">INDEPENDENT WEB DEVELOPER · <span data-config-location>KOLKATA, INDIA</span></p>
-
-            <div class="identity-lockup reveal">
-              <p class="identity-name">SHUBHAM BANERJEE<span class="ember">.</span></p>
-              <p class="brand-signature" aria-label="built with sankho">
+        <!-- Asymmetric Editorial Stage -->
+        <div class="hero-editorial">
+          <div class="hero-statement">
+            <div class="hero-identity reveal">
+              <span class="identity-name">SHUBHAM BANERJEE<span class="ember">.</span></span>
+              <span class="identity-divider" aria-hidden="true"></span>
+              <span class="brand-signature" aria-label="built with sankho">
                 <span class="sig-prefix" data-config-sig-prefix>built with</span>
                 <span class="sig-word"><span data-config-sig-name>sankho</span><span class="ember">.</span></span>
-              </p>
+              </span>
             </div>
 
             <h1 class="hero-title">
@@ -147,150 +148,130 @@
               <span class="line-mask"><span class="title-line">matter<span class="ember">.</span></span></span>
             </h1>
 
-            <p class="hero-description reveal">
-              I turn thoughtful ideas into useful, engaging web experiences. I care about the details, the people using them, and the problems they solve.
-            </p>
+            <div class="hero-lower reveal">
+              <p class="hero-description">
+                I turn thoughtful ideas into useful, engaging web experiences. I care about the details, the people using them and the problems they solve.
+              </p>
 
-            <div class="hero-actions reveal">
-              <a class="button button-ember magnetic" href="#work">
-                <span>Explore My Work</span>
-                <svg class="icon icon-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.5 4.5L11.5 11.5M11.5 11.5V5.5M11.5 11.5H5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <div class="hero-actions">
+                <a class="button button-ember magnetic" href="#work">
+                  <span>Explore My Work</span>
+                  <svg class="icon icon-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 4.5L11.5 11.5M11.5 11.5V5.5M11.5 11.5H5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a class="text-cta" href="#contact">
+                  <span>Let's Talk</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-plate reveal" data-tilt>
+            <div class="portrait-frame" id="portrait-frame">
+              <img
+                id="portrait-img"
+                alt="Portrait of Shubham Banerjee, Creative Web Developer"
+                width="900"
+                height="1125"
+                decoding="async"
+                fetchpriority="high"
+                hidden
+              >
+
+              <!-- Editorial monogram plate shown cleanly until a portrait photo is added -->
+              <div class="editorial-monogram" id="editorial-monogram" aria-label="Shubham Banerjee — built with sankho editorial monogram">
+                <div class="monogram-grain" aria-hidden="true"></div>
+                <div class="monogram-top">
+                  <span>NO. 01</span>
+                  <span>KOLKATA</span>
+                </div>
+                <div class="monogram-center">
+                  <span class="monogram-letters">SB<span class="ember">.</span></span>
+                  <span class="monogram-rule" aria-hidden="true"></span>
+                  <span class="monogram-sig">
+                    <span class="sig-prefix">built with</span>
+                    <span class="sig-word">sankho<span class="ember">.</span></span>
+                  </span>
+                </div>
+                <div class="monogram-bottom">
+                  <span>CREATIVE WEB DEVELOPER</span>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="plate-caption">
+              <span>Shubham Banerjee · Web Development</span>
+              <button class="replay-fire-btn" id="replay-fire-btn" type="button" aria-label="Replay paper-burn opening animation">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-              </a>
-              <a class="button button-ghost magnetic" href="#contact">
-                <span>Let's Talk</span>
-                <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <span>Replay intro</span>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: About (Poised Parchment Editorial Sheet inside Charcoal Canvas) -->
+    <section class="intro section-block" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="parchment-sheet reveal">
+          <div class="sheet-meta">
+            <span>01 — ABOUT</span>
+            <span>CREATIVE WEB DEVELOPER</span>
+          </div>
+
+          <div class="intro-grid">
+            <h2 class="intro-heading" id="about-heading">
+              Curious mind.<br>
+              <span class="muted-on-light">Thoughtful code.</span><br>
+              Useful outcomes<span class="ember-on-light">.</span>
+            </h2>
+
+            <div class="intro-copy">
+              <p class="large-copy">
+                I'm Shubham Banerjee — a creative web developer in Kolkata working under my personal signature, <em>sankho</em>.
+              </p>
+              <p>
+                I like turning rough ideas into websites that feel deliberate, readable, and easy to use. Every project starts with understanding what the site needs to say and who will actually visit it — then bringing typography, spacing, and interactions together with clean HTML, CSS, and Vanilla JavaScript.
+              </p>
+              <div class="intro-traits">
+                <div>
+                  <strong>Clarity over clutter</strong>
+                  <span>Hierarchy and readability before ornament.</span>
+                </div>
+                <div>
+                  <strong>Clean craft</strong>
+                  <span>Semantic markup and lean Vanilla JS.</span>
+                </div>
+                <div>
+                  <strong>Device-first</strong>
+                  <span>Composed separately for mobile, tablet, and desktop.</span>
+                </div>
+              </div>
+              <a class="under-link under-link-dark" href="#work">
+                <span>Browse selected work</span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
           </div>
-
-          <div class="portrait-column reveal">
-            <div class="portrait-stage" data-tilt>
-              <div class="portrait-frame-outer">
-                <div class="portrait-frame" id="portrait-frame">
-                  <!-- Real portrait loads dynamically when configured in data/site-config.json -->
-                  <img
-                    id="portrait-img"
-                    alt="Portrait of Shubham Banerjee, Creative Web Developer"
-                    width="900"
-                    height="1125"
-                    decoding="async"
-                    fetchpriority="high"
-                    hidden
-                  >
-
-                  <!-- Refined editorial monogram plate shown until a real portrait is configured -->
-                  <div class="editorial-monogram" id="editorial-monogram" aria-label="Shubham Banerjee — built with sankho editorial emblem">
-                    <div class="monogram-grain" aria-hidden="true"></div>
-                    <div class="monogram-top">
-                      <span>EDITION</span>
-                      <span>KOLKATA</span>
-                    </div>
-                    <div class="monogram-center">
-                      <span class="monogram-letters">SB<span class="ember">.</span></span>
-                      <span class="monogram-sig">
-                        <span class="sig-prefix">built with</span>
-                        <span class="sig-word">sankho<span class="ember">.</span></span>
-                      </span>
-                    </div>
-                    <div class="monogram-bottom">
-                      <span>SHUBHAM BANERJEE</span>
-                      <span>WEB DEVELOPER</span>
-                    </div>
-                  </div>
-
-                  <div class="portrait-edge-shadow" aria-hidden="true"></div>
-                </div>
-
-                <div class="portrait-stamp" aria-hidden="true">
-                  <span>CRAFTED</span>
-                  <span>IN</span>
-                  <strong>KOLKATA</strong>
-                </div>
-              </div>
-
-              <div class="portrait-meta-row">
-                <span class="portrait-caption">SHUBHAM BANERJEE · CREATIVE WEB DEVELOPER</span>
-                <button class="replay-fire-btn" id="replay-fire-btn" type="button" aria-label="Replay paper-burn opening animation">
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Replay intro</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-footer-bar">
-          <a class="scroll-cue" href="#about">
-            <span class="scroll-wheel" aria-hidden="true"></span>
-            <span>SCROLL TO DISCOVER</span>
-          </a>
-          <span class="hero-index" aria-hidden="true">01 — 07</span>
         </div>
       </div>
     </section>
 
-    <!-- Section 03: Introduction / About (Warm Parchment Editorial Contrast) -->
-    <section class="intro section-block" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-kicker reveal">
-          <span>01 — INTRODUCTION</span>
-          <span>THE DEVELOPER BEHIND THE WORK</span>
-        </div>
-
-        <div class="intro-grid">
-          <h2 class="section-heading reveal" id="about-heading">
-            Curious mind.<br>
-            <span class="muted-on-light">Thoughtful code.</span><br>
-            Useful outcomes<span class="ember-on-light">.</span>
-          </h2>
-
-          <div class="intro-copy reveal">
-            <p class="large-copy">
-              I'm Shubham Banerjee — a creative web developer in Kolkata working under my personal creative signature, <em>sankho</em>.
-            </p>
-            <p>
-              I enjoy turning unclear ideas into websites that feel considered, clear, and easy to navigate. I start by understanding what the page needs to communicate and who is actually using it, then build with semantic HTML, modern CSS, and Vanilla JavaScript so every layout stays fast and dependable across screens.
-            </p>
-            <p>
-              When we work together, you can expect honest communication, attention to typography and spacing, responsive testing on real device widths, and clean code you can comfortably grow later.
-            </p>
-            <div class="intro-pillars">
-              <div class="pillar">
-                <strong>Clarity first</strong>
-                <span>Structured hierarchy before decorative polish.</span>
-              </div>
-              <div class="pillar">
-                <strong>Clean engineering</strong>
-                <span>Semantic HTML, modern CSS, and Vanilla JS.</span>
-              </div>
-              <div class="pillar">
-                <strong>Responsive craft</strong>
-                <span>Composed intentionally for phone, tablet, and desktop.</span>
-              </div>
-            </div>
-            <a class="under-link under-link-dark" href="#work">
-              <span>See selected work</span>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 04: Selected Work -->
+    <!-- Section 04: Selected Work (Four Distinct Editorial Layouts) -->
     <section class="work section-block" id="work" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-kicker reveal">
           <span>02 — SELECTED WORK</span>
-          <span>CONCEPTS, WEBSITES &amp; PORTFOLIOS</span>
+          <span>FOUR LIVE BUILDS</span>
         </div>
 
         <div class="work-header reveal">
@@ -299,7 +280,7 @@
             <span class="muted">experiences<span class="ember">.</span></span>
           </h2>
           <p class="work-header-note">
-            A curated selection of live websites spanning hospitality concepts, fitness demos, business pages, and personal portfolios. Every preview is captured directly from the published site.
+            Live websites spanning hospitality concepts, fitness demos, business pages, and personal portfolios. Every preview is captured directly from the published site.
           </p>
         </div>
 
@@ -322,34 +303,24 @@
             <p>Please enable JavaScript to browse the interactive project showcase.</p>
           </div>
         </noscript>
-
-        <div class="work-foot reveal">
-          <span>NEW CONCEPTS &amp; WEB BUILDS ARE REGULARLY ADDED.</span>
-          <a class="under-link" href="#contact">
-            <span>Discuss a project</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
       </div>
     </section>
 
-    <!-- Section 05: Services -->
+    <!-- Section 05: Services (Refined Interactive Index Rows) -->
     <section class="services section-block" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-kicker reveal">
           <span>03 — SERVICES</span>
-          <span>HOW I CAN HELP</span>
+          <span>HOW I WORK WITH CLIENTS</span>
         </div>
 
         <div class="services-header reveal">
           <h2 class="section-heading" id="services-heading">
-            Built with care,<br>
-            <span class="muted">tailored to your goal<span class="ember">.</span></span>
+            Focused craft,<br>
+            <span class="muted">clear execution<span class="ember">.</span></span>
           </h2>
           <p class="services-note">
-            Practical web development services for individuals, local businesses, and creators seeking thoughtful design and reliable execution.
+            Practical web development tailored to individuals, local businesses, and creators who care about how their work feels online.
           </p>
         </div>
 
@@ -358,18 +329,13 @@
             <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-detail-1">
               <span class="service-no">01</span>
               <span class="service-name">Website Development</span>
-              <span class="service-summary">Responsive business websites, landing pages, and personal websites built around your brand.</span>
+              <span class="service-summary">Responsive business sites, landing pages, and personal portfolios.</span>
               <span class="service-toggle-icon" aria-hidden="true"></span>
             </button>
             <div class="service-detail" id="service-detail-1" hidden>
               <div class="service-detail-inner">
-                <p>Custom homepages, landing pages, and portfolio sites engineered with clean semantic HTML, expressive typography, responsive layouts, and thoughtful interactions.</p>
-                <div class="service-detail-meta">
-                  <span>Responsive design</span>
-                  <span>Semantic HTML</span>
-                  <span>Performance-minded</span>
-                </div>
-                <a class="under-link" href="#contact"><span>Inquire about Website Development</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <p>Custom homepages, landing pages, and portfolio websites built with semantic HTML, expressive editorial typography, deliberate responsive layouts, and smooth interactions.</p>
+                <a class="under-link" href="mailto:sankho920@gmail.com?subject=Website%20Development%20Inquiry"><span>Ask about Website Development</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </div>
           </article>
@@ -378,18 +344,13 @@
             <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-detail-2">
               <span class="service-no">02</span>
               <span class="service-name">Web Application Development</span>
-              <span class="service-summary">Custom web applications designed around clear, practical workflows.</span>
+              <span class="service-summary">Custom browser applications shaped around practical workflows.</span>
               <span class="service-toggle-icon" aria-hidden="true"></span>
             </button>
             <div class="service-detail" id="service-detail-2" hidden>
               <div class="service-detail-inner">
-                <p>Frontend engineering for dynamic, interactive browser tools — including structured JSON rendering, filtering flows, responsive state management, and clean Vanilla JavaScript architecture.</p>
-                <div class="service-detail-meta">
-                  <span>Dynamic UI flows</span>
-                  <span>Data-driven views</span>
-                  <span>Maintainable code</span>
-                </div>
-                <a class="under-link" href="#contact"><span>Inquire about Web Applications</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <p>Interactive frontend interfaces with dynamic JSON-driven views, responsive filtering, state handling, and maintainable Vanilla JavaScript architecture.</p>
+                <a class="under-link" href="mailto:sankho920@gmail.com?subject=Web%20Application%20Inquiry"><span>Ask about Web Applications</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </div>
           </article>
@@ -398,18 +359,13 @@
             <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-detail-3">
               <span class="service-no">03</span>
               <span class="service-name">Dashboard Development</span>
-              <span class="service-summary">Administrative interfaces, management dashboards, and reporting interfaces.</span>
+              <span class="service-summary">Admin screens, management dashboards, and reporting views.</span>
               <span class="service-toggle-icon" aria-hidden="true"></span>
             </button>
             <div class="service-detail" id="service-detail-3" hidden>
               <div class="service-detail-inner">
-                <p>Scannable, structured interfaces for organizing records, tracking workflows, and reviewing information calmly across desktop and tablet screens.</p>
-                <div class="service-detail-meta">
-                  <span>Clear hierarchy</span>
-                  <span>Filtering &amp; sorting</span>
-                  <span>Consistent UI system</span>
-                </div>
-                <a class="under-link" href="#contact"><span>Inquire about Dashboard Development</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <p>Calm, scannable layouts for organizing information, reviewing records, and guiding everyday operational decisions on desktop and tablet.</p>
+                <a class="under-link" href="mailto:sankho920@gmail.com?subject=Dashboard%20Development%20Inquiry"><span>Ask about Dashboard Development</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </div>
           </article>
@@ -417,19 +373,14 @@
           <article class="service-item reveal" role="listitem">
             <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-detail-4">
               <span class="service-no">04</span>
-              <span class="service-name">Website Improvements and Maintenance</span>
-              <span class="service-summary">Responsive refinements, bug fixing, performance improvements, and ongoing updates.</span>
+              <span class="service-name">Website Improvements &amp; Maintenance</span>
+              <span class="service-summary">Responsive fixes, visual refinements, and ongoing updates.</span>
               <span class="service-toggle-icon" aria-hidden="true"></span>
             </button>
             <div class="service-detail" id="service-detail-4" hidden>
               <div class="service-detail-inner">
-                <p>Targeted upgrades for existing sites — fixing mobile overflow, refining typography and contrast, optimizing images, refreshing sections, and keeping content current.</p>
-                <div class="service-detail-meta">
-                  <span>Responsive fixes</span>
-                  <span>UI polish</span>
-                  <span>Ongoing updates</span>
-                </div>
-                <a class="under-link" href="#contact"><span>Inquire about Maintenance</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <p>Targeted upgrades for existing websites — resolving layout bugs and mobile overflow, strengthening typography and contrast, optimizing assets, and keeping content current.</p>
+                <a class="under-link" href="mailto:sankho920@gmail.com?subject=Website%20Maintenance%20Inquiry"><span>Ask about Maintenance</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
             </div>
           </article>
@@ -437,11 +388,11 @@
       </div>
     </section>
 
-    <!-- Section 06: Development Process -->
+    <!-- Section 06: Process Timeline -->
     <section class="process section-block" id="process" aria-labelledby="process-heading">
       <div class="container">
         <div class="section-kicker reveal">
-          <span>04 — DEVELOPMENT PROCESS</span>
+          <span>04 — PROCESS</span>
           <span>DISCOVER → PLAN → BUILD → REFINE → DELIVER</span>
         </div>
 
@@ -460,35 +411,35 @@
               <div class="step-marker" aria-hidden="true"><span>01</span></div>
               <div class="step-content">
                 <h3>Discover</h3>
-                <p>Understand your goals, audience, content, and the real problem the site needs to solve.</p>
+                <p>Understand your goals, audience, content, and the real problem to solve.</p>
               </div>
             </li>
             <li class="process-step reveal" style="--step-index: 1">
               <div class="step-marker" aria-hidden="true"><span>02</span></div>
               <div class="step-content">
                 <h3>Plan</h3>
-                <p>Shape layout structure, user journeys, visual direction, and responsive breakpoints.</p>
+                <p>Shape structure, visual hierarchy, and responsive layouts before coding.</p>
               </div>
             </li>
             <li class="process-step reveal" style="--step-index: 2">
               <div class="step-marker" aria-hidden="true"><span>03</span></div>
               <div class="step-content">
                 <h3>Build</h3>
-                <p>Develop semantic HTML, modular CSS, and purposeful Vanilla JavaScript interactions.</p>
+                <p>Craft semantic HTML, modular CSS, and purposeful Vanilla JavaScript.</p>
               </div>
             </li>
             <li class="process-step reveal" style="--step-index: 3">
               <div class="step-marker" aria-hidden="true"><span>04</span></div>
               <div class="step-content">
                 <h3>Refine</h3>
-                <p>Test across phone, tablet, and desktop widths; polish motion, contrast, and usability.</p>
+                <p>Test across phone, tablet, and desktop; polish contrast and interaction feel.</p>
               </div>
             </li>
             <li class="process-step reveal" style="--step-index: 4">
               <div class="step-marker" aria-hidden="true"><span>05</span></div>
               <div class="step-content">
                 <h3>Deliver</h3>
-                <p>Hand over maintainable, well-documented files ready to launch and evolve.</p>
+                <p>Hand over clean, maintainable files ready to publish and evolve.</p>
               </div>
             </li>
           </ol>
@@ -496,37 +447,40 @@
       </div>
     </section>
 
-    <!-- Section 07: Contact (Warm Surface + Charcoal + Ember Editorial Closing) -->
+    <!-- Section 07: Contact -->
     <section class="contact section-block" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-orb" aria-hidden="true"></div>
-      <div class="container contact-container">
+      <div class="container">
         <div class="section-kicker reveal">
           <span>05 — CONTACT</span>
-          <span>LET'S WORK TOGETHER</span>
+          <span>START A CONVERSATION</span>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-main reveal">
-            <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+        <div class="contact-layout">
+          <div class="contact-lead-col reveal">
             <h2 class="contact-title" id="contact-heading">
               Let's build<br>
               what's <em>next.</em>
             </h2>
             <p class="contact-lead">
-              Have an idea, a challenge, or a project you'd like to discuss? Let's talk.
+              Have a website, concept, or interface in mind? Send a short note — I'll respond personally to discuss what makes sense for your project.
             </p>
             <div class="contact-cta-row" id="contact-primary-cta">
-              <!-- Populated from data/site-config.json by js/main.js -->
+              <a class="button button-ember magnetic" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
+                <span>Start a Project Inquiry</span>
+                <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
             </div>
           </div>
 
-          <aside class="contact-details reveal" aria-label="Direct contact channels">
-            <div class="contact-card" id="contact-email-card" hidden>
-              <span class="contact-label">EMAIL</span>
-              <div class="contact-email-row">
-                <a class="contact-email" id="contact-email" href="#contact"></a>
-                <button class="copy-email-btn" id="copy-email-btn" type="button" aria-label="Copy email address">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <div class="contact-ledger reveal" aria-label="Verified contact details">
+            <div class="ledger-row" id="contact-email-card">
+              <span class="ledger-label">EMAIL</span>
+              <div class="ledger-email-wrap">
+                <a class="ledger-value" id="contact-email" href="mailto:sankho920@gmail.com">sankho920@gmail.com</a>
+                <button class="copy-email-btn" id="copy-email-btn" type="button" data-email="sankho920@gmail.com" aria-label="Copy sankho920@gmail.com">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
                     <path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/>
                   </svg>
@@ -535,66 +489,68 @@
               </div>
             </div>
 
-            <div class="contact-card" id="contact-social-card" hidden>
-              <span class="contact-label">PROFILES &amp; CODE</span>
-              <div class="contact-socials" id="contact-socials">
-                <!-- Populated exclusively with verified URLs from data/site-config.json -->
+            <div class="ledger-row" id="contact-social-card">
+              <span class="ledger-label">SOCIAL</span>
+              <div class="ledger-socials" id="contact-socials">
+                <a class="ledger-social-link" href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">
+                  <span>LinkedIn</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="ledger-social-link" href="https://github.com/Sankho1769/" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
               </div>
             </div>
 
-            <div class="contact-card contact-card-compact">
-              <span class="contact-label">BASED IN</span>
-              <p class="contact-location" data-config-location-full>Kolkata, India</p>
-              <span class="contact-note" id="contact-note">Available for remote &amp; local web projects.</span>
+            <div class="ledger-row">
+              <span class="ledger-label">LOCATION</span>
+              <span class="ledger-static" data-config-location-full>Kolkata, India</span>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Section 08: Footer -->
+  <!-- Section 08: Minimal Editorial Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <a class="footer-wordmark" href="#top" aria-label="Shubham Banerjee — back to top">
-            <span class="footer-name">SHUBHAM BANERJEE<span class="ember">.</span></span>
+          <a class="footer-name" href="#top" aria-label="Shubham Banerjee — back to top">
+            SHUBHAM BANERJEE<span class="ember">.</span>
           </a>
           <p class="footer-signature">
             <span class="sig-prefix">built with</span>
             <span class="sig-word">sankho<span class="ember">.</span></span>
           </p>
-          <p class="footer-desc">Creative web development from Kolkata, India — focused on clarity, thoughtful design, and dependable engineering.</p>
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
-          <span class="footer-col-title">NAVIGATION</span>
           <a href="#about">About</a>
-          <a href="#work">Projects</a>
+          <a href="#work">Selected Work</a>
           <a href="#services">Services</a>
-          <a href="#process">Process</a>
           <a href="#contact">Contact</a>
         </nav>
 
         <div class="footer-socials" id="footer-socials">
-          <span class="footer-col-title">CONNECT</span>
-          <!-- Populated exclusively with verified URLs from data/site-config.json -->
+          <a href="mailto:sankho920@gmail.com">sankho920@gmail.com</a>
+          <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Sankho1769/" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
 
-        <div class="footer-top-action">
-          <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top">
-            <span>Back to top</span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-        </div>
+        <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top">
+          <span>Top</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
 
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Shubham Banerjee · built with sankho.</span>
-        <span>Crafted with HTML, CSS &amp; Vanilla JavaScript.</span>
+        <span>Kolkata, India</span>
       </div>
     </div>
   </footer>

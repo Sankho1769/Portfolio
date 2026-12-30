@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "projects": [
     {
       "id": "momo-mania",
@@ -8,6 +8,7 @@
       "categoryShort": "FOOD & HOSPITALITY",
       "description": "A fictional food-brand website exploring restaurant presentation, warm editorial visual identity, and an interactive digital menu experience with 67 illustrative entries.",
       "status": "Concept showcase",
+      "layout": "panoramic",
       "accent": "warm",
       "tags": [
         "HTML",
@@ -29,6 +30,7 @@
       "categoryShort": "FITNESS & WELLNESS",
       "description": "A gym website concept demonstrating fitness-brand presentation, facility highlights, coaching profiles, illustrative membership options, and enquiry interactions.",
       "status": "Concept demo",
+      "layout": "split-right",
       "accent": "charcoal",
       "tags": [
         "HTML",
@@ -50,6 +52,7 @@
       "categoryShort": "BUSINESS WEBSITES",
       "description": "A tea-stall website blending a Bengali-inspired visual identity with a structured menu board, shop story section, and visit information.",
       "status": "Business website",
+      "layout": "offset-left",
       "accent": "amber",
       "tags": [
         "HTML",
@@ -69,8 +72,9 @@
       "name": "Sayan Mondal Portfolio",
       "category": "Personal Portfolio",
       "categoryShort": "PERSONAL PORTFOLIO",
-      "description": "A personal portfolio website built for Sayan Mondal, a Hospitality Management student, presenting his education, culinary craft gallery, kitchen training experience, and contact links.",
-      "status": "Portfolio website",
+      "description": "A portfolio project built for Sayan Mondal, a Hospitality Management student, presenting his education, culinary craft gallery, kitchen training experience, and contact links.",
+      "status": "Portfolio project",
+      "layout": "gallery",
       "accent": "parchment",
       "tags": [
         "HTML",

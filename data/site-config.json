@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "brand": {
     "name": "Shubham Banerjee",
     "wordmark": "SB",
@@ -15,10 +15,10 @@
     "portraitAlt": "Portrait of Shubham Banerjee, Creative Web Developer"
   },
   "contact": {
-    "email": "",
-    "emailSubject": "Project Inquiry — Built with Sankho",
-    "github": "https://github.com/Sankho1769",
-    "linkedin": ""
+    "email": "sankho920@gmail.com",
+    "emailSubject": "Project Inquiry — built with sankho.",
+    "github": "https://github.com/Sankho1769/",
+    "linkedin": "https://www.linkedin.com/in/shubham-banerjee-878a67317/"
   },
   "seo": {
     "title": "Shubham Banerjee — Creative Web Developer | built with sankho.",

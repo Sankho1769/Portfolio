@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Three Distinct Responsive Experiences:
+   Three Deliberate Responsive Experiences:
    1. Desktop & Ultrawide (1280px – 2560px+)
    2. Tablet (600px – 1024px)
    3. Mobile (320px – 599px)
@@ -7,46 +7,37 @@
 
 @media (min-width: 1600px) {
   :root {
-    --container-max: 1520px;
+    --container-max: 1480px;
   }
 
   .hero-title {
-    font-size: clamp(4.8rem, 5.4vw, 6rem);
+    font-size: clamp(5rem, 5.2vw, 6rem);
   }
 
-  .portrait-stage {
-    max-width: 470px;
+  .hero-plate {
+    max-width: 420px;
   }
 }
 
 @media (min-width: 2100px) {
   :root {
-    --container-max: 1600px;
-  }
-
-  .hero-ambient {
-    right: 6vw;
+    --container-max: 1560px;
   }
 }
 
 @media (max-width: 1180px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  .hero-editorial {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     gap: 2.5rem;
   }
 
-  .portrait-stage {
-    max-width: 390px;
+  .hero-lower {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
-  .portrait-stamp {
-    right: -10px;
-    bottom: 64px;
-  }
-
-  .project-item,
-  .project-item.is-reversed {
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  .hero-plate {
+    max-width: 340px;
   }
 }
 
@@ -55,12 +46,12 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
   :root {
-    --header-h: 72px;
-    --gutter: clamp(1.5rem, 4.2vw, 2.75rem);
+    --header-h: 70px;
+    --gutter: clamp(1.5rem, 4vw, 2.75rem);
   }
 
-  .desktop-nav {
-    gap: 1.5rem;
+  .brand-sub {
+    display: none;
   }
 
   .hero {
@@ -69,40 +60,34 @@
     padding-bottom: 3rem;
   }
 
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 2rem;
+  .hero-editorial {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
+    gap: 2.2rem;
   }
 
   .hero-title {
-    font-size: clamp(2.65rem, 5.8vw, 4.1rem);
+    font-size: clamp(2.65rem, 5.6vw, 4rem);
   }
 
-  .portrait-stage {
-    max-width: 345px;
-  }
-
-  .portrait-stamp {
-    right: -8px;
-    bottom: 58px;
-    padding: 0.65rem 0.78rem;
+  .hero-plate {
+    max-width: 315px;
   }
 
   .intro-grid {
     grid-template-columns: 1fr;
-    gap: 2.4rem;
+    gap: 2.2rem;
   }
 
-  .intro-copy {
-    max-width: 660px;
+  .intro-traits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .work-header,
   .services-header {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 1.25rem;
+    gap: 1.2rem;
   }
 
   .work-header-note,
@@ -111,21 +96,31 @@
     max-width: 560px;
   }
 
-  .project-item,
-  .project-item.is-reversed {
+  /* Tablet project grids become clean spacious full-width spreads */
+  .project-item[data-layout="panoramic"] .project-body,
+  .project-item[data-layout="split-right"],
+  .project-item[data-layout="offset-left"],
+  .project-item[data-layout="gallery"] {
     grid-template-columns: 1fr;
-    gap: 1.85rem;
+    gap: 1.65rem;
   }
 
-  .project-item.is-reversed .project-media,
-  .project-item.is-reversed .project-body {
+  .project-item[data-layout="split-right"] .project-media,
+  .project-item[data-layout="split-right"] .project-body,
+  .project-item[data-layout="gallery"] .project-media,
+  .project-item[data-layout="gallery"] .project-body {
     order: initial;
+    max-width: none;
+  }
+
+  .project-item[data-layout="offset-left"] .project-body {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .service-trigger {
-    grid-template-columns: 40px minmax(0, 1fr) 36px;
-    row-gap: 0.5rem;
-    padding: 1.5rem 0.25rem;
+    grid-template-columns: 40px minmax(0, 1fr) 32px;
+    row-gap: 0.45rem;
   }
 
   .service-summary {
@@ -149,33 +144,14 @@
 
   .process-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 2.2rem;
+    gap: 2rem;
     border-top: 1px solid var(--line);
-    padding-top: 2.2rem;
+    padding-top: 2rem;
   }
 
-  .contact-grid {
+  .contact-layout {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .contact-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  .contact-card-compact {
-    grid-column: 1 / -1;
-  }
-
-  .footer-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.2rem 2rem;
-  }
-
-  .footer-top-action {
-    justify-self: start;
+    gap: 2.6rem;
   }
 }
 
@@ -189,17 +165,14 @@
     display: inline-flex;
   }
 
-  .hero-grid {
+  .hero-editorial {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 
-  .portrait-column {
-    justify-content: center;
-  }
-
-  .portrait-stage {
-    max-width: 390px;
+  .hero-plate {
+    justify-self: center;
+    max-width: 340px;
   }
 }
 
@@ -215,81 +188,79 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 599px) {
   :root {
-    --header-h: 66px;
+    --header-h: 64px;
     --gutter: 1.15rem;
   }
 
   .section-block {
-    padding-block: 3.8rem;
+    padding-block: 3.6rem;
   }
 
-  .section-kicker {
-    font-size: 0.62rem;
+  .section-kicker,
+  .sheet-meta {
+    font-size: 0.6rem;
     letter-spacing: 0.12em;
     gap: 0.75rem;
-    padding-bottom: 0.9rem;
+    padding-bottom: 0.85rem;
   }
 
-  .section-kicker span:last-child {
+  .section-kicker span:last-child,
+  .sheet-meta span:last-child {
     text-align: right;
   }
 
   .hero {
-    padding-top: calc(var(--header-h) + 1.2rem);
+    padding-top: calc(var(--header-h) + 1.1rem);
     padding-bottom: 2.4rem;
   }
 
   .hero-container {
-    gap: 1.65rem;
+    gap: 1.6rem;
   }
 
-  .hero-topline {
+  .hero-rail {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.45rem;
-    font-size: 0.62rem;
+    gap: 0.35rem;
+    font-size: 0.6rem;
     letter-spacing: 0.1em;
-    padding-bottom: 0.8rem;
+    padding-bottom: 0.75rem;
   }
 
-  .eyebrow {
-    font-size: 0.62rem;
-    letter-spacing: 0.13em;
-    margin-bottom: 0.75rem;
-  }
-
-  .identity-lockup {
+  .hero-identity {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.2rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .identity-divider {
+    display: none;
   }
 
   .identity-name {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
   }
 
   .sig-word {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 11.4vw, 3.35rem);
-    line-height: 0.98;
-    letter-spacing: -0.048em;
+    font-size: clamp(2.4rem, 11.8vw, 3.4rem);
+    line-height: 0.96;
   }
 
-  .hero-description {
-    font-size: 0.94rem;
-    line-height: 1.65;
-    margin-top: 1rem;
+  .hero-lower {
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+    gap: 1.15rem;
   }
 
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.7rem;
-    margin-top: 1.35rem;
+    gap: 0.9rem;
   }
 
   .hero-actions .button {
@@ -297,152 +268,92 @@
     min-height: 50px;
   }
 
-  .portrait-stage {
-    max-width: 305px;
+  .hero-actions .text-cta {
+    align-self: flex-start;
+  }
+
+  .hero-plate {
+    max-width: 300px;
     width: 100%;
   }
 
   .portrait-frame {
-    aspect-ratio: 4 / 4.4;
+    aspect-ratio: 4 / 4.35;
   }
 
-  .portrait-stamp {
-    right: -6px;
-    bottom: 54px;
-    padding: 0.52rem 0.65rem;
-    font-size: 0.56rem;
-  }
-
-  .portrait-stamp strong {
-    font-size: 0.66rem;
-  }
-
-  .portrait-meta-row {
+  .plate-caption {
     flex-wrap: wrap;
     gap: 0.5rem;
-  }
-
-  .portrait-caption {
-    font-size: 0.58rem;
   }
 
   .skip-intro-btn {
     right: 1rem;
     bottom: 1rem;
     min-height: 40px;
-    padding: 0.45rem 0.95rem;
+  }
+
+  .parchment-sheet {
+    padding: 1.7rem 1.3rem;
   }
 
   .intro-grid {
-    margin-top: 2rem;
-    gap: 1.8rem;
+    margin-top: 1.7rem;
+    gap: 1.6rem;
   }
 
-  .section-heading {
-    font-size: clamp(2.1rem, 9.8vw, 2.9rem);
+  .intro-heading {
+    font-size: clamp(1.95rem, 9.2vw, 2.55rem);
   }
 
-  .large-copy {
-    font-size: 1.15rem;
-  }
-
-  .intro-pillars {
+  .intro-traits {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .project-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
+    gap: 1.1rem;
+    margin-bottom: 2.2rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
-  .project-filters::-webkit-scrollbar {
-    display: none;
-  }
+  .project-filters::-webkit-scrollbar { display: none; }
 
   .project-filter {
     flex: none;
-    min-height: 42px;
-    padding: 0.55rem 0.9rem;
+    white-space: nowrap;
   }
 
   .project-showcase {
-    gap: 2.5rem;
+    gap: 2.8rem;
   }
 
   .project-item {
-    gap: 1.35rem;
-    padding-bottom: 2.25rem;
+    gap: 1.25rem;
+    padding-bottom: 2.4rem;
   }
 
-  .project-media {
-    padding: 0.65rem 0.65rem 0;
-  }
-
-  .browser-bar {
-    height: 25px;
-    padding: 0 9px;
-  }
-
-  .browser-dots i {
-    width: 5.5px;
-    height: 5.5px;
-  }
-
-  .browser-url {
-    font-size: 0.56rem;
-  }
-
-  .project-open-badge {
-    width: 38px;
-    height: 38px;
-    right: 0.7rem;
-    bottom: 0.7rem;
+  .project-frame-bar {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.58rem;
   }
 
   .project-title {
-    font-size: 1.65rem;
-  }
-
-  .project-link {
-    width: 100%;
-    justify-content: center;
-    min-height: 48px;
-  }
-
-  .work-foot {
-    margin-top: 2.5rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-    font-size: 0.64rem;
+    font-size: 1.6rem;
   }
 
   .service-trigger {
-    grid-template-columns: 30px minmax(0, 1fr) 32px;
-    gap: 0.65rem 0.75rem;
-    padding: 1.25rem 0;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    gap: 0.55rem 0.7rem;
+    padding: 1.2rem 0;
   }
 
-  .service-trigger:hover {
-    padding-left: 0;
-  }
-
-  .service-name {
-    font-size: 1.15rem;
-  }
-
-  .service-summary {
-    font-size: 0.84rem;
-  }
-
-  .service-detail-inner {
-    padding: 0 0 1.4rem 0;
-  }
+  .service-trigger:hover { padding-left: 0; }
+  .service-name { font-size: 1.14rem; }
+  .service-summary { font-size: 0.84rem; }
+  .service-detail-inner { padding: 0 0 1.4rem 0; }
 
   .process-steps {
     grid-template-columns: 1fr;
@@ -465,33 +376,15 @@
   .process-step {
     flex-direction: row;
     align-items: flex-start;
-    gap: 1.05rem;
-    padding-bottom: 1.65rem;
+    gap: 1rem;
+    padding-bottom: 1.55rem;
   }
 
-  .process-step:last-child {
-    padding-bottom: 0;
-  }
-
-  .step-marker {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-  }
-
-  .step-content {
-    padding-top: 0.25rem;
-  }
+  .process-step:last-child { padding-bottom: 0; }
+  .step-marker { width: 40px; height: 40px; flex-shrink: 0; }
 
   .contact-title {
-    font-size: clamp(2.85rem, 14.5vw, 4rem);
-  }
-
-  .contact-orb {
-    width: 300px;
-    height: 300px;
-    right: -140px;
-    top: 26%;
+    font-size: clamp(2.75rem, 14vw, 3.85rem);
   }
 
   .contact-cta-row .button {
@@ -499,37 +392,20 @@
     min-height: 50px;
   }
 
-  .contact-details {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-card {
-    padding: 1.15rem;
-  }
-
   .footer-top {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    flex-direction: column;
+    gap: 1.75rem;
   }
 
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.4rem;
-    font-size: 0.72rem;
+    gap: 0.35rem;
   }
 }
 
 @media (max-width: 350px) {
-  :root {
-    --gutter: 0.95rem;
-  }
-
-  .hero-title {
-    font-size: 2.2rem;
-  }
-
-  .portrait-stage {
-    max-width: 274px;
-  }
+  :root { --gutter: 0.95rem; }
+  .hero-title { font-size: 2.2rem; }
+  .hero-plate { max-width: 270px; }
 }
