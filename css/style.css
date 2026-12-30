@@ -38,6 +38,45 @@
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Theme-aware surface helpers */
+  --header-bg: rgba(245, 240, 231, 0.78);
+  --header-bg-scrolled: rgba(245, 240, 231, 0.94);
+  --btn-primary-text: #f5f0e7;
+  --footer-bg: #191714;
+  --footer-text: #f5f0e7;
+  --footer-muted: #a69b8d;
+  --footer-line: rgba(245, 240, 231, 0.14);
+  --muted-heading-color: #7a7065;
+  --screen-bg: #d8cebd;
+}
+
+/* Dark Mode — Deep Charcoal · Warm Surface · Parchment · Ember · Gold */
+[data-theme="dark"] {
+  --ivory: #12110f;           /* Primary canvas */
+  --parchment: #1d1915;       /* Subtle secondary warm band & mattes */
+  --ink: #f1e7d6;             /* Primary parchment text */
+  --ink-soft: #a69b8d;        /* Secondary warm grey text (6.6:1 on #12110F) */
+  --burnt: #f07845;           /* Official Ember Orange */
+  --burnt-aa: #f07845;        /* Ember Orange button & link fill (6.9:1 with dark text) */
+  --burnt-hover: #f58c5d;
+  --copper: #dfa968;          /* Official Burnished Gold */
+  --copper-aa: #dfa968;       /* Burnished Gold index text (8.3:1 on #12110F) */
+  --warm-grey: #8d8173;
+
+  --line: rgba(241, 231, 214, 0.12);
+  --line-strong: rgba(241, 231, 214, 0.24);
+  --line-dark: rgba(241, 231, 214, 0.12);
+
+  --header-bg: rgba(18, 17, 15, 0.72);
+  --header-bg-scrolled: rgba(18, 17, 15, 0.92);
+  --btn-primary-text: #12110f;
+  --footer-bg: #0b0a08;
+  --footer-text: #f1e7d6;
+  --footer-muted: #a69b8d;
+  --footer-line: rgba(241, 231, 214, 0.12);
+  --muted-heading-color: #8d8173;
+  --screen-bg: #161310;
 }
 
 /* Reset & Base */
@@ -62,6 +101,7 @@ body {
   line-height: 1.66;
   color: var(--ink);
   background: var(--ivory);
+  transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -128,7 +168,7 @@ figure { margin: 0; }
 /* Utilities */
 .accent { color: var(--burnt); }
 .copper { color: var(--copper-aa); }
-.muted-heading { color: #7a7065; }
+.muted-heading { color: var(--muted-heading-color); }
 
 .container {
   width: 100%;
@@ -176,13 +216,13 @@ figure { margin: 0; }
   right: 0;
   z-index: 80;
   height: var(--header-h);
-  background: rgba(245, 240, 231, 0.72);
+  background: var(--header-bg);
   border-bottom: 1px solid transparent;
   transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
 .site-header.scrolled {
-  background: rgba(245, 240, 231, 0.94);
+  background: var(--header-bg-scrolled);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--line);
@@ -304,6 +344,31 @@ figure { margin: 0; }
   color: var(--burnt);
   transform: translate(1.5px, -1.5px);
 }
+
+/* Theme Toggle Button (Light / Dark) */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+  background: transparent;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--burnt-aa);
+  color: var(--burnt-aa);
+}
+
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 .menu-toggle {
   display: none;
@@ -885,8 +950,9 @@ figure { margin: 0; }
    Section 08: Selective Dark Contrast Footer (Ink Black #191714)
    ========================================================================== */
 .site-footer {
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 1px solid var(--line);
   padding-top: clamp(3rem, 5vw, 4.4rem);
   padding-bottom: clamp(1.6rem, 2.8vw, 2.2rem);
 }
@@ -898,7 +964,7 @@ figure { margin: 0; }
   justify-content: space-between;
   gap: 2rem 3rem;
   padding-bottom: clamp(2.2rem, 3.8vw, 3.2rem);
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .footer-name {
@@ -906,7 +972,7 @@ figure { margin: 0; }
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--ivory);
+  color: var(--footer-text);
 }
 
 .footer-accent { color: var(--burnt); }
@@ -920,14 +986,14 @@ figure { margin: 0; }
 
 .footer-sig-prefix {
   font-size: 0.78rem;
-  color: var(--warm-grey);
+  color: var(--footer-muted);
 }
 
 .footer-sig-word {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.52rem;
-  color: var(--ivory);
+  color: var(--footer-text);
 }
 
 .footer-nav,
@@ -940,12 +1006,12 @@ figure { margin: 0; }
 .footer-nav a,
 .footer-socials a {
   font-size: 0.86rem;
-  color: var(--warm-grey);
+  color: var(--footer-muted);
   transition: color 0.2s ease;
 }
 
 .footer-nav a:hover,
-.footer-socials a:hover { color: var(--ivory); }
+.footer-socials a:hover { color: var(--footer-text); }
 
 .back-to-top {
   display: inline-flex;
@@ -959,14 +1025,14 @@ figure { margin: 0; }
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ivory);
+  color: var(--footer-text);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .back-to-top:hover {
   border-color: var(--burnt);
   background: var(--burnt);
-  color: var(--ivory);
+  color: var(--btn-primary-text);
 }
 
 .footer-bottom {
@@ -976,5 +1042,5 @@ figure { margin: 0; }
   gap: 0.6rem 1.5rem;
   padding-top: 1.35rem;
   font-size: 0.74rem;
-  color: var(--warm-grey);
+  color: var(--footer-muted);
 }

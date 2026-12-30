@@ -215,6 +215,36 @@
     });
   };
 
+  const initThemeToggle = () => {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+    const applyTheme = theme => {
+      const isDark = theme === 'dark';
+      if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#12110F' : '#F5F0E7');
+      try { localStorage.setItem('sb_theme', isDark ? 'dark' : 'light'); } catch {}
+    };
+
+    // Sync button state with initial attribute set in <head>
+    const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(initial);
+
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  };
+
   window.initPortfolioInteractions = () => {
     initCursor();
     initPortraitTilt();
@@ -223,5 +253,6 @@
     initCopyEmail();
     initKolkataClock();
     initFireReplay();
+    initThemeToggle();
   };
 })();

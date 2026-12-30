@@ -31,6 +31,9 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 | Muted Copper | `#B68A58` | Fine accents & borders *(small text AA shade: `#876138`)* |
 | Warm Grey | `#A69B8D` | Secondary text on dark footer surfaces |
 
+### Dark Mode Toggle
+The header includes a persistent Light / Dark toggle (`#theme-toggle`) stored in `localStorage` under `sb_theme` and applied before first paint via `data-theme="dark"`. Dark mode switches to Deep Charcoal (`#12110F`), Warm Surface (`#1D1915`), Parchment (`#F1E7D6`), Ember Orange (`#F07845`), and Burnished Gold (`#DFA968`).
+
 ## Project Structure
 ```text
 shubham-portfolio/

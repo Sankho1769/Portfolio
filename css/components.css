@@ -24,7 +24,7 @@
 
 .button-primary {
   background: var(--burnt-aa);
-  color: var(--ivory);
+  color: var(--btn-primary-text);
   border: 1px solid var(--burnt-aa);
 }
 
@@ -337,8 +337,8 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #d8cebd;
-  border: 1px solid rgba(25, 23, 20, 0.08);
+  background: var(--screen-bg);
+  border: 1px solid var(--line);
 }
 
 .project-screen img {
@@ -571,7 +571,7 @@
   transition: background-color 0.22s ease;
 }
 
-.service-item.is-open { background: rgba(25, 23, 20, 0.03); }
+.service-item.is-open { background: rgba(128, 114, 98, 0.07); }
 
 .service-trigger {
   width: 100%;
@@ -863,6 +863,14 @@
 }
 
 /* Toast */
+[data-theme="dark"] .portrait-frame img {
+  filter: contrast(1.03) saturate(0.88) brightness(0.95);
+}
+
+[data-theme="dark"] .portrait-frame:hover img {
+  filter: contrast(1.05) saturate(1) brightness(0.98);
+}
+
 .toast {
   position: fixed;
   left: 50%;

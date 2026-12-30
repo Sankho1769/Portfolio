@@ -13,19 +13,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261230c">
-  <link rel="stylesheet" href="css/components.css?v=20261230c">
-  <link rel="stylesheet" href="css/animations.css?v=20261230c">
-  <link rel="stylesheet" href="css/responsive.css?v=20261230c">
+  <link rel="stylesheet" href="css/style.css?v=20261230d">
+  <link rel="stylesheet" href="css/components.css?v=20261230d">
+  <link rel="stylesheet" href="css/animations.css?v=20261230d">
+  <link rel="stylesheet" href="css/responsive.css?v=20261230d">
   <script>
     document.documentElement.classList.add('js-enabled');
+    try {
+      if (localStorage.getItem('sb_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#12110F');
+      }
+    } catch (e) {}
   </script>
-  <script src="js/animations.js?v=20261230c" defer></script>
-  <script src="js/navigation.js?v=20261230c" defer></script>
-  <script src="js/interactions.js?v=20261230c" defer></script>
-  <script src="js/projects-fallback.js?v=20261230c" defer></script>
-  <script src="js/projects.js?v=20261230c" defer></script>
-  <script src="js/main.js?v=20261230c" defer></script>
+  <script src="js/animations.js?v=20261230d" defer></script>
+  <script src="js/navigation.js?v=20261230d" defer></script>
+  <script src="js/interactions.js?v=20261230d" defer></script>
+  <script src="js/projects-fallback.js?v=20261230d" defer></script>
+  <script src="js/projects.js?v=20261230d" defer></script>
+  <script src="js/main.js?v=20261230d" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -68,6 +74,16 @@
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
         <a class="nav-cta" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
           <span>Let's Talk</span>
           <svg class="icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
