@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Interactions: Custom Cursor, Portrait Tilt, Magnetic Buttons,
+   Services Accordion, Copy Email Toast, Live IST Time & Replay Button
+   ========================================================================== */
+
+(() => {
+  let toastTimer = null;
+
+  const showToast = message => {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2400);
+  };
+
+  window.showToast = showToast;
+
+  const initCursor = () => {
+    const { finePointer, reducedMotion } = window.PortfolioMotion || {};
+    if (!finePointer || reducedMotion) return;
+
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    if (!dot || !ring) return;
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let active = false;
+    let rafId = null;
+
+    const loop = () => {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = `${ringX}px`;
+      ring.style.top = `${ringY}px`;
+      rafId = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+      if (!active) {
+        active = true;
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
+        rafId = requestAnimationFrame(loop);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      dot.style.opacity = '0';
+      ring.style.opacity = '0';
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      active = false;
+    });
+
+    // Event delegation so dynamically rendered project cards also get hover feedback
+    const interactiveSelector = 'a, button, [role="button"], .project-media';
+    document.addEventListener('pointerover', event => {
+      if (event.target.closest?.(interactiveSelector)) {
+        ring.classList.add('is-hover');
+      }
+    });
+    document.addEventListener('pointerout', event => {
+      if (event.target.closest?.(interactiveSelector)) {
+        ring.classList.remove('is-hover');
+      }
+    });
+  };
+
+  const initPortraitTilt = () => {
+    const { finePointer, reducedMotion } = window.PortfolioMotion || {};
+    if (!finePointer || reducedMotion) return;
+
+    const stage = document.querySelector('[data-tilt]');
+    const frame = document.getElementById('portrait-frame');
+    if (!stage || !frame) return;
+
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = stage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      frame.style.transform = `rotateY(${(x * 5.5).toFixed(2)}deg) rotateX(${(-y * 5.5).toFixed(2)}deg)`;
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      frame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  };
+
+  const initMagneticButtons = () => {
+    const { finePointer, reducedMotion } = window.PortfolioMotion || {};
+    if (!finePointer || reducedMotion) return;
+
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = el.getBoundingClientRect();
+        const dx = event.clientX - rect.left - rect.width / 2;
+        const dy = event.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${(dx * 0.08).toFixed(1)}px, ${(dy * 0.12).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = '';
+      });
+    });
+  };
+
+  const initServicesAccordion = () => {
+    const items = [...document.querySelectorAll('.service-item')];
+    if (!items.length) return;
+
+    items.forEach(item => {
+      const trigger = item.querySelector('.service-trigger');
+      const detail = item.querySelector('.service-detail');
+      if (!trigger || !detail) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        // Close other items for clean editorial focus
+        items.forEach(other => {
+          if (other === item) return;
+          other.classList.remove('is-open');
+          const otherBtn = other.querySelector('.service-trigger');
+          const otherDetail = other.querySelector('.service-detail');
+          otherBtn?.setAttribute('aria-expanded', 'false');
+          if (otherDetail) otherDetail.hidden = true;
+        });
+
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        item.classList.toggle('is-open', !isOpen);
+        detail.hidden = isOpen;
+        if (!isOpen) {
+          detail.classList.remove('is-animating');
+          void detail.offsetWidth;
+          detail.classList.add('is-animating');
+        }
+      });
+    });
+  };
+
+  const initCopyEmail = () => {
+    const btn = document.getElementById('copy-email-btn');
+    if (!btn) return;
+    const label = btn.querySelector('.copy-label');
+
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email || '';
+      if (!email) return;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+        }
+        if (label) label.textContent = 'Copied';
+        showToast('Email address copied to clipboard');
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        showToast(`Email: ${email}`);
+      }
+    });
+  };
+
+  const initKolkataClock = () => {
+    const el = document.getElementById('local-time');
+    if (!el || !('Intl' in window)) return;
+
+    const update = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date());
+        el.textContent = `${formatted.toUpperCase()} IST`;
+      } catch {
+        el.textContent = 'IST';
+      }
+    };
+
+    update();
+    setInterval(update, 30000);
+  };
+
+  const initFireReplay = () => {
+    const btn = document.getElementById('replay-fire-btn');
+    btn?.addEventListener('click', () => {
+      window.playPaperBurnReveal?.(true);
+    });
+  };
+
+  window.initPortfolioInteractions = () => {
+    initCursor();
+    initPortraitTilt();
+    initMagneticButtons();
+    initServicesAccordion();
+    initCopyEmail();
+    initKolkataClock();
+    initFireReplay();
+  };
+})();

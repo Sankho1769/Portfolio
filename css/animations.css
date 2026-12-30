@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Motion, Keyframes, Reveal System & Reduced Motion
+   ========================================================================== */
+
+@keyframes loaderFill {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes titleReveal {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Masked hero headline entrance */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.js-enabled .title-line {
+  display: block;
+  transform: translateY(112%);
+}
+
+.js-enabled body.loaded .title-line {
+  animation: titleReveal 0.85s var(--ease-out) forwards;
+}
+
+.js-enabled body.loaded .line-mask:nth-child(2) .title-line {
+  animation-delay: 0.1s;
+}
+
+.js-enabled body.loaded .line-mask:nth-child(3) .title-line {
+  animation-delay: 0.2s;
+}
+
+/* Scroll reveal (only hides when JS is active so no-JS remains readable) */
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+}
+
+.js-enabled .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slight stagger for process steps */
+.js-enabled .process-step.reveal {
+  transition-delay: calc(var(--step-index, 0) * 75ms);
+}
+
+/* Service panel fade-in on expand */
+.service-detail.is-animating {
+  animation: detailReveal 0.32s var(--ease-out);
+}
+
+@keyframes detailReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-enabled .reveal,
+  .js-enabled .title-line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .paper-burn-intro,
+  .cursor-dot,
+  .cursor-ring,
+  .replay-fire-btn {
+    display: none !important;
+  }
+
+  .timeline-progress {
+    transform: scaleX(1) !important;
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "projects": [
+    {
+      "id": "momo-mania",
+      "name": "Momo Mania",
+      "category": "Food & Hospitality",
+      "categoryShort": "FOOD & HOSPITALITY",
+      "description": "A restaurant showcase concept built around hand-folded momos, house chutney, 67 illustrative menu entries across 11 categories, and an interactive digital menu book with custom cursor and sauce interactions.",
+      "status": "Concept showcase",
+      "accent": "warm",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Interactive Menu"
+      ],
+      "url": "https://sankha1769.github.io/MOMO-MANIA/",
+      "image": "assets/images/momo-mania.webp",
+      "imageAlt": "Screenshot of the Momo Mania website showing a bamboo steamer of hand-folded momos with house chutney under warm editorial lighting",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "infinity-gym",
+      "name": "Infinity Gym",
+      "category": "Fitness & Wellness",
+      "categoryShort": "FITNESS & WELLNESS",
+      "description": "An industrial strength and conditioning club concept featuring training disciplines, facility highlights, coaching profiles, clear membership comparisons, and a visit and FAQ section.",
+      "status": "Concept demo",
+      "accent": "steel",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Membership UI"
+      ],
+      "url": "https://sankha1769.github.io/Infinity-GYM/",
+      "image": "assets/images/infinity-gym.webp",
+      "imageAlt": "Screenshot of the Infinity Gym website hero showcasing a strength training floor with dramatic red and charcoal lighting",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "ajay-da-tea-shop",
+      "name": "Ajay Da's Tea Shop",
+      "category": "Local Business",
+      "categoryShort": "LOCAL BUSINESS",
+      "description": "A Kolkata tea-stall website blending a Bengali-inspired visual identity with a menu board, shop story (Kotha), neighborhood culture section, and opening hours and location details.",
+      "status": "Business website",
+      "accent": "amber",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Local Business"
+      ],
+      "url": "https://sankho1769.github.io/Ajay-Da-Tea-Shop/",
+      "image": "assets/images/ajay-da-tea-shop.webp",
+      "imageAlt": "Screenshot of Ajay Da's Tea Stall website featuring Bengali greeting typography, masala chai photography, and warm snack cards",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "sayan-mondal-portfolio",
+      "name": "Sayan Mondal Portfolio",
+      "category": "Personal Portfolio",
+      "categoryShort": "PERSONAL PORTFOLIO",
+      "description": "A personal portfolio for a Hospitality Management student at IIHM Kolkata with food production training in Kolkata and France, presenting journey, culinary craft gallery, kitchen experience, profile, and contact details.",
+      "status": "Portfolio website",
+      "accent": "stone",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Personal Portfolio"
+      ],
+      "url": "https://sankho1769.github.io/Sayan_Mondal_Portfolio/",
+      "image": "assets/images/sayan-mondal-portfolio.webp",
+      "imageAlt": "Screenshot of the Sayan Mondal Portfolio website displaying the hospitality management hero section and culinary photography grid",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": false
+    }
+  ]
+}
