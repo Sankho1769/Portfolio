@@ -332,10 +332,13 @@
       event.preventDefault();
       const data = getPayload();
       if (!validate(data)) return;
-      const subject = encodeURIComponent(`${data.type} Inquiry — ${data.name}`);
-      const body = encodeURIComponent(`Hi Shubham,\n\nMy name is ${data.name}.\nProject type: ${data.type}\n\nDetails:\n${data.note}\n\nSent via built with sankho.`);
-      window.location.href = `mailto:sankho920@gmail.com?subject=${subject}&body=${body}`;
-      showToast('Opening your email app with your draft ready');
+      const text = encodeURIComponent(`Hi Shubham,\n\nMy name is ${data.name}.\nProject type: ${data.type}\n\nDetails:\n${data.note}\n\nSent via built with sankho.`);
+      const waUrl = `https://wa.me/916291870191?text=${text}`;
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+      showToast('Redirecting to WhatsApp with your message ready');
     });
   };
 
