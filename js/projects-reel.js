@@ -64,12 +64,19 @@
 
   const buildFrameCell = (project, index, isClone = false) => {
     const frameNo = `${String(index + 1).padStart(2, '0')}A`;
+    const safeUrl = validateUrl(project.url);
     const name = escapeHTML(project.name);
     const cat = escapeHTML(project.categoryShort || project.category || 'PROJECT');
     const imgSrc = resolveImg(project.image);
     const imgAlt = escapeHTML(project.imageAlt || `Thumbnail of ${project.name}`);
     const w = Number(project.imageWidth) || 1280;
     const h = Number(project.imageHeight) || 800;
+    const linkAttrs = safeUrl
+      ? `href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer"`
+      : 'href="index.html#contact"';
+    const ariaLabel = safeUrl
+      ? `Open ${name} live website in a new tab (frame ${frameNo})`
+      : `Inquire about ${name} (frame ${frameNo})`;
 
     const thumbHTML = imgSrc
       ? `<img src="${escapeHTML(imgSrc)}" alt="${imgAlt}" width="${w}" height="${h}" loading="eager" decoding="async" draggable="false" data-fallback-name="${name}" data-fallback-cat="${cat}">`
@@ -78,7 +85,7 @@
     return `
       <div class="film-frame-cell" data-frame-index="${index}" ${isClone ? 'data-clone="true" aria-hidden="true"' : ''}>
         <div class="sprocket-rail" aria-hidden="true">${buildSprocketHoles(7)}</div>
-        <button class="film-frame-btn" type="button" data-select-index="${index}" ${isClone ? 'tabindex="-1"' : ''} aria-label="Preview frame ${frameNo}: ${name}">
+        <a class="film-frame-btn" ${linkAttrs} data-select-index="${index}" draggable="false" ${isClone ? 'tabindex="-1"' : ''} aria-label="${ariaLabel}">
           <div class="film-thumb-window">
             ${thumbHTML}
             <span class="film-frame-overlay-tag">FRM ${frameNo}</span>
@@ -87,7 +94,7 @@
             <span class="film-frame-name">${name}</span>
             <span class="film-frame-cat">${cat}</span>
           </div>
-        </button>
+        </a>
         <div class="sprocket-rail sprocket-rail--bottom" aria-hidden="true">
           <span class="sprocket-code">SANKHO · 35MM</span>
           <span class="sprocket-code">${frameNo}</span>
@@ -354,12 +361,37 @@
     markSelected(0);
     renderSpotlight(spotlight, projects[0], 0, total);
 
-    // Click frame thumbnail -> spotlight
+    // Clicking a reel frame opens the live project directly (prevent accidental open while dragging)
     track.addEventListener('click', event => {
-      if (dragMoved) return;
-      const btn = event.target.closest('[data-select-index]');
-      if (!btn) return;
-      selectFrame(Number(btn.dataset.selectIndex), false);
+      const link = event.target.closest('[data-select-index]');
+      if (!link) return;
+      if (dragMoved) {
+        event.preventDefault();
+        return;
+      }
+      selectFrame(Number(link.dataset.selectIndex), false);
+    });
+
+    // Hover or focus gently updates the spotlight screening preview below
+    track.addEventListener('pointerover', event => {
+      if (event.pointerType !== 'mouse' || isDragging) return;
+      const link = event.target.closest('[data-select-index]');
+      if (!link) return;
+      const idx = Number(link.dataset.selectIndex);
+      if (idx !== selectedIndex) {
+        markSelected(idx);
+        renderSpotlight(spotlight, projects[selectedIndex], selectedIndex, total);
+      }
+    });
+
+    track.addEventListener('focusin', event => {
+      const link = event.target.closest('[data-select-index]');
+      if (!link) return;
+      const idx = Number(link.dataset.selectIndex);
+      if (idx !== selectedIndex) {
+        markSelected(idx);
+        renderSpotlight(spotlight, projects[selectedIndex], selectedIndex, total);
+      }
     });
 
     // Click "Focus on reel" in contact sheet below
