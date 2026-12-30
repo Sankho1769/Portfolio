@@ -2,7 +2,7 @@
  * On HTTP/HTTPS (GitHub Pages, Live Server), js/projects.js ALWAYS loads data/projects.json first.
  */
 window.__PORTFOLIO_PROJECTS_FALLBACK__ = {
-  "version": 4,
+  "version": 5,
   "projects": [
     {
       "id": "momo-mania",
@@ -71,6 +71,57 @@ window.__PORTFOLIO_PROJECTS_FALLBACK__ = {
       "imageWidth": 1280,
       "imageHeight": 800,
       "featured": false
+    },
+    {
+      "id": "english-tution",
+      "name": "Aishwarya Banerjee Classes",
+      "category": "Education",
+      "categoryShort": "EDUCATION",
+      "description": "An English and spoken-English coaching website featuring course listings, an interactive reading and practice zone, student reviews, FAQ, dark-mode toggle, and Call/WhatsApp contact options.",
+      "status": "Teacher website",
+      "layout": "panoramic",
+      "accent": "warm",
+      "tags": ["HTML", "CSS", "JavaScript", "Interactive Practice"],
+      "url": "https://sankho1769.github.io/English_Tution/",
+      "image": "assets/images/english-tution.webp",
+      "imageAlt": "Screenshot of the Aishwarya Banerjee English and Spoken English live website showing the chalkboard hero poem and class actions",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "spice-route",
+      "name": "The Spice Route",
+      "category": "Food & Hospitality",
+      "categoryShort": "FOOD & HOSPITALITY",
+      "description": "A pan-Asian heritage restaurant website concept featuring bold editorial typography, a curated dish menu with pricing, services, and a reservation flow.",
+      "status": "Concept showcase",
+      "layout": "split-right",
+      "accent": "charcoal",
+      "tags": ["HTML", "CSS", "JavaScript", "Restaurant UI"],
+      "url": "https://sankho1769.github.io/Resturent/",
+      "image": "assets/images/spice-route.webp",
+      "imageAlt": "Screenshot of The Spice Route restaurant website hero displaying bold editorial typography and reservation navigation",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
+    },
+    {
+      "id": "gopal-sir",
+      "name": "Gopal Saha Commerce Classes",
+      "category": "Education",
+      "categoryShort": "EDUCATION",
+      "description": "A commerce coaching website for Classes XI–B.Com presenting teacher overview, course listings, fee details, location, student reviews, login portal, and online enrolment flows.",
+      "status": "Coaching website",
+      "layout": "offset-left",
+      "accent": "amber",
+      "tags": ["HTML", "CSS", "JavaScript", "Student Portal"],
+      "url": "https://sankho1769.github.io/Gopal-Sir/",
+      "image": "assets/images/gopal-sir.webp",
+      "imageAlt": "Screenshot of the Gopal Saha Commerce Classes live website displaying the hero introduction, course highlights, and enrolment buttons",
+      "imageWidth": 1280,
+      "imageHeight": 800,
+      "featured": true
     }
   ]
 };

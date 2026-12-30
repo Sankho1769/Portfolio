@@ -278,7 +278,7 @@
       const candidates = [resolveRepoUrl('data/projects.json'), './data/projects.json'];
       for (const url of candidates) {
         try {
-          const res = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json' } });
+          const res = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' } });
           if (!res.ok) throw new Error(`HTTP ${res.status} at ${url}`);
           payload = await res.json();
           break;
