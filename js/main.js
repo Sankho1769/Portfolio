@@ -77,6 +77,9 @@
     const phoneHref = typeof contact?.phoneHref === 'string'
       ? contact.phoneHref.replace(/[^\d+]/g, '')
       : phone.replace(/[^\d+]/g, '');
+    const whatsapp = typeof contact?.whatsapp === 'string'
+      ? contact.whatsapp.replace(/[^\d]/g, '')
+      : '';
     const subject = encodeURIComponent(contact?.emailSubject || 'Project Inquiry');
     const github = isSafeHttpUrl(contact?.github) ? contact.github.trim() : '';
     const linkedin = isSafeHttpUrl(contact?.linkedin) ? contact.linkedin.trim() : '';
@@ -114,6 +117,7 @@
     }
 
     const socialItems = [];
+    if (whatsapp) socialItems.push({ label: 'WhatsApp', url: `https://wa.me/${whatsapp}` });
     if (linkedin) socialItems.push({ label: 'LinkedIn', url: linkedin });
     if (github) socialItems.push({ label: 'GitHub', url: github });
 
@@ -130,17 +134,19 @@
     if (ctaHost && email) {
       ctaHost.innerHTML = `
         <a class="button button-primary magnetic" href="mailto:${escapeHTML(email)}?subject=${subject}">
-          <span>Start a Project Inquiry</span>
+          <span>Email Me Directly</span>
           <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>`;
+        </a>
+        ${whatsapp ? `<a class="text-cta" href="https://wa.me/${escapeHTML(whatsapp)}?text=${encodeURIComponent('Hi Shubham, I would like to discuss a website project.')}" target="_blank" rel="noopener noreferrer"><span>Chat on WhatsApp</span>${arrowSvg}</a>` : ''}`;
     }
 
     if (footerSocials) {
       const links = [];
       if (email) links.push(`<a href="mailto:${escapeHTML(email)}">${escapeHTML(email)}</a>`);
       if (phone && phoneHref) links.push(`<a href="tel:${escapeHTML(phoneHref)}">${escapeHTML(phone)}</a>`);
+      if (whatsapp) links.push(`<a href="https://wa.me/${escapeHTML(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`);
       if (linkedin) links.push(`<a href="${escapeHTML(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
       if (github) links.push(`<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
       if (links.length) footerSocials.innerHTML = links.join('');
@@ -149,6 +155,7 @@
     if (mobileNavLinks) {
       const parts = [];
       if (phone && phoneHref) parts.push(`<a href="tel:${escapeHTML(phoneHref)}">${escapeHTML(phone)}</a>`);
+      if (whatsapp) parts.push(`<a href="https://wa.me/${escapeHTML(whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`);
       if (linkedin) parts.push(`<a href="${escapeHTML(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
       if (github) parts.push(`<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
       if (parts.length) mobileNavLinks.innerHTML = parts.join('<span aria-hidden="true">·</span>');

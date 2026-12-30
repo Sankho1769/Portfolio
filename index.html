@@ -43,10 +43,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261230m">
-  <link rel="stylesheet" href="css/components.css?v=20261230n">
-  <link rel="stylesheet" href="css/animations.css?v=20261230m">
-  <link rel="stylesheet" href="css/responsive.css?v=20261230m">
+  <link rel="stylesheet" href="css/style.css?v=20261230p">
+  <link rel="stylesheet" href="css/components.css?v=20261230p">
+  <link rel="stylesheet" href="css/animations.css?v=20261230p">
+  <link rel="stylesheet" href="css/responsive.css?v=20261230p">
+  <link rel="stylesheet" href="css/projects-page.css?v=20261230p">
   <script>
     document.documentElement.classList.add('js-enabled');
     try {
@@ -56,12 +57,12 @@
       }
     } catch (e) {}
   </script>
-  <script src="js/animations.js?v=20261230m" defer></script>
-  <script src="js/navigation.js?v=20261230m" defer></script>
-  <script src="js/interactions.js?v=20261230m" defer></script>
-  <script src="js/projects-fallback.js?v=20261230m" defer></script>
-  <script src="js/projects.js?v=20261230m" defer></script>
-  <script src="js/main.js?v=20261230m" defer></script>
+  <script src="js/animations.js?v=20261230p" defer></script>
+  <script src="js/navigation.js?v=20261230p" defer></script>
+  <script src="js/interactions.js?v=20261230p" defer></script>
+  <script src="js/projects-fallback.js?v=20261230p" defer></script>
+  <script src="js/projects-reel.js?v=20261230p" defer></script>
+  <script src="js/main.js?v=20261230p" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -163,6 +164,8 @@
         <div class="mobile-nav-links" id="mobile-nav-links">
           <a href="tel:+916291870191">+91 62918 70191</a>
           <span aria-hidden="true">·</span>
+          <a href="https://wa.me/916291870191" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <span aria-hidden="true">·</span>
           <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -263,12 +266,12 @@
       </div>
     </section>
 
-    <!-- Section 03: Selected Work (Immediately After Hero — Soft Parchment #E8DFD0) -->
-    <section class="work section-block" id="work" aria-labelledby="work-heading">
+    <!-- Section 03: Selected Work — Animated 35mm Film Reel (Soft Parchment + Cinema Celluloid) -->
+    <section class="work work--reel section-block" id="work" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-kicker">
           <span>01 — SELECTED WORK</span>
-          <span>CONCEPTS, DEMOS &amp; WEBSITES</span>
+          <span id="reel-frame-count">— FRAMES</span>
         </div>
 
         <div class="work-header">
@@ -278,38 +281,84 @@
           </h2>
           <div class="work-header-aside">
             <p class="work-header-note">
-              A curated mix of concept showcases, interactive demos, business websites, and a portfolio build. Every preview is captured directly from the live site.
+              Click any frame on the rolling 35mm reel to open the live website directly, or hover to inspect its details below.
             </p>
             <a class="reel-cta-link" href="projects.html">
-              <span>Open animated film reel</span>
+              <span>View full projects page &amp; filters</span>
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </div>
         </div>
-
-        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category">
-          <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">
-            <span>All Work</span>
-            <small>—</small>
-          </button>
-        </div>
-
-        <!-- Dynamically rendered from data/projects.json — always visible with explicit states -->
-        <div class="project-showcase" id="project-grid" aria-live="polite">
-          <div class="projects-state projects-loading">
-            <span class="loading-spinner" aria-hidden="true"></span>
-            <p>Loading selected work…</p>
-          </div>
-        </div>
-
-        <noscript>
-          <div class="projects-state projects-error">
-            <p>Please enable JavaScript to view the interactive project gallery.</p>
-          </div>
-        </noscript>
       </div>
+
+      <!-- Full-bleed Rolling 35mm Film Reel -->
+      <div class="film-reel-section" id="film-reel-section" aria-label="Animated project film reel">
+        <div class="container">
+          <div class="reel-toolbar">
+            <div class="reel-toolbar-meta">
+              <span class="reel-live-dot" aria-hidden="true"></span>
+              <span id="reel-status-label">Now Rolling · Auto</span>
+            </div>
+
+            <div class="reel-controls" role="group" aria-label="Film reel playback controls">
+              <button class="reel-ctrl-btn" id="reel-prev-btn" type="button" aria-label="Previous project frame">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10.5 3L5.5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="reel-ctrl-btn" id="reel-play-toggle" type="button" aria-pressed="false" aria-label="Pause or play film reel">
+                <span>Pause</span>
+              </button>
+              <button class="reel-ctrl-btn" id="reel-speed-toggle" type="button" aria-pressed="false" aria-label="Toggle slow motion playback">
+                <span>1x</span>
+              </button>
+              <button class="reel-ctrl-btn" id="reel-next-btn" type="button" aria-label="Next project frame">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-strip-viewport" id="film-strip-viewport">
+          <div class="film-track" id="film-track" aria-live="off">
+            <div class="projects-state" style="margin:2rem auto;background:transparent;border-color:rgba(241,231,214,0.2);color:#f1e7d6;">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <p>Loading project reel…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="reel-hint">
+            <span>Click any frame to open live · Hover to preview · Drag or swipe to scrub</span>
+            <span><span id="reel-category-count">— CATEGORIES</span> · Auto-synced</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screening Spotlight Stage -->
+      <div class="spotlight-section" id="spotlight-section" aria-label="Selected project preview">
+        <div class="container">
+          <div class="spotlight-card" id="spotlight-card" aria-live="polite">
+            <div class="projects-state projects-loading">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <p>Preparing screening frame…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="container" style="padding-block:2rem">
+          <div class="projects-state projects-error">
+            <p>Please enable JavaScript to view the interactive project film reel.</p>
+          </div>
+        </div>
+      </noscript>
     </section>
 
     <!-- Section 04: About (Warm Ivory #F5F0E7) -->
@@ -538,11 +587,89 @@
       </div>
     </section>
 
-    <!-- Section 07: Contact (Warm Ivory #F5F0E7 with Bold Ink Architectural Rule) -->
+    <!-- Section 07: Quick Client FAQ (Soft Parchment #E8DFD0) -->
+    <section class="faq section-block" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-kicker">
+          <span>05 — FAQ</span>
+          <span>GOOD TO KNOW</span>
+        </div>
+
+        <div class="faq-header">
+          <h2 class="section-heading" id="faq-heading">
+            Common<br>
+            <span class="muted-heading">questions<span class="accent">.</span></span>
+          </h2>
+          <p class="faq-note">
+            Straightforward answers before we start talking — no fine print or technical guesswork.
+          </p>
+        </div>
+
+        <div class="service-list" role="list">
+          <article class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="faq-detail-1">
+              <span class="service-no">01</span>
+              <span class="service-name">Do I need technical knowledge to start?</span>
+              <span class="service-summary">Not at all — just share your idea and what you want visitors to do.</span>
+              <span class="service-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-detail" id="faq-detail-1" hidden>
+              <div class="service-detail-inner">
+                <p>No tech background needed. Tell me about your business, class, or personal brand in plain words — we'll plan the pages, look, and flow together step by step.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="faq-detail-2">
+              <span class="service-no">02</span>
+              <span class="service-name">Will my website work properly on phones?</span>
+              <span class="service-summary">Yes — every site is shaped for phone, tablet, and desktop.</span>
+              <span class="service-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-detail" id="faq-detail-2" hidden>
+              <div class="service-detail-inner">
+                <p>Every layout is tested across small phones, tablets, laptops, and large screens so text stays readable, buttons are easy to tap, and nothing cuts off sideways.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="faq-detail-3">
+              <span class="service-no">03</span>
+              <span class="service-name">Can I ask for changes or updates later?</span>
+              <span class="service-summary">Yes — updates, text swaps, and new sections are easy to add.</span>
+              <span class="service-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-detail" id="faq-detail-3" hidden>
+              <div class="service-detail-inner">
+                <p>I keep sites organized so refreshing content, adding new work, or tweaking sections later is straightforward. You can always reach out by email, phone, or WhatsApp whenever you need a hand.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false" aria-controls="faq-detail-4">
+              <span class="service-no">04</span>
+              <span class="service-name">How do timeline and pricing work?</span>
+              <span class="service-summary">Depends on the number of pages and features you need.</span>
+              <span class="service-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="service-detail" id="faq-detail-4" hidden>
+              <div class="service-detail-inner">
+                <p>Once we chat through what you want to build, I'll share a clear scope, realistic timeline, and quote before any work begins — so there are no surprises.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 08: Contact (Warm Ivory #F5F0E7 with Quick Brief Composer) -->
     <section class="contact section-block" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-kicker contact-kicker">
-          <span>05 — CONTACT</span>
+          <span>06 — CONTACT</span>
           <span>START A CONVERSATION</span>
         </div>
 
@@ -597,6 +724,10 @@
             <div class="ledger-row" id="contact-social-card">
               <span class="ledger-label">SOCIAL</span>
               <div class="ledger-socials" id="contact-socials">
+                <a class="ledger-social-link" href="https://wa.me/916291870191" target="_blank" rel="noopener noreferrer">
+                  <span>WhatsApp</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
                 <a class="ledger-social-link" href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">
                   <span>LinkedIn</span>
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -609,6 +740,50 @@
               <span class="ledger-static" data-config-location-full>Kolkata, India</span>
             </div>
           </div>
+        </div>
+
+        <!-- Honest Static-Safe Quick Project Brief Composer (Opens Email or WhatsApp pre-filled) -->
+        <div class="inquiry-card">
+          <div class="inquiry-card-head">
+            <h3>Send a quick project brief</h3>
+            <span>Pre-fills your email or WhatsApp message in one tap</span>
+          </div>
+          <form id="inquiry-form" novalidate>
+            <div class="inquiry-grid">
+              <div class="inquiry-field">
+                <label for="inq-name">Your Name</label>
+                <input id="inq-name" name="name" type="text" placeholder="e.g. Rohan Das" autocomplete="name" required>
+              </div>
+              <div class="inquiry-field">
+                <label for="inq-type">What are you looking for?</label>
+                <select id="inq-type" name="type">
+                  <option value="Website Development">Business / Personal Website</option>
+                  <option value="Web Application Development">Interactive Web App</option>
+                  <option value="Dashboard Development">Dashboard / Admin View</option>
+                  <option value="Website Improvements">Website Refresh or Fixes</option>
+                </select>
+              </div>
+              <div class="inquiry-field inquiry-field--full">
+                <label for="inq-note">Short Note</label>
+                <textarea id="inq-note" name="note" placeholder="Tell me briefly about your idea, business, or what you'd like to build..." required></textarea>
+              </div>
+            </div>
+            <p class="inquiry-error" id="inquiry-error" role="alert" hidden></p>
+            <div class="inquiry-actions">
+              <button class="button button-primary" type="submit">
+                <span>Send via Email</span>
+                <svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="button button-outline" id="inquiry-whatsapp-btn" type="button">
+                <span>Send via WhatsApp</span>
+                <svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -639,6 +814,7 @@
         <div class="footer-socials" id="footer-socials">
           <a href="mailto:sankho920@gmail.com">sankho920@gmail.com</a>
           <a href="tel:+916291870191">+91 62918 70191</a>
+          <a href="https://wa.me/916291870191" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
 

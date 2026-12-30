@@ -515,6 +515,77 @@
   color: var(--ink-soft);
 }
 
+.spotlight-brief {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0.15rem 0;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.spotlight-brief dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper-aa);
+  margin-bottom: 0.2rem;
+}
+
+.spotlight-brief dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Embedded homepage film-reel wrapper adjustments */
+.work.work--reel {
+  padding-bottom: 0;
+  overflow: clip;
+}
+
+.work--reel .work-header {
+  margin-bottom: clamp(1.8rem, 3.2vw, 2.6rem);
+}
+
+.work--reel .film-reel-section {
+  border-top: 1px solid rgba(241, 231, 214, 0.1);
+}
+
+.work--reel .spotlight-section {
+  border-bottom: 0;
+  padding-block: clamp(2.5rem, 4.5vw, 3.8rem);
+}
+
+.work-header-aside {
+  justify-self: end;
+  max-width: 400px;
+}
+
+.reel-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--burnt-aa);
+  border-bottom: 1px solid var(--burnt-aa);
+  padding-bottom: 0.22rem;
+  width: fit-content;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.reel-cta-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
 .spotlight-actions {
   display: flex;
   flex-wrap: wrap;

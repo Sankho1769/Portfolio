@@ -320,6 +320,53 @@
     });
   };
 
+  const initInquiryComposer = () => {
+    const form = document.getElementById('inquiry-form');
+    if (!form) return;
+    const errorEl = document.getElementById('inquiry-error');
+    const waBtn = document.getElementById('inquiry-whatsapp-btn');
+
+    const getPayload = () => {
+      const name = form.querySelector('#inq-name')?.value.trim() || '';
+      const type = form.querySelector('#inq-type')?.value.trim() || 'Website Development';
+      const note = form.querySelector('#inq-note')?.value.trim() || '';
+      return { name, type, note };
+    };
+
+    const validate = ({ name, note }) => {
+      if (!name) {
+        if (errorEl) { errorEl.textContent = 'Please add your name so I know who to reply to.'; errorEl.hidden = false; }
+        form.querySelector('#inq-name')?.focus();
+        return false;
+      }
+      if (!note) {
+        if (errorEl) { errorEl.textContent = 'Please share a short line about your idea or website.'; errorEl.hidden = false; }
+        form.querySelector('#inq-note')?.focus();
+        return false;
+      }
+      if (errorEl) errorEl.hidden = true;
+      return true;
+    };
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = getPayload();
+      if (!validate(data)) return;
+      const subject = encodeURIComponent(`${data.type} Inquiry — ${data.name}`);
+      const body = encodeURIComponent(`Hi Shubham,\n\nMy name is ${data.name}.\nProject type: ${data.type}\n\nDetails:\n${data.note}\n\nSent via built with sankho.`);
+      window.location.href = `mailto:sankho920@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening your email app with your brief ready');
+    });
+
+    waBtn?.addEventListener('click', () => {
+      const data = getPayload();
+      if (!validate(data)) return;
+      const text = encodeURIComponent(`Hi Shubham! I'm ${data.name}. I'm interested in: ${data.type}.\n\n${data.note}`);
+      window.open(`https://wa.me/916291870191?text=${text}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp with your message ready');
+    });
+  };
+
   window.initPortfolioInteractions = () => {
     initCursor();
     initPortraitTilt();
@@ -327,6 +374,7 @@
     initServicesAccordion();
     initCopyButtons();
     initProcessSteps();
+    initInquiryComposer();
     initKolkataClock();
     initFireReplay();
     initThemeToggle();

@@ -71,9 +71,11 @@
     const imgAlt = escapeHTML(project.imageAlt || `Thumbnail of ${project.name}`);
     const w = Number(project.imageWidth) || 1280;
     const h = Number(project.imageHeight) || 800;
+    const isHome = document.getElementById('contact') !== null;
+    const contactHref = isHome ? '#contact' : 'index.html#contact';
     const linkAttrs = safeUrl
       ? `href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer"`
-      : 'href="index.html#contact"';
+      : `href="${contactHref}"`;
     const ariaLabel = safeUrl
       ? `Open ${name} live website in a new tab (frame ${frameNo})`
       : `Inquire about ${name} (frame ${frameNo})`;
@@ -132,9 +134,11 @@
     const w = Number(project.imageWidth) || 1280;
     const h = Number(project.imageHeight) || 800;
     const tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : [];
+    const isHome = document.getElementById('contact') !== null;
+    const contactHref = isHome ? '#contact' : 'index.html#contact';
     const linkAttrs = safeUrl
       ? `href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer"`
-      : 'href="index.html#contact"';
+      : `href="${contactHref}"`;
 
     const thumbHTML = imgSrc
       ? `<img src="${escapeHTML(imgSrc)}" alt="${imgAlt}" width="${w}" height="${h}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async" data-fallback-name="${name}" data-fallback-cat="${categoryShort}">`
@@ -186,9 +190,11 @@
     const h = Number(project.imageHeight) || 800;
     const tags = Array.isArray(project.tags) ? project.tags.filter(Boolean) : [];
     const displayHost = escapeHTML(safeUrl ? formatHost(safeUrl) : 'live-project');
+    const isHome = document.getElementById('contact') !== null;
+    const contactHref = isHome ? '#contact' : 'index.html#contact';
     const linkAttrs = safeUrl
       ? `href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer"`
-      : 'href="index.html#contact"';
+      : `href="${contactHref}"`;
 
     const tagsHTML = tags.length
       ? `<ul class="project-tags" aria-label="Technologies">${tags.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
@@ -215,13 +221,18 @@
           </div>
           <h2 class="spotlight-title">${name}</h2>
           <p class="spotlight-desc">${description}</p>
+          <dl class="spotlight-brief">
+            <div><dt>Type</dt><dd>${status}</dd></div>
+            <div><dt>Category</dt><dd>${escapeHTML(project.category || 'Web Development')}</dd></div>
+            <div><dt>Focus</dt><dd>${tags.slice(0, 2).map(escapeHTML).join(', ') || 'Responsive Web'}</dd></div>
+          </dl>
           ${tagsHTML}
           <div class="spotlight-actions">
             <a class="button button-primary magnetic" ${linkAttrs}>
               <span>${safeUrl ? 'Visit Live Project' : 'Discuss Project'}</span>
               ${arrowSvg}
             </a>
-            <a class="text-cta" href="index.html#contact">
+            <a class="text-cta" href="${contactHref}">
               <span>Start Something Similar</span>
               ${arrowSvg}
             </a>
