@@ -36,7 +36,17 @@
       img.hidden = true;
       emblem.hidden = false;
     }, { once: true });
-    img.src = src;
+    if (img.getAttribute('src') !== src) {
+      img.src = src;
+    } else if (img.complete) {
+      if (img.naturalWidth > 0) {
+        img.hidden = false;
+        emblem.hidden = true;
+      } else {
+        img.hidden = true;
+        emblem.hidden = false;
+      }
+    }
   };
 
   const arrowSvg = `

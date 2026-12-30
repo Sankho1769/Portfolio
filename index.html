@@ -174,16 +174,16 @@
             <div class="portrait-frame" id="portrait-frame">
               <img
                 id="portrait-img"
+                src="assets/images/shubham-portrait.webp"
                 alt="Portrait of Shubham Banerjee, Creative Web Developer"
                 width="900"
                 height="1125"
                 decoding="async"
                 fetchpriority="high"
-                hidden
               >
 
-              <!-- Editorial monogram plate shown cleanly until a portrait photo is added -->
-              <div class="editorial-monogram" id="editorial-monogram" aria-label="Shubham Banerjee — built with sankho editorial monogram">
+              <!-- Clean fallback emblem only if portrait fails to load -->
+              <div class="editorial-monogram" id="editorial-monogram" aria-label="Shubham Banerjee — built with sankho editorial monogram" hidden>
                 <div class="monogram-grain" aria-hidden="true"></div>
                 <div class="monogram-top">
                   <span>NO. 01</span>
