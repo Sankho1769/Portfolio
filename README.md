@@ -38,13 +38,15 @@ The header includes a persistent Light / Dark toggle (`#theme-toggle`) stored in
 ## Project Structure
 ```text
 shubham-portfolio/
-├── index.html
+├── index.html                 # Main portfolio homepage
+├── projects.html              # Dedicated animated 35mm film-reel Projects page
 ├── data/
 │   ├── site-config.json       # Brand name, tagline, portrait path & verified contacts
-│   └── projects.json          # Selected Work records (no hardcoded project cards in HTML)
+│   └── projects.json          # Selected Work & film-reel records (no hardcoded cards)
 ├── css/
 │   ├── style.css              # Design tokens, header, hero, section bands & footer
 │   ├── components.css         # Buttons, filters, 4 project layouts, accordion, timeline, paper burn
+│   ├── projects-page.css      # 35mm film reel, spotlight screening stage & contact sheet grid
 │   ├── animations.css         # Keyframes, subtle reveals & prefers-reduced-motion rules
 │   └── responsive.css         # Mobile (320–599), Tablet (600–1024) & Desktop (1280–2560+)
 ├── js/
@@ -52,7 +54,8 @@ shubham-portfolio/
 │   ├── navigation.js          # Sticky header, scroll progress, active nav & mobile drawer
 │   ├── interactions.js        # Custom pointer, tilt, magnetic buttons, accordion, process steps, copy toast, theme & clock
 │   ├── projects-fallback.js   # Offline file:// snapshot mirror of data/projects.json
-│   ├── projects.js            # Subpath-safe JSON loader, filters, error/empty states & fallbacks
+│   ├── projects.js            # Subpath-safe JSON loader for homepage Selected Work
+│   ├── projects-reel.js       # Animated 35mm film reel, drag scrubbing, spotlight & contact sheet
 │   └── main.js                # Site config loader, portrait fallback, year & bootstrap
 └── assets/
     ├── images/
@@ -93,6 +96,7 @@ Edit `data/projects.json` and append an object to the `projects` array (valid JS
 - `layout`: `"panoramic"`, `"split-right"`, `"offset-left"`, or `"gallery"` (cycles automatically if omitted).
 - `category`: Automatically generates filter tabs with live counts.
 - `image`: Repository-relative path (`assets/images/<project-slug>.webp`), recommended **`1280 × 800 px`** (16:10 WebP).
+- Every project added to `data/projects.json` automatically appears on **both** the homepage Selected Work section (`index.html`) **and** the animated 35mm film reel (`projects.html`).
 - When adding or editing projects, also mirror the update inside `js/projects-fallback.js` if you want double-click `file://` previews to stay in sync.
 
 ## Current Projects in `data/projects.json`

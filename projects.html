@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F5F0E7">
+  <meta name="description" content="Explore Shubham Banerjee's live web projects on an interactive animated 35mm film reel. Automatically synced with data/projects.json.">
+  <meta property="og:title" content="Projects Reel — Shubham Banerjee | built with sankho.">
+  <meta property="og:description" content="Interactive animated film reel showcasing web projects by Shubham Banerjee — built with sankho.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sankho1769.github.io/Portfolio/projects.html">
+  <meta property="og:image" content="https://sankho1769.github.io/Portfolio/assets/images/shubham-portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sankho1769.github.io/Portfolio/projects.html">
+  <title>Projects Reel — Shubham Banerjee | built with sankho.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261230h">
+  <link rel="stylesheet" href="css/components.css?v=20261230h">
+  <link rel="stylesheet" href="css/animations.css?v=20261230h">
+  <link rel="stylesheet" href="css/responsive.css?v=20261230h">
+  <link rel="stylesheet" href="css/projects-page.css?v=20261230i">
+  <script>
+    document.documentElement.classList.add('js-enabled');
+    try {
+      if (localStorage.getItem('sb_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#12110F');
+      }
+    } catch (e) {}
+  </script>
+  <script src="js/navigation.js?v=20261230h" defer></script>
+  <script src="js/interactions.js?v=20261230h" defer></script>
+  <script src="js/projects-fallback.js?v=20261230h" defer></script>
+  <script src="js/projects-reel.js?v=20261230h" defer></script>
+  <script src="js/main.js?v=20261230h" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Shared Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Shubham Banerjee — home">
+        <span class="brand-mark"><span data-config-wordmark>SB</span><span class="accent">.</span></span>
+        <span class="brand-sub">built with <em>sankho</em></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-projects-btn is-active" href="projects.html" aria-current="page">
+          <svg class="projects-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>Projects</span>
+        </a>
+
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <a class="nav-cta" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
+          <span>Let's Talk</span>
+          <svg class="icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav-inner">
+      <div class="mobile-nav-top">
+        <p class="mobile-nav-label">INDEX</p>
+        <ul class="mobile-nav-list">
+          <li><a href="index.html"><span>Home</span><small>01</small></a></li>
+          <li><a href="projects.html"><span>Projects Reel</span><small>02</small></a></li>
+          <li><a href="index.html#about"><span>About</span><small>03</small></a></li>
+          <li><a href="index.html#services"><span>Services</span><small>04</small></a></li>
+          <li><a href="index.html#contact"><span>Contact</span><small>05</small></a></li>
+        </ul>
+      </div>
+      <div class="mobile-nav-foot">
+        <a class="button button-primary button-full" href="mailto:sankho920@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20built%20with%20sankho.">
+          <span>sankho920@gmail.com</span>
+          <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="mobile-nav-links" id="mobile-nav-links">
+          <a href="tel:+916291870191">+91 62918 70191</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/Sankho1769/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="projects-page-main">
+    <!-- Editorial Page Masthead -->
+    <section class="reel-hero" aria-label="Projects film reel header">
+      <div class="container">
+        <div class="reel-hero-rail">
+          <a class="back-home-link" href="index.html">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M13 8H3M3 8L7.5 3.5M3 8L7.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Home</span>
+          </a>
+          <span>SANKHO · PROJECT FILM REEL</span>
+        </div>
+
+        <div class="reel-hero-grid">
+          <h1 class="reel-page-title">
+            Project<br>
+            <em>Film Reel</em><span class="accent">.</span>
+          </h1>
+
+          <div class="reel-hero-aside">
+            <p>
+              A rolling 35mm showcase of every live project thumbnail. Hover, drag, or tap any frame to inspect it below — and new projects added to the portfolio appear here automatically.
+            </p>
+            <div class="reel-stats-row">
+              <span id="reel-frame-count">— FRAMES</span>
+              <span class="reel-stats-dot" aria-hidden="true"></span>
+              <span id="reel-category-count">— CATEGORIES</span>
+              <span class="reel-stats-dot" aria-hidden="true"></span>
+              <span>AUTO-SYNCED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated 35mm Film Reel Showcase -->
+    <section class="film-reel-section" id="film-reel-section" aria-label="Animated project film reel">
+      <div class="container">
+        <div class="reel-toolbar">
+          <div class="reel-toolbar-meta">
+            <span class="reel-live-dot" aria-hidden="true"></span>
+            <span id="reel-status-label">Now Rolling · Auto</span>
+          </div>
+
+          <div class="reel-controls" role="group" aria-label="Film reel playback controls">
+            <button class="reel-ctrl-btn" id="reel-prev-btn" type="button" aria-label="Previous project frame">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10.5 3L5.5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="reel-ctrl-btn" id="reel-play-toggle" type="button" aria-pressed="false" aria-label="Pause or play film reel">
+              <span>Pause</span>
+            </button>
+            <button class="reel-ctrl-btn" id="reel-speed-toggle" type="button" aria-pressed="false" aria-label="Toggle slow motion playback">
+              <span>1x</span>
+            </button>
+            <button class="reel-ctrl-btn" id="reel-next-btn" type="button" aria-label="Next project frame">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.5 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-bleed Rolling Strip -->
+      <div class="film-strip-viewport" id="film-strip-viewport">
+        <div class="film-track" id="film-track" aria-live="off">
+          <div class="projects-state" style="margin:2rem auto;background:transparent;border-color:rgba(241,231,214,0.2);color:#f1e7d6;">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Loading film reel frames…</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="reel-hint">
+          <span>Drag or swipe to scrub · Hover to pause · Click any frame to preview below</span>
+          <span>Shortcuts: ← → step · Space play/pause</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Frame Screening Stage -->
+    <section class="spotlight-section" id="spotlight-section" aria-label="Selected project preview">
+      <div class="container">
+        <div class="spotlight-card" id="spotlight-card" aria-live="polite">
+          <div class="projects-state projects-loading">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Preparing screening frame…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Contact-Sheet Thumbnail Grid -->
+    <section class="sheet-section" id="contact-sheet" aria-labelledby="sheet-heading">
+      <div class="container">
+        <div class="section-kicker">
+          <span>CONTACT SHEET</span>
+          <span>ALL PROJECT THUMBNAILS</span>
+        </div>
+
+        <div class="sheet-header">
+          <h2 class="section-heading" id="sheet-heading">
+            All Frames<span class="accent">.</span>
+          </h2>
+          <div class="project-filters" id="sheet-filters" role="group" aria-label="Filter projects by category" style="margin:0;"></div>
+        </div>
+
+        <div class="sheet-grid" id="sheet-grid" aria-live="polite">
+          <div class="projects-state projects-loading">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Loading contact sheet…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a class="footer-name" href="index.html" aria-label="Shubham Banerjee — home">
+            SHUBHAM BANERJEE<span class="footer-accent">.</span>
+          </a>
+          <p class="footer-signature">
+            <span class="footer-sig-prefix">built with</span>
+            <span class="footer-sig-word">sankho<span class="footer-accent">.</span></span>
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects Reel</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+
+        <div class="footer-socials" id="footer-socials">
+          <a href="mailto:sankho920@gmail.com">sankho920@gmail.com</a>
+          <a href="tel:+916291870191">+91 62918 70191</a>
+          <a href="https://www.linkedin.com/in/shubham-banerjee-878a67317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Sankho1769/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+
+        <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top">
+          <span>Top</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Shubham Banerjee · built with sankho.</span>
+        <span>Kolkata, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,724 @@
+/* ==========================================================================
+   Dedicated Projects Page — Animated 35mm Film Reel & Contact Sheet
+   Shares the exact Warm Ivory / Deep Charcoal / Burnt Orange design tokens.
+   ========================================================================== */
+
+.projects-page-main {
+  padding-top: var(--header-h);
+  min-height: 100svh;
+}
+
+/* Editorial Header Band */
+.reel-hero {
+  background: var(--ivory);
+  padding-top: clamp(2rem, 4vw, 3.6rem);
+  padding-bottom: clamp(2rem, 3.6vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.reel-hero-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  transition: color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.back-home-link:hover {
+  color: var(--burnt-aa);
+  transform: translateX(-2px);
+}
+
+.reel-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+.reel-page-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.reel-page-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  color: var(--burnt-aa);
+}
+
+.reel-hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 430px;
+  justify-self: end;
+}
+
+.reel-hero-aside p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.reel-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.4rem;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper-aa);
+  font-variant-numeric: tabular-nums;
+}
+
+.reel-stats-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--burnt);
+}
+
+/* ==========================================================================
+   Cinema 35mm Film Reel Stage (Selective Dark Celluloid Band)
+   ========================================================================== */
+.film-reel-section {
+  position: relative;
+  background: #141210;
+  color: #f1e7d6;
+  padding-block: clamp(1.8rem, 3.6vw, 2.8rem);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(241, 231, 214, 0.1);
+}
+
+/* Top bar above the celluloid strip */
+.reel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: clamp(1.2rem, 2.2vw, 1.75rem);
+}
+
+.reel-toolbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-head);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a69b8d;
+}
+
+.reel-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f07845;
+  box-shadow: 0 0 0 0 rgba(240, 120, 69, 0.55);
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+.film-reel-section.is-paused .reel-live-dot {
+  background: #8d8173;
+  animation: none;
+}
+
+.reel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reel-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 0.78rem;
+  border: 1px solid rgba(241, 231, 214, 0.22);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f1e7d6;
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.reel-ctrl-btn:hover,
+.reel-ctrl-btn[aria-pressed="true"] {
+  border-color: #f07845;
+  background: #f07845;
+  color: #12110f;
+}
+
+.reel-ctrl-btn:focus-visible {
+  outline: 2px solid #f1e7d6;
+  outline-offset: 2px;
+}
+
+/* Outer Celluloid Strip with Top & Bottom Sprocket Perforations */
+.film-strip-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  background: #0d0b0a;
+  border-top: 1px solid rgba(241, 231, 214, 0.12);
+  border-bottom: 1px solid rgba(241, 231, 214, 0.12);
+}
+
+.film-strip-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Soft cinematic vignette edges */
+.film-strip-viewport::before,
+.film-strip-viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(22px, 5vw, 90px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.film-strip-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, #141210 0%, rgba(20, 18, 16, 0) 100%);
+}
+
+.film-strip-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, #141210 0%, rgba(20, 18, 16, 0) 100%);
+}
+
+/* Moving film strip track */
+.film-track {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Individual 35mm Film Frame Cell */
+.film-frame-cell {
+  flex: 0 0 auto;
+  width: clamp(248px, 31vw, 392px);
+  display: flex;
+  flex-direction: column;
+  background: #171412;
+  border-right: 2px solid #0b0a08;
+  position: relative;
+}
+
+/* Sprocket hole rails (top & bottom of each frame — perfectly syncs with scroll!) */
+.sprocket-rail {
+  height: 30px;
+  background: #0d0b0a;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-inline: 10px;
+  border-bottom: 1px solid rgba(241, 231, 214, 0.06);
+}
+
+.sprocket-rail--bottom {
+  border-bottom: 0;
+  border-top: 1px solid rgba(241, 231, 214, 0.06);
+  justify-content: space-between;
+  padding-inline: 14px;
+}
+
+.sprocket-hole {
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+  background: #231f1b;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(241, 231, 214, 0.07);
+}
+
+.sprocket-code {
+  font-family: var(--font-head);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(223, 169, 104, 0.85);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Frame image area */
+.film-frame-btn {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 12px 12px 10px;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.film-frame-btn:focus-visible {
+  outline: 2px solid #f07845;
+  outline-offset: -3px;
+}
+
+.film-thumb-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #24201b;
+  border: 2px solid rgba(241, 231, 214, 0.12);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.film-thumb-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.03) saturate(0.92);
+  transition: transform 0.6s var(--ease-out), filter 0.35s ease;
+  pointer-events: none;
+}
+
+.film-frame-cell:hover .film-thumb-window img,
+.film-frame-cell.is-selected .film-thumb-window img {
+  transform: scale(1.045);
+  filter: contrast(1.05) saturate(1.02);
+}
+
+.film-frame-cell.is-selected .film-thumb-window,
+.film-frame-cell:hover .film-thumb-window {
+  border-color: #f07845;
+  box-shadow: 0 0 0 1px rgba(240, 120, 69, 0.45), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.film-frame-overlay-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 0.18rem 0.48rem;
+  border-radius: 2px;
+  background: rgba(18, 17, 15, 0.84);
+  color: #f1e7d6;
+  font-family: var(--font-head);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.film-frame-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 9px;
+}
+
+.film-frame-name {
+  font-family: var(--font-head);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f1e7d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.film-frame-cell.is-selected .film-frame-name {
+  color: #f07845;
+}
+
+.film-frame-cat {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a69b8d;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.film-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #26211c 0%, #171412 100%);
+  color: #f1e7d6;
+}
+
+.film-thumb-fallback strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1rem;
+}
+
+.film-thumb-fallback span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #dfa968;
+}
+
+.reel-hint {
+  margin: 0.95rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #a69b8d;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.2rem;
+}
+
+/* ==========================================================================
+   Selected Frame Spotlight Stage (Screening Room Preview)
+   ========================================================================== */
+.spotlight-section {
+  background: var(--parchment);
+  padding-block: clamp(3rem, 5.5vw, 4.8rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.spotlight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: center;
+  transition: opacity 0.24s ease;
+}
+
+.spotlight-card.is-switching {
+  opacity: 0.35;
+}
+
+.spotlight-media {
+  display: block;
+  padding: 0.7rem 0.7rem 0;
+  background: var(--ivory);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  transition: border-color 0.28s ease, transform 0.3s var(--ease-out);
+}
+
+.spotlight-media:hover {
+  border-color: var(--burnt-aa);
+  transform: translateY(-2px);
+}
+
+.spotlight-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--screen-bg);
+}
+
+.spotlight-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.spotlight-media:hover .spotlight-screen img {
+  transform: scale(1.03);
+}
+
+.spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.spotlight-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+}
+
+.spotlight-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.spotlight-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   Full Contact-Sheet Thumbnail Grid (Browse Every JSON Project at a Glance)
+   ========================================================================== */
+.sheet-section {
+  background: var(--ivory);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.2rem 2rem;
+  margin-top: clamp(1.8rem, 3.2vw, 2.6rem);
+  margin-bottom: 1.8rem;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.8vw, 2.4rem);
+}
+
+.sheet-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  min-width: 0;
+  transition: border-color 0.25s ease, transform 0.28s var(--ease-out);
+}
+
+.sheet-card[hidden] { display: none; }
+
+.sheet-card:hover {
+  border-color: var(--burnt-aa);
+  transform: translateY(-3px);
+}
+
+.sheet-thumb {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--screen-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.sheet-card:hover .sheet-thumb img {
+  transform: scale(1.04);
+}
+
+.sheet-frame-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 0.22rem 0.55rem;
+  border-radius: 2px;
+  background: rgba(18, 17, 15, 0.84);
+  color: #f1e7d6;
+  font-family: var(--font-head);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem 1.3rem 1.35rem;
+  flex: 1;
+}
+
+.sheet-card-body h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.sheet-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.sheet-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Home page subtle film-reel link inside #work header */
+.work-header-aside {
+  justify-self: end;
+  max-width: 400px;
+}
+
+.reel-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--burnt-aa);
+  border-bottom: 1px solid var(--burnt-aa);
+  padding-bottom: 0.22rem;
+  width: fit-content;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.reel-cta-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Responsive overrides for Projects Page */
+@media (max-width: 1024px) {
+  .reel-hero-grid,
+  .spotlight-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .work-header-aside,
+  .reel-hero-aside {
+    justify-self: start;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  .film-frame-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .film-frame-name {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 760px) {
+  .sheet-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .reel-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .film-frame-cell {
+    width: clamp(232px, 78vw, 300px);
+  }
+  .sprocket-rail {
+    height: 24px;
+  }
+  .sprocket-hole {
+    width: 16px;
+    height: 11px;
+  }
+  .reel-ctrl-btn {
+    padding: 0 0.65rem;
+    min-height: 36px;
+  }
+  .sheet-card-body {
+    padding: 1rem 1.05rem 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-live-dot { animation: none !important; }
+  .film-track { will-change: auto; }
+}

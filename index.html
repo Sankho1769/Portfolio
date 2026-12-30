@@ -44,10 +44,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261230f">
-  <link rel="stylesheet" href="css/components.css?v=20261230f">
-  <link rel="stylesheet" href="css/animations.css?v=20261230f">
-  <link rel="stylesheet" href="css/responsive.css?v=20261230g">
+  <link rel="stylesheet" href="css/style.css?v=20261230h">
+  <link rel="stylesheet" href="css/components.css?v=20261230h">
+  <link rel="stylesheet" href="css/animations.css?v=20261230h">
+  <link rel="stylesheet" href="css/responsive.css?v=20261230h">
+  <link rel="stylesheet" href="css/projects-page.css?v=20261230i">
   <script>
     document.documentElement.classList.add('js-enabled');
     try {
@@ -105,7 +106,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="nav-projects-btn" href="#work" data-nav-link="work">
+        <a class="nav-projects-btn" href="projects.html">
           <svg class="projects-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
             <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
@@ -146,11 +147,12 @@
       <div class="mobile-nav-top">
         <p class="mobile-nav-label">INDEX</p>
         <ul class="mobile-nav-list">
-          <li><a href="#work"><span>Selected Work</span><small>01</small></a></li>
-          <li><a href="#about"><span>About</span><small>02</small></a></li>
-          <li><a href="#services"><span>Services</span><small>03</small></a></li>
-          <li><a href="#process"><span>Process</span><small>04</small></a></li>
-          <li><a href="#contact"><span>Contact</span><small>05</small></a></li>
+          <li><a href="projects.html"><span>Projects Reel</span><small>01</small></a></li>
+          <li><a href="#work"><span>Selected Work</span><small>02</small></a></li>
+          <li><a href="#about"><span>About</span><small>03</small></a></li>
+          <li><a href="#services"><span>Services</span><small>04</small></a></li>
+          <li><a href="#process"><span>Process</span><small>05</small></a></li>
+          <li><a href="#contact"><span>Contact</span><small>06</small></a></li>
         </ul>
       </div>
       <div class="mobile-nav-foot">
@@ -278,9 +280,17 @@
             Selected<br>
             <span class="muted-heading">Work<span class="accent">.</span></span>
           </h2>
-          <p class="work-header-note">
-            A curated mix of concept showcases, interactive demos, business websites, and a portfolio build. Every preview is captured directly from the live site.
-          </p>
+          <div class="work-header-aside">
+            <p class="work-header-note">
+              A curated mix of concept showcases, interactive demos, business websites, and a portfolio build. Every preview is captured directly from the live site.
+            </p>
+            <a class="reel-cta-link" href="projects.html">
+              <span>Open animated film reel</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category">
@@ -627,6 +637,7 @@
         </div>
 
         <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="projects.html">Projects Reel</a>
           <a href="#work">Selected Work</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
