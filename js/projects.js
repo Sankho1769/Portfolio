@@ -11,8 +11,10 @@
 
   const resolveRepoUrl = relativePath => {
     const clean = String(relativePath || '').replace(/^\/+/, '');
+    if (window.location.protocol === 'file:' || !window.location.origin || window.location.origin === 'null') {
+      return clean;
+    }
     const { origin, pathname } = window.location;
-    // Ensure directory base ends with '/' even if visitor loaded '/Portfolio' without trailing slash
     const dir = pathname.endsWith('/') || pathname.includes('.')
       ? pathname.replace(/[^/]*$/, '')
       : `${pathname}/`;
@@ -198,19 +200,29 @@
     const filterHost = document.getElementById('project-filters');
     if (!grid || !filterHost) return;
 
-    const candidates = [resolveRepoUrl('data/projects.json'), './data/projects.json'];
-
     let payload = null;
     let lastError = null;
 
-    for (const url of candidates) {
-      try {
-        const response = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json' } });
-        if (!response.ok) throw new Error(`HTTP ${response.status} at ${url}`);
-        payload = await response.json();
-        break;
-      } catch (err) {
-        lastError = err;
+    // On HTTP/HTTPS (GitHub Pages, Live Server), always load fresh data/projects.json first.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const candidates = [resolveRepoUrl('data/projects.json'), './data/projects.json'];
+      for (const url of candidates) {
+        try {
+          const response = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json' } });
+          if (!response.ok) throw new Error(`HTTP ${response.status} at ${url}`);
+          payload = await response.json();
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+    }
+
+    // Fallback cleanly on file:// double-click previews or blocked network requests.
+    if (!payload && window.__PORTFOLIO_PROJECTS_FALLBACK__) {
+      payload = window.__PORTFOLIO_PROJECTS_FALLBACK__;
+      if (lastError) {
+        console.warn('[projects.js] Using local fallback snapshot:', lastError);
       }
     }
 

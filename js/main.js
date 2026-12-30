@@ -121,6 +121,10 @@
   };
 
   const applySiteConfig = async () => {
+    // Avoid noisy CORS errors when double-clicking index.html locally via file://
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+      return;
+    }
     try {
       const res = await fetch(CONFIG_URL, { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
