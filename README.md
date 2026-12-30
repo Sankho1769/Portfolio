@@ -7,6 +7,7 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 - **Role:** Creative Web Developer
 - **Location:** Kolkata, India
 - **Email:** [sankho920@gmail.com](mailto:sankho920@gmail.com)
+- **Phone:** [+91 62918 70191](tel:+916291870191)
 - **LinkedIn:** https://www.linkedin.com/in/shubham-banerjee-878a67317/
 - **GitHub:** https://github.com/Sankho1769/
 - **Live site:** https://sankho1769.github.io/Portfolio/
@@ -17,8 +18,8 @@ A light, editorial personal freelancing portfolio built with semantic HTML5, mod
 3. **Selected Work** (`#work`) — Immediately after the hero; 4 JSON-driven projects with distinct editorial layouts and dynamic filters
 4. **About** (`#about`) — Personal introduction and working principles
 5. **Services** (`#services`) — Four interactive expandable service rows
-6. **Process** (`#process`) — Five-stage animated timeline (*Discover → Plan → Build → Refine → Deliver*)
-7. **Contact** (`#contact`) — Direct email, one-click Copy Email, LinkedIn, GitHub, and location
+6. **Process** (`#process`) — Five-stage friendly animated journey (*Chat & Discover → Shape the Plan → Bring It to Life → Polish Together → Launch & Support*) with zero tech jargon
+7. **Contact** (`#contact`) — Direct email, phone (`+91 62918 70191`), one-click Copy buttons, LinkedIn, GitHub, and location
 8. **Footer** — Minimal dark Ink Black anchor with navigation, verified links, copyright year, and back-to-top button
 
 ## Official Light Colour System
@@ -48,8 +49,9 @@ shubham-portfolio/
 │   └── responsive.css         # Mobile (320–599), Tablet (600–1024) & Desktop (1280–2560+)
 ├── js/
 │   ├── animations.js          # Scroll reveals, timeline progress & right-to-left paper-burn engine
-│   ├── navigation.js          # Sticky header, scroll progress, active nav link & mobile drawer
-│   ├── interactions.js        # Custom pointer, tilt, magnetic buttons, accordion, copy toast & clock
+│   ├── navigation.js          # Sticky header, scroll progress, active nav & mobile drawer
+│   ├── interactions.js        # Custom pointer, tilt, magnetic buttons, accordion, process steps, copy toast, theme & clock
+│   ├── projects-fallback.js   # Offline file:// snapshot mirror of data/projects.json
 │   ├── projects.js            # Subpath-safe JSON loader, filters, error/empty states & fallbacks
 │   └── main.js                # Site config loader, portrait fallback, year & bootstrap
 └── assets/
@@ -91,6 +93,7 @@ Edit `data/projects.json` and append an object to the `projects` array (valid JS
 - `layout`: `"panoramic"`, `"split-right"`, `"offset-left"`, or `"gallery"` (cycles automatically if omitted).
 - `category`: Automatically generates filter tabs with live counts.
 - `image`: Repository-relative path (`assets/images/<project-slug>.webp`), recommended **`1280 × 800 px`** (16:10 WebP).
+- When adding or editing projects, also mirror the update inside `js/projects-fallback.js` if you want double-click `file://` previews to stay in sync.
 
 ## Current Projects in `data/projects.json`
 | Project | Category | Status | Live URL |

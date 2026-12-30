@@ -153,37 +153,112 @@
     });
   };
 
-  const initCopyEmail = () => {
-    const btn = document.getElementById('copy-email-btn');
-    if (!btn) return;
-    const label = btn.querySelector('.copy-label');
+  const initCopyButtons = () => {
+    const buttons = document.querySelectorAll('[data-copy], #copy-email-btn');
+    if (!buttons.length) return;
 
-    btn.addEventListener('click', async () => {
-      const email = btn.dataset.email || '';
-      if (!email) return;
+    buttons.forEach(btn => {
+      const label = btn.querySelector('.copy-label');
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy || btn.dataset.email || '';
+        const toastMsg = btn.dataset.copyToast || 'Copied to clipboard';
+        if (!value) return;
 
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const temp = document.createElement('textarea');
-          temp.value = email;
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand('copy');
-          temp.remove();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = value;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+          }
+          if (label) label.textContent = 'Copied';
+          showToast(toastMsg);
+          setTimeout(() => {
+            if (label) label.textContent = 'Copy';
+          }, 2000);
+        } catch {
+          showToast(value);
         }
-        if (label) label.textContent = 'Copied';
-        showToast('Email address copied to clipboard');
-        setTimeout(() => {
-          if (label) label.textContent = 'Copy';
-        }, 2000);
-      } catch {
-        showToast(`Email: ${email}`);
-      }
+      });
     });
+  };
+
+  const initProcessSteps = () => {
+    const timeline = document.getElementById('process-timeline');
+    if (!timeline) return;
+    const steps = [...timeline.querySelectorAll('.process-step')];
+    if (!steps.length) return;
+
+    const reducedMotion = Boolean(window.PortfolioMotion?.reducedMotion);
+    let activeIndex = 0;
+    let cycleTimer = null;
+    let userInteracted = false;
+
+    const setActive = (index, updateProgress = false) => {
+      activeIndex = index;
+      timeline.dataset.activeStep = String(index);
+      steps.forEach((step, idx) => {
+        step.classList.toggle('is-active', idx === index);
+      });
+      if (updateProgress && steps.length > 1) {
+        const ratio = index / (steps.length - 1);
+        timeline.style.setProperty('--proc-progress', String(ratio));
+      }
+    };
+
+    const stopCycle = () => {
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+    };
+
+    const startCycle = () => {
+      if (reducedMotion || userInteracted || cycleTimer) return;
+      cycleTimer = setInterval(() => {
+        if (document.hidden) return;
+        const next = (activeIndex + 1) % steps.length;
+        setActive(next, false);
+      }, 2800);
+    };
+
+    steps.forEach((step, index) => {
+      const activate = () => {
+        userInteracted = true;
+        stopCycle();
+        setActive(index, true);
+      };
+      step.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') activate();
+      });
+      step.addEventListener('click', activate);
+      step.addEventListener('focus', activate);
+      step.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          activate();
+        }
+      });
+    });
+
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      const visObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            startCycle();
+          } else {
+            stopCycle();
+          }
+        });
+      }, { threshold: 0.25 });
+      visObserver.observe(timeline);
+    }
   };
 
   const initKolkataClock = () => {
@@ -250,7 +325,8 @@
     initPortraitTilt();
     initMagneticButtons();
     initServicesAccordion();
-    initCopyEmail();
+    initCopyButtons();
+    initProcessSteps();
     initKolkataClock();
     initFireReplay();
     initThemeToggle();

@@ -145,7 +145,7 @@ figure { margin: 0; }
 }
 
 .site-footer :focus-visible {
-  outline-color: var(--ivory);
+  outline-color: var(--footer-text);
 }
 
 .skip-link {
@@ -313,7 +313,42 @@ figure { margin: 0; }
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+}
+
+.nav-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--parchment);
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s var(--ease-out);
+}
+
+.nav-projects-btn .projects-icon {
+  color: var(--burnt-aa);
+  transition: color 0.22s ease, transform 0.24s var(--ease-out);
+}
+
+.nav-projects-btn:hover,
+.nav-projects-btn.is-active {
+  border-color: var(--burnt-aa);
+  background: var(--burnt-aa);
+  color: var(--btn-primary-text);
+}
+
+.nav-projects-btn:hover .projects-icon,
+.nav-projects-btn.is-active .projects-icon {
+  color: var(--btn-primary-text);
+  transform: rotate(90deg);
 }
 
 .nav-cta {
@@ -605,7 +640,7 @@ figure { margin: 0; }
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 1px;
-  background: #ddd2bf;
+  background: var(--parchment);
   transition: transform 0.25s var(--ease-out);
 }
 
@@ -657,6 +692,8 @@ figure { margin: 0; }
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--burnt-aa);
   transition: color 0.2s ease;
 }
@@ -823,8 +860,21 @@ figure { margin: 0; }
   background: var(--ivory);
 }
 
-.process .section-heading {
+.process-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
   margin-top: clamp(2.5rem, 4.8vw, 4rem);
+}
+
+.process-intro-note {
+  margin: 0;
+  max-width: 400px;
+  justify-self: end;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
 }
 
 /* ==========================================================================
@@ -1030,8 +1080,8 @@ figure { margin: 0; }
 }
 
 .back-to-top:hover {
-  border-color: var(--burnt);
-  background: var(--burnt);
+  border-color: var(--burnt-aa);
+  background: var(--burnt-aa);
   color: var(--btn-primary-text);
 }
 

@@ -63,8 +63,20 @@
       <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
 
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[ch]);
+
   const applyContactConfig = contact => {
     const email = typeof contact?.email === 'string' ? contact.email.trim() : '';
+    const phone = typeof contact?.phone === 'string' ? contact.phone.trim() : '';
+    const phoneHref = typeof contact?.phoneHref === 'string'
+      ? contact.phoneHref.replace(/[^\d+]/g, '')
+      : phone.replace(/[^\d+]/g, '');
     const subject = encodeURIComponent(contact?.emailSubject || 'Project Inquiry');
     const github = isSafeHttpUrl(contact?.github) ? contact.github.trim() : '';
     const linkedin = isSafeHttpUrl(contact?.linkedin) ? contact.linkedin.trim() : '';
@@ -73,17 +85,31 @@
     const emailCard = document.getElementById('contact-email-card');
     const emailLink = document.getElementById('contact-email');
     const copyBtn = document.getElementById('copy-email-btn');
+    const phoneCard = document.getElementById('contact-phone-card');
+    const phoneLink = document.getElementById('contact-phone');
+    const copyPhoneBtn = document.getElementById('copy-phone-btn');
     const socialCard = document.getElementById('contact-social-card');
     const socialsHost = document.getElementById('contact-socials');
     const footerSocials = document.getElementById('footer-socials');
+    const mobileNavLinks = document.getElementById('mobile-nav-links');
 
     if (email && emailCard && emailLink) {
       emailCard.hidden = false;
       emailLink.textContent = email;
       emailLink.href = `mailto:${email}`;
       if (copyBtn) {
-        copyBtn.dataset.email = email;
+        copyBtn.dataset.copy = email;
         copyBtn.setAttribute('aria-label', `Copy ${email}`);
+      }
+    }
+
+    if (phone && phoneHref && phoneCard && phoneLink) {
+      phoneCard.hidden = false;
+      phoneLink.textContent = phone;
+      phoneLink.href = `tel:${phoneHref}`;
+      if (copyPhoneBtn) {
+        copyPhoneBtn.dataset.copy = phoneHref.replace(/^\+91/, '');
+        copyPhoneBtn.setAttribute('aria-label', `Copy phone number ${phone}`);
       }
     }
 
@@ -94,8 +120,8 @@
     if (socialItems.length && socialCard && socialsHost) {
       socialCard.hidden = false;
       socialsHost.innerHTML = socialItems.map(item => `
-        <a class="ledger-social-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
-          <span>${item.label}</span>
+        <a class="ledger-social-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">
+          <span>${escapeHTML(item.label)}</span>
           ${arrowSvg}
         </a>
       `).join('');
@@ -103,7 +129,7 @@
 
     if (ctaHost && email) {
       ctaHost.innerHTML = `
-        <a class="button button-primary magnetic" href="mailto:${email}?subject=${subject}">
+        <a class="button button-primary magnetic" href="mailto:${escapeHTML(email)}?subject=${subject}">
           <span>Start a Project Inquiry</span>
           <svg class="icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -113,10 +139,19 @@
 
     if (footerSocials) {
       const links = [];
-      if (email) links.push(`<a href="mailto:${email}">${email}</a>`);
-      if (linkedin) links.push(`<a href="${linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
-      if (github) links.push(`<a href="${github}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+      if (email) links.push(`<a href="mailto:${escapeHTML(email)}">${escapeHTML(email)}</a>`);
+      if (phone && phoneHref) links.push(`<a href="tel:${escapeHTML(phoneHref)}">${escapeHTML(phone)}</a>`);
+      if (linkedin) links.push(`<a href="${escapeHTML(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
+      if (github) links.push(`<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
       if (links.length) footerSocials.innerHTML = links.join('');
+    }
+
+    if (mobileNavLinks) {
+      const parts = [];
+      if (phone && phoneHref) parts.push(`<a href="tel:${escapeHTML(phoneHref)}">${escapeHTML(phone)}</a>`);
+      if (linkedin) parts.push(`<a href="${escapeHTML(linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
+      if (github) parts.push(`<a href="${escapeHTML(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+      if (parts.length) mobileNavLinks.innerHTML = parts.join('<span aria-hidden="true">·</span>');
     }
   };
 

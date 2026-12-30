@@ -9,7 +9,7 @@
     const menuButton = document.getElementById('menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
     const backToTop = document.getElementById('back-to-top');
-    const navLinks = [...document.querySelectorAll('.desktop-nav a[data-nav-link]')];
+    const navLinks = [...document.querySelectorAll('a[data-nav-link]')];
 
     /* ----------------------------------------------------------------------
        Mobile drawer open/close
@@ -72,8 +72,14 @@
     updateScrollUI();
 
     /* ----------------------------------------------------------------------
-       Active navigation link indicator
+       Active navigation link indicator (includes Projects button & top/bottom)
        ---------------------------------------------------------------------- */
+    const setActiveNav = id => {
+      navLinks.forEach(link => {
+        link.classList.toggle('is-active', Boolean(id) && link.dataset.navLink === id);
+      });
+    };
+
     if ('IntersectionObserver' in window && navLinks.length > 0) {
       const sections = navLinks
         .map(link => document.getElementById(link.dataset.navLink))
@@ -82,10 +88,7 @@
       const sectionObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach(link => {
-              link.classList.toggle('is-active', link.dataset.navLink === id);
-            });
+            setActiveNav(entry.target.id);
           }
         });
       }, {
@@ -94,6 +97,16 @@
       });
 
       sections.forEach(section => sectionObserver.observe(section));
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+        const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (scrollY < 160) {
+          setActiveNav(null);
+        } else if (atBottom) {
+          setActiveNav('contact');
+        }
+      }, { passive: true });
     }
 
     /* ----------------------------------------------------------------------

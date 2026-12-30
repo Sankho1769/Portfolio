@@ -64,14 +64,16 @@
   }
 
   .work-header,
-  .services-header {
+  .services-header,
+  .process-header {
     grid-template-columns: 1fr;
     align-items: start;
     gap: 1.2rem;
   }
 
   .work-header-note,
-  .services-note {
+  .services-note,
+  .process-intro-note {
     justify-self: start;
     max-width: 560px;
   }
@@ -108,7 +110,7 @@
   .timeline-track { display: none; }
   .process-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 1.4rem;
     border-top: 1px solid var(--line);
     padding-top: 2rem;
   }
@@ -150,6 +152,18 @@
     --header-h: 64px;
     --gutter: 1.15rem;
   }
+
+  .header-actions { gap: 0.45rem; }
+
+  .nav-projects-btn {
+    min-height: 36px;
+    padding: 0 0.7rem;
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+
+  .theme-toggle { width: 36px; height: 36px; }
+  .menu-toggle { width: 38px; height: 38px; }
 
   .section-block { padding-block: 3.6rem; }
 
@@ -242,24 +256,39 @@
     border-top: 0;
     padding-top: 0;
     position: relative;
+    isolation: isolate;
   }
-  .process-steps::before {
+  .process-steps::before,
+  .process-steps::after {
     content: '';
     position: absolute;
-    left: 19px;
-    top: 20px;
-    bottom: 20px;
-    width: 1px;
+    left: 24px;
+    top: 25px;
+    bottom: 25px;
+    width: 2px;
+    border-radius: 999px;
+    z-index: -1;
+  }
+  .process-steps::before {
     background: var(--line);
   }
+  .process-steps::after {
+    background: linear-gradient(180deg, var(--copper), var(--burnt));
+    transform: scaleY(var(--proc-progress, 0));
+    transform-origin: top center;
+    transition: transform 0.9s var(--ease-out);
+  }
   .process-step {
+    position: relative;
+    z-index: 1;
     flex-direction: row;
     align-items: flex-start;
-    gap: 1rem;
-    padding-bottom: 1.55rem;
+    gap: 0.95rem;
+    padding-bottom: 1.25rem;
   }
   .process-step:last-child { padding-bottom: 0; }
-  .step-marker { width: 40px; height: 40px; flex-shrink: 0; }
+  .step-marker { width: 50px; height: 50px; flex-shrink: 0; }
+  .step-content { padding: 0.95rem 1rem 1.05rem; }
 
   .contact-title { font-size: clamp(2.75rem, 14vw, 3.85rem); }
   .contact-cta-row .button { width: 100%; min-height: 50px; }
@@ -269,7 +298,9 @@
 }
 
 @media (max-width: 350px) {
-  :root { --gutter: 0.95rem; }
+  :root { --gutter: 0.9rem; }
+  .nav-projects-btn .projects-icon { display: none; }
+  .nav-projects-btn { padding: 0 0.6rem; }
   .masthead-title { font-size: 2.05rem; }
   .hero-portrait-figure { max-width: 280px; }
 }
